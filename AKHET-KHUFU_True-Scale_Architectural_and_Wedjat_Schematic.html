@@ -596,6 +596,11 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
                                 <line data-gen="subPitFloor" x1="0" y1="0" x2="0" y2="0" stroke="#38bdf8" stroke-width="1.1"/>
                                 <line data-gen="subPitFloorRight" x1="0" y1="0" x2="0" y2="0" stroke="#38bdf8" stroke-width="1.1"/>
                                 <path data-gen="subPitU" d="M0,0" fill="none" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5,1.8" opacity="0.9" class="hover-ring"/>
+                                <!-- Perring's modern round shaft: Petrie's "about 30 feet deep" for the
+                                     whole hole, less the ancient work. Approximate, and NOT Old Kingdom. -->
+                                <path data-gen="subPitModern" d="M0,0" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2.5" opacity="0.85"/>
+                                <!-- fissure crossing the horizontal passage, stations 76-91: approximate -->
+                                <line data-gen="subFissure" x1="0" y1="0" x2="0" y2="0" stroke="#a78bfa" stroke-width="0.9" stroke-dasharray="3,2.2" opacity="0.95"/>
                             </g>
                                 <line data-gen="subDead" x1="442.2" y1="676.5" x2="488.9" y2="676.5" stroke="#0b111e" stroke-width="1.5"/>
 
@@ -1487,8 +1492,35 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
                            diagonalReported: 100, upperDepth: 67, upperBottom: -1321, ledgeApprox: 20,
                            lowerSides: { NE: 57, SE: 53, SW: 60, NW: 56 }, lowerDepth: null,
                            lowerDepthReportedApprox: 40, margin: 26, sourced: true, reconstructed: true,
+                           // "This hole in the dimly-lighted chamber, about 30 feet deep (with water in
+                           // it after heavy rains have rushed down the entrance passage)". That is the
+                           // whole opening as Petrie found it, ancient square shaft plus Perring's
+                           // modern round shaft sunk in its bottom. Approximate, and NOT ancient work.
+                           overallApproxFt: 30,
                            convention: 'N–S diagonal aligned with chamber axes; NE midpoint; NW below rounding; offsets referenced to wall stations' }, 
-                    dead: { x: 280, w: 28, h: 29.4, a: 366, b: 1012, y: -1215 } }
+                    // Petrie §37 (1883 pp. 59-61). Stations are measured from the end of the
+                    // entrance-passage floor; s = station - 306 in this model's frame.
+                    // The horizontal passage is NOT straight. Petrie gives its axis east of the
+                    // pyramid mid-line at five stations, and its offsets west of the entrance axis.
+                    axis: { pts: [[-306, 286.4], [-286, 285.8], [40, 286.3], [366, 284.9], [1012, 277.1]],
+                            offW: [0.4, 1.0, 0.5, 1.9, 9.7] },
+                    // A fissure crosses the passage. Petrie's table carries "76 W" and "91 E" between
+                    // stations 20 and 121; the flattened scans do not resolve which column they belong
+                    // to, nor which row is the fissure. Drawn as an oblique band over 76-91: APPROXIMATE.
+                    fissure: { sW: -230, sE: -215, alsoListed: -185, approx: true },
+                    // Margin of rock round the flat end of the entrance passage, at the mouth of the
+                    // horizontal passage.
+                    epEnd: { marginE: 4.5, marginW: 3.2, marginTopLo: 5.4, marginTopHi: 6.0 },
+                    // N doorway of the large chamber: the sill is not square and the top rounds off.
+                    // roundRise is 1.5 in per 10 in from the page image read 25 Nov; two later
+                    // transcriptions give 1 in. Levels are above the entrance-passage floor end.
+                    nDoor: { sillE: 351, sillW: 347, roundRise: 1.5, roundRun: 10, roundRiseAlt: 1,
+                             roofN: 124.3, roofSLo: 125.4, roofSHi: 127.6 },
+                    dead: { x: 280, w: 28, h: 29.4, a: 366, b: 1012, y: -1215,
+                            // "its sides wind 6 or 8 inches in and out" - a first drift-way, never dressed
+                            windLo: 6, windHi: 8,
+                            // axis east of the mid-line: 284.9 at the S wall, 277.1 at the far end
+                            xStart: 284.9, xEnd: 277.1 } }
         };
         // Survey enhancement policy: R = peer-reviewed result; P = primary technical field report;
         // D = derived placement / simplified connector. P is NEVER relabelled as peer-reviewed.
@@ -1700,6 +1732,9 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
             p.bounds = bounds(p.plan); p.lowerBounds = bounds(p.lowerPlan);
             p.s0 = p.bounds.s0; p.s1 = p.bounds.s1;
             p.lowerDrawBottom = p.upperBottom - p.lowerDepthReportedApprox; // OPEN END, not a measured bottom
+            // Petrie's "about 30 feet deep" for the whole hole, taken from the dressed floor around it.
+            // This reaches below the ancient work: most of it is Perring's modern round shaft.
+            p.overallBottomApprox = SURVEY.sub.room.fPit - p.overallApproxFt * 12;
             p.diagonalModel = ns; p.diagonalResidual = ns - p.diagonalReported;
             p.hollowPlan = [[p.bounds.x0-p.margin,p.s0-p.margin],[p.bounds.x1+p.margin,p.s0-p.margin],
                             [p.bounds.x1+p.margin,p.s1+p.margin],[p.bounds.x0-p.margin,p.s1+p.margin]];
@@ -2015,6 +2050,17 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
             set('subPitFloor', { x1: X(sub.pit.s0 - sub.pit.margin), y1: Y(sub.room.fPit), x2: X(sub.pit.s0), y2: Y(sub.room.fPit) });
             set('subPitFloorRight', { x1: X(sub.pit.s1), y1: Y(sub.room.fPit), x2: X(sub.pit.s1 + sub.pit.margin), y2: Y(sub.room.fPit) });
             set('subPitU', { d: pitSectionPath('s', X, Y) });
+            (function () {                                          // Perring's modern round shaft, open-ended
+                var p = sub.pit, l = p.lowerBounds, c = (l.s0 + l.s1) / 2, r = (l.s1 - l.s0) / 4;
+                set('subPitModern', { d: 'M' + X(c - r).toFixed(2) + ',' + Y(p.lowerDrawBottom).toFixed(2) +
+                    ' L' + X(c - r).toFixed(2) + ',' + Y(p.overallBottomApprox).toFixed(2) +
+                    ' M' + X(c + r).toFixed(2) + ',' + Y(p.lowerDrawBottom).toFixed(2) +
+                    ' L' + X(c + r).toFixed(2) + ',' + Y(p.overallBottomApprox).toFixed(2) });
+            })();
+            // fissure: an oblique band across the passage, W wall at station 76, E wall at 91
+            // a fissure in the rock runs well beyond the corridor it crosses
+            set('subFissure', { x1: X(sub.fissure.sW - 34), y1: Y(sub.hp.y + sub.hp.h + 95),
+                                x2: X(sub.fissure.sE + 34), y2: Y(sub.hp.y - 95) });
             set('asc', { x1: X(a.a[0]), y1: Y(a.a[1]), x2: X(a.b[0]), y2: Y(a.b[1]) });
             (function () {                                              // plug blocks along the ascending floor
                 var dz = a.b[0] - a.a[0], dy = a.b[1] - a.a[1], L = Math.sqrt(dz * dz + dy * dy), p0 = a.plug[0] / L, p1 = a.plug[1] / L;
@@ -2448,6 +2494,13 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
             add('Subterranean works', 'Square shaft: upper depth / ledge', '67 in below dressed pit surface; 265 below high roof; 1,321 below pavement; ledge about 20 in', sb.pit.upperDepth, 'Petrie §37, printed p.60', D);
             add('Subterranean works', 'Smaller shaft: sides', 'NE 57?; SE 53?; SW 60; NW 56 in. Descends from northern corner, sharing NE/NW side planes', null, 'Petrie §37, printed p.60', D);
             add('Subterranean works', 'Smaller shaft: original depth', 'Petrie could not see it; apparently about 40 in according to Vyse. Shown open-ended for 40 in only; measured bottom unknown. Modern round deepening not drawn', null, 'Petrie §37, printed p.60; secondhand approximate depth', D);
+            add('Subterranean works', 'Whole opening as Petrie found it', '“about 30 feet deep” — 17.46 rc (360 in) below the dressed hollow, with water in it after heavy rains rushed down the entrance passage. This is the ancient square shaft PLUS Perring’s modern round shaft sunk in its bottom, so most of the drawn amber continuation is 19th-century work', sb.pit.overallApproxFt * 12, 'Petrie §37, printed pp.60-61; approximate, includes modern excavation', D);
+            add('Subterranean works', 'Horizontal passage: axis is not straight', 'east of the pyramid mid-line at five stations: 286.4, 285.8, 286.3, 284.9, 277.1 in — a drift of 9.3 in (0.45 rc) west over the full run. Offsets west of the entrance-passage axis: 0.4, 1.0, 0.5, 1.9, 9.7 in. The model draws the passage straight at 285 in and the dead-end at 280 in', 286.4 - 277.1, 'Petrie §37 (table)', D);
+            add('Subterranean works', 'Dead-end passage: sides wind', '“its sides wind 6 or 8 inches in and out” — Petrie calls it a first drift-way, only just large enough to work in, meant to be enlarged and smoothed later. The model draws a clean 28-in box', sb.dead.windHi, 'Petrie §37 (p. 20 / printed p.61)', D);
+            add('Subterranean works', 'Fissure crossing the passage', 'Petrie’s table carries “76 W” and “91 E” between stations 20 and 121; the flattened scans do not resolve which row is the fissure or which column those figures belong to. Drawn as an oblique band over stations 76–91 — approximate', 91 - 76, 'approximate — Petrie §37 (table); station unresolved', D);
+            add('Subterranean works', 'Flat end of the entrance passage', 'margin of rock round the mouth of the horizontal passage: 4.5 in at the E, 3.2 in at the W, 5.4 to 6.0 in along the top', sb.epEnd.marginE, 'Petrie §37 (p. 19 / printed p.59)', D);
+            add('Subterranean works', 'N doorway of the large chamber', 'the sill is not square: 351 in on the E side, 347 in on the W, the wall not fully dressed down there. The top rounds off, rising about 1.5 in in the 10 in (two later transcriptions give 1 in). The model draws a rectangle', sb.nDoor.sillE - sb.nDoor.sillW, 'Petrie §37 (table, footnotes)', D);
+            add('Subterranean works', 'Roof levels at the doorways', '+124.3 in above the entrance-passage floor end at the N doorway; +125.4 to +127.6 at the S doorway, the roof cut away higher just in the corner', sb.nDoor.roofSHi - sb.nDoor.roofN, 'Petrie §37 (table, footnote)', D);
             add('Ascending passage', 'Lower end (floor)', 'level 172.9 in; 146.3 rc N (§39: 172.9 + 679.7 = 852.6). §64 prints +179.9 ± .2, 7 in higher; the model keeps 172.9, which agrees with §39 and with the descending floor line', a.a[1], 'Petrie §38-39; §64', A);
             add('Ascending passage', 'Slope length / angle', '1,546.8 in; 26°02′30″ (≈75 cubits)', 1546.8, 'Petrie §38-39, §149', A);
             add('Ascending passage', 'Section / plugs', '41.6 × 47.3 in; granite plugs 74.2 → ≈277 in, 38.2 in wide at foot', 47.3, 'Petrie §38', A);
@@ -3700,7 +3753,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
                 badge: "LOWER REGISTER • -57.3 RC",
                 specs: "Foot of descending passage: -57.3 rc | Large chamber (Petrie §37): ~14.1 × 8.3 m, centred 9.85 rc S of the axis, roof -51.2 rc, floor ≈ -58.0 rc (irregular) | Dead-End Passage: 646 in = 31.3 rc (16.41 m)",
                 formula: "Wedjat 1/64 (Teardrop • Sense: TOUCH) — Notation boundary before ro (not a minimum dose) notation",
-                body: "Excavated deep into bedrock with a dressed eastern floor and deliberately unfinished western rock mounds—representing primordial Nun (formlessness). The narrow 16.41 m (31.3-cubit) south tunnel predicts a 5–6 Hz infrasonic fundamental (consistent with Collins 2019 exploratory peak at 5.13 Hz). Nothing here is regular: Petrie estimates the walls irregular by ± 0.03 rc and the roof by ± 0.15 rc, the roof falls from −51.23 rc at its highest to −55.40 rc at the N door and −57.63 rc at the S wall, the plan is skewed (walls 14.69 rc E / 12.16 rc W at the north, 14.53 rc E / 12.35 rc W at the south), and the floor is four different surfaces. The box drawn in the section is the envelope; the dashed line inside it is the roof as surveyed. See also the E–W transverse inset, the side chamber and the square shaft.",
+                body: "Excavated deep into bedrock with a dressed eastern floor and deliberately unfinished western rock mounds—representing primordial Nun (formlessness). The narrow 16.41 m (31.3-cubit) south tunnel predicts a 5–6 Hz infrasonic fundamental (consistent with Collins 2019 exploratory peak at 5.13 Hz). Nothing here is regular: Petrie estimates the walls irregular by ± 0.03 rc and the roof by ± 0.15 rc, the roof falls from −51.23 rc at its highest to −55.40 rc at the N door and −57.63 rc at the S wall, the plan is skewed (walls 14.69 rc E / 12.16 rc W at the north, 14.53 rc E / 12.35 rc W at the south), and the floor is four different surfaces. The box drawn in the section is the envelope; the dashed line inside it is the roof as surveyed. See also the E–W transverse inset, the side chamber and the square shaft. <strong>Nor is the approach straight:</strong> Petrie's table puts the passage axis 286.4 in east of the mid-line at its start and 277.1 in at the far end of the dead-end passage — a drift of 0.45 rc west, with offsets from the entrance-passage axis of 0.4, 1.0, 0.5, 1.9 and 9.7 in. The dead-end passage itself he calls a first drift-way, <em>“its sides wind 6 or 8 inches in and out”</em>, never enlarged or smoothed. A fissure crosses the horizontal passage around stations 76–91, drawn here as an oblique violet band and approximate: the table's flattening leaves its exact station unresolved. At the mouth, the flat end of the entrance passage leaves a margin of 4.5 in east, 3.2 in west and 5.4–6.0 in along the top. The north doorway is not square either — sill 351 in on the east, 347 on the west, the wall not fully dressed, and the top rounding off about 1.5 in in the 10 — and the chamber roof stands +124.3 in above the entrance floor end at that doorway against +125.4 to +127.6 at the south, cut away higher in the corner. The model draws the doorway as a rectangle and the passages straight; these are the figures it is straightening.",
                 reading: "<p>Run against the Wedjat fractions, this chamber returns nothing. <strong class=\"text-rose-300\">None of its 18 principal dimensions</strong> lands on a k/64 target within the tolerance used everywhere else in this model, where about 1.6 would be expected by chance. Of its <strong class=\"text-rose-300\">91 dimension ratios, 3</strong> fall on Wedjat fractions, against about 10 expected at random (p &asymp; 0.008). The first figure is uninformative on its own &mdash; 18 trials is too few, and 0 hits would happen by chance about one time in five. The second is a real under-performance: the chamber does not merely fail to fit the scheme, it fits it worse than random rock would.</p>" +
                     "<p>The hypothesis reads that as the point rather than the problem. The Eye&rsquo;s fractions are the parts of something already divided; Nun is the undivided water before any division. The register places this chamber at the 1/64 boundary &mdash; the last unit the notation can express, below which the scribes change to the <code class=\"text-sky-300\">ro</code> glyph. That is exactly where the arithmetic is supposed to stop. Had the fractions measured the chamber cleanly, they would have measured the one thing the scheme says they cannot reach.</p>" +
                     "<p class=\"text-slate-400\">This is offered as coherence, not as confirmation. A null result supports a hypothesis only where the hypothesis called for it beforehand, and a reader who concludes simply that the fractions do not work here is not being unreasonable. What the result does establish is that nothing was fitted after the fact: the chamber was tested on the same terms as every other space in the model, and allowed to fail.</p>"
@@ -3720,6 +3773,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
                 body: "<p><strong>Source correction:</strong> Petrie’s original printed p.60 explicitly supplies these figures. The earlier statement that §37 lacked the pit’s sides, offsets and upper depth was wrong. The same page distinguishes the ancient square cutting from <strong>Perring’s round shaft sunk in its bottom</strong>; the 1838 plate annotation must not be used to date the whole ancient opening.</p>" +
                     "<p>The model now shows an irregular diagonal reference outline, the " + pitUnits(67) + " upper stage, the ledge and the smaller shaft descending from the northern corner with continuous NE/NW side planes. Both 2D projections and 3D use the same computed coordinates and the existing conversion <strong>1 rc = 20.6142 in = 0.5236 m</strong>. Display rounding does not change the source measurements or geometry.</p>" + pitPlanSVG() +
                     "<p><strong>Reconstruction, not unique survey coordinates:</strong> three offsets alone do not fix an irregular four-corner plan. Here the N–S diagonal is assumed parallel to the chamber axes; the uncertain NE side uses " + pitUnits(71.5) + " and the NW side uses " + pitUnits(79) + " below the rounded corner. With the chamber’s " + pitUnits(326) + " N–S wall interval, the offsets imply <strong>" + pitUnits(101) + "</strong>, not Petrie’s " + pitUnits(100) + " diagonal. This " + pitUnits(1) + " residual is retained openly. The rounded upper lip and exact azimuth are not recovered, and no exact 45° rotation is claimed. The drawn dressed-hollow margin of " + pitUnits(26) + " remains nominal; it is not the approximately " + pitUnits(20) + " ledge.</p>" +
+                    "<p><strong>The whole hole:</strong> Petrie describes it as <em>“about 30 feet deep”</em> — " + pitUnits(360) + " below the dressed hollow — <em>“with water in it after heavy rains have rushed down the entrance passage”</em>, and says he deliberately left it unfilled, neither with earth from the passage nor with the stones Perring excavated, <em>“in case anyone should afterwards wish to excavate farther at the bottom.”</em> That 30 ft covers the ancient square shaft <em>and</em> Perring's modern round shaft sunk in its bottom, so the amber continuation drawn below the ancient work is 19th-century excavation and is marked approximate.</p>" +
                     "<p><strong>Lower depth remains uncertain:</strong> Petrie says he could not see the original bottom, but reports it as apparently about " + pitUnits(40) + " according to Vyse. The smaller shaft is therefore drawn with an <em>open end</em> after that illustrative continuation; it is not a measured bottom. The deeper modern round excavation is not reconstructed. All survey dimensions remain unchanged.</p>"
             },
             sub_transverse: {
