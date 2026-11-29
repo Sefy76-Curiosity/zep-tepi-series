@@ -1,0 +1,457 @@
+======================================================================
+GIZA — WEDJAT CORRESPONDENCE — SINGLE CANONICAL ANALYSIS
+======================================================================
+
+  Seed: 42 (reset before every stochastic block)  |  N: 100,000  |  subsample: 20,000
+  Baseline tolerance: +/-0.2%   |   Ops: Rhind (x, /) only   |   Wedjat: 63 fractions
+  Great Pyramid: base 440 rc, seked 5.5 (Petrie 1883; Dash 2017; Rossi 2004)
+  Targets: FULL=14   INDEPENDENT=11 (year-family collapsed)   MAX-INDEP=9 (all calendrical removed)
+  Reproduces every statistic cited in the Statistical Appendix.
+
+
+======================================================================
+PART 1 — CORE RESULT
+======================================================================
+
+[1.1] Great Pyramid per-target correspondences (Wedjat, full 14)
+
+  Target                   Value  Formula                        Result     Err %
+  -----------------------------------------------------------------------------
+  anomalistic_month       27.554  base x(0.0625)                27.5000   0.1960%
+  sidereal_month          27.322  base x(0.0625)                27.5000   0.6530%  MISS
+  synodic_month           29.530  diagonal x(0.046875)          29.1682   1.2253%  MISS
+  mercury                115.880  diagonal x(0.1875)           116.6726   0.6840%  MISS
+  golden_angle           137.508  base x(0.3125)               137.5000   0.0058%
+  sirius_70               70.000  height x(0.25)                70.0000   0.0000%
+  year_360               360.000  diagonal x(0.578125)         359.7406   0.0721%
+  civil_year             365.000  base x(0.828125)             364.3750   0.1712%
+  sidereal_year          365.256  height /(0.765625)           365.7143   0.1255%
+  saturn                 378.090  base x(0.859375)             378.1250   0.0093%
+  jupiter                398.880  base x(0.90625)              398.7500   0.0326%
+  venus                  583.920  apothem /(0.609375)          584.3526   0.0741%
+  mars                   779.940  height /(0.359375)           779.1304   0.1038%
+  sothic_cycle          1461.000  perimeter x(0.828125)       1457.5000   0.2396%  MISS
+
+  Great Pyramid: 10/14 (full)   8/11 (independent)   6/9 (max-independent)
+  Misses (4): sidereal_month (27.3216) nearest 0.653% off, synodic_month (29.53) nearest 1.225% off, mercury (115.88) nearest 0.684% off, sothic_cycle (1461) nearest 0.240% off
+
+[1.2] Representative Old Kingdom pyramids (documented dimensions)
+      base/height in Royal Cubits; Rhind ops; full 14 targets
+
+  Pyramid               Base  Height    Score
+  -------------------------------------------
+
+  5TH-6TH DYNASTY  [post-Giza]
+  Teti                   149      94     5/14
+  Unas                   110      70     7/14
+  Sahure                 150      96     5/14
+
+  GIZA COMPLEX  c.2580-2477 BCE  (Khufu to Menkaure; long-reign chronology, Phase Zero)
+  Khufu (Giza)           440     280    10/14  <- subject
+  Khafre                 411     274     7/14
+  Menkaure               200     125     8/14
+
+  SNEFERU  c.2613-2580 BCE [pre-Giza; same chronology]
+  Red Pyramid            420     200     8/14
+  Bent Pyramid           360     193     8/14
+  Meidum                 275     175     7/14
+
+[1.3] TEST 1 — Wedjat vs random fraction systems (fixed Giza, full 14)
+
+  Giza score : 10/14     random mean : 6.26 (+/-1.65)     range : 0-12
+
+     0 hits:     15 (  0.0%)  
+     1 hits:    182 (  0.2%)  
+     2 hits:  1,071 (  1.1%)  #
+     3 hits:  3,857 (  3.9%)  ###
+     4 hits:  9,451 (  9.5%)  #########
+     5 hits: 16,756 ( 16.8%)  ################
+     6 hits: 22,588 ( 22.6%)  ######################
+     7 hits: 22,720 ( 22.7%)  ######################
+     8 hits: 15,469 ( 15.5%)  ###############
+     9 hits:  6,394 (  6.4%)  ######
+    10 hits:  1,394 (  1.4%)  #  <- Giza
+    11 hits:    100 (  0.1%)  
+    12 hits:      3 (  0.0%)  
+
+  Z-score : 2.27 SD    P-value : 0.01497    p < 0.05 *
+  1497 of 100,000 random systems scored >= 10
+
+[1.4] TEST 2 — Giza vs random Old Kingdom pyramids (Wedjat, full 14)
+
+  Giza score : 10/14     random mean : 5.76 (+/-1.93)     range : 0-13
+
+     0 hits:    151 (  0.2%)  
+     1 hits:    889 (  0.9%)  
+     2 hits:  3,485 (  3.5%)  ###
+     3 hits:  7,838 (  7.8%)  #######
+     4 hits: 13,785 ( 13.8%)  #############
+     5 hits: 18,563 ( 18.6%)  ##################
+     6 hits: 19,963 ( 20.0%)  ###################
+     7 hits: 16,679 ( 16.7%)  ################
+     8 hits: 10,879 ( 10.9%)  ##########
+     9 hits:  5,349 (  5.3%)  #####
+    10 hits:  1,897 (  1.9%)  #  <- Giza
+    11 hits:    452 (  0.5%)  
+    12 hits:     66 (  0.1%)  
+    13 hits:      4 (  0.0%)  
+
+  Z-score : 2.19 SD    P-value : 0.02419    p < 0.05 *
+  2419 of 100,000 random pyramids scored >= 10
+
+  Bonferroni (2 tests, adjusted threshold p < 0.025): Test 1 p = 0.01497, Test 2 p = 0.02419
+
+
+======================================================================
+PART 2 — ROBUSTNESS (does the core result survive scrutiny?)
+======================================================================
+
+[2.1] Matched-null fraction test (random fraction set of Wedjat's size + span)
+      full 14        : Giza 10/14 | mean 6.05 (+/-1.78) | p 0.02162  p < 0.05 *
+      independent 11 : Giza 8/11 | mean 4.43 (+/-1.41) | p 0.01338  p < 0.05 *
+      max-independent 9: Giza 6/9 | mean 3.53 (+/-1.28) | p 0.05910  ns
+
+[2.2] Target-value null — were the target NUMBERS cherry-picked?
+      Each target replaced by a random draw from its OWN physical category range
+      (lunar 25-35 d; planetary synodic 100-800 d; angle 90-180 deg;
+      calendrical 50-120 / 300-400 d; long cycle 1000-2000 yr).
+      Giza dimensions and the Wedjat system are held FIXED.
+
+      target set              Giza  rand mean   p-value  sig
+      ----------------------------------------------------
+      full 14                10/14       6.25   0.02301  p < 0.05 *
+      independent 11          8/11       4.44   0.01673  p < 0.05 *
+      max-independent 9       6/9        3.53   0.06397  ns
+
+[2.3] Threshold sweep (independent 11, matched null; SAME nulls, varying tolerance)
+      stable across band => not tuned; isolated spike => tuned
+
+        threshold  Giza  rand_mean   p-value  sig
+      ---------------------------------------------
+           0.05%     4       1.45   0.03813  p < 0.05 *
+           0.10%     5       2.63   0.07952  ns
+           0.15%     6       3.61   0.08799  ns
+           0.20%     8       4.43   0.01338  p < 0.05 *
+           0.25%     8       5.10   0.03998  p < 0.05 *
+           0.30%     8       5.67   0.08652  ns
+           0.40%     8       6.56   0.23114  ns
+           0.50%     8       7.20   0.40426  ns
+
+[2.4] Size-matched pyramid null (independent 11; null tight around Giza base/seked +/-5%)
+      wide null (75-440 rc) : Giza 8/11 | mean 4.41 (+/-1.53) | p 0.02053  p < 0.05 *
+      SIZE-MATCHED (+/-5%)  : Giza 8/11 | mean 4.22 (+/-1.58) | p 0.01296  p < 0.05 *
+
+      Same size-matched null, maximally-independent core (9 targets):
+      SIZE-MATCHED (+/-5%)  : Giza 6/9 | mean 3.35 (+/-1.44) | p 0.05540  ns
+
+[2.5] Randomly translated k/64 grid (MOST CONSERVATIVE fraction-system null)
+      Wedjat's 63 values are exactly k/64 - a perfectly uniform grid.
+      Null A (matched, [2.1]) draws RANDOM fractions, which clump and leave
+      gaps; a uniform grid covers the line more efficiently. This null keeps
+      the 1/64 spacing, the 63 values and the 62/64 width, and randomises only
+      the phase of the grid (both endpoints shift by u/64). The denominator is
+      not varied here; see the deterministic sweep in [2.6].
+
+      target set              Giza  rand mean   p-value  sig
+      ----------------------------------------------------
+      full 14                10/14       6.00   0.05505  ns
+      independent 11          8/11       4.25   0.03075  p < 0.05 *
+      max-independent 9       6/9        3.39   0.10035  ns
+
+[2.6] Denominator sweep - is 64 SPECIFIC, or would any even grid do?
+      Deterministic. Each row is the complete grid k/M, k=1..M-1.
+      The construction rule is shared, but the number of fractions (M-1)
+      and the spacing (1/M) change with M: density is NOT held constant.
+
+      system          #fracs   full 14  indep 11  per 100 fr
+      ------------------------------------------------------
+      k/16                15         4         4       26.67
+      k/32                31         5         5       16.13
+      k/48                47         4         4        8.51
+      k/60                59         4         2        6.78
+      k/64                63        10         8       15.87  <- Wedjat (k/64)
+      k/72                71         5         4        7.04
+      k/96                95         7         6        7.37
+      k/100               99         8         5        8.08
+      k/128              127        11         9        8.66
+
+      READING: the immediate neighbours (k/48, k/60, k/72) score 4-5 and
+      k/64 scores 10; the local peak at 64 is not a simple increase with the
+      number of fractions in the grid. This sweep changes cardinality and
+      spacing together, so it does not isolate density from grid alignment.
+      Diagnostic neighbours not tabulated here: k/63 scores 6 and k/65 scores
+      5 of 14. k/128 scores higher in absolute terms but is twice as dense and
+      less efficient per fraction; 1/128 is also not an attested Horus-eye
+      sign, so it is a modern extension rather than a historical rival
+      system.
+
+
+======================================================================
+PART 3 — SYSTEM SPECIFICITY (is WEDJAT special, or would any system do?)
+======================================================================
+
+[3.1] Raw head-to-head (full 14)
+      System         #fracs  hits      hits/100frac
+      ---------------------------------------------
+      WEDJAT             63    10           15.873  <- Wedjat
+      EGY_UNIT         1914    11            0.575
+      BABYLON60         118     4            3.390
+      SIMPLE_RATIO       45     4            8.889
+      DECIMAL10          99     8            8.081
+
+[3.2] Efficiency-matched (full 14): rivals downsampled to Wedjat's 63 fractions
+      p(sub>=Wedjat) = fraction of same-size random subsets reaching Wedjat's 10/14
+
+      System          full#  sub#     mean  p(sub>=Wedjat)
+      ----------------------------------------------------
+      EGY_UNIT         1914    63     2.85         0.00000
+      BABYLON60         118    63     2.14         0.00000
+      SIMPLE_RATIO       45    --          (smaller than Wedjat)
+      DECIMAL10          99    63     5.96         0.00000
+      NOTE: a random subset cannot score above its parent dictionary's complete score;
+      where that is below Wedjat's, a zero is guaranteed by coverage, not found by simulation.
+
+[3.1] Raw head-to-head (independent 11)
+      System         #fracs  hits      hits/100frac
+      ---------------------------------------------
+      WEDJAT             63     8           12.698  <- Wedjat
+      EGY_UNIT         1914     9            0.470
+      BABYLON60         118     2            1.695
+      SIMPLE_RATIO       45     3            6.667
+      DECIMAL10          99     5            5.051
+
+[3.2] Efficiency-matched (independent 11): rivals downsampled to Wedjat's 63 fractions
+      p(sub>=Wedjat) = fraction of same-size random subsets reaching Wedjat's 8/11
+
+      System          full#  sub#     mean  p(sub>=Wedjat)
+      ----------------------------------------------------
+      EGY_UNIT         1914    63     2.69         0.00000
+      BABYLON60         118    63     1.07         0.00000
+      SIMPLE_RATIO       45    --          (smaller than Wedjat)
+      DECIMAL10          99    63     3.82         0.00000
+      NOTE: a random subset cannot score above its parent dictionary's complete score;
+      where that is below Wedjat's, a zero is guaranteed by coverage, not found by simulation.
+
+[3.3] Efficiency-matched ACROSS the tolerance band (independent 11)
+      Does the system-specificity result depend on the +/-0.2% tolerance?
+      p = P(random 63-subset of rival reaches Wedjat's score at that tolerance)
+
+          tol   Wedjat       EGY_UNIT   BABYLON60   DECIMAL10
+      ------------------------------------------------------
+        0.10%     5/11        0.00290     0.00000     0.00000
+        0.15%     6/11        0.00200     0.00000     0.00000
+        0.20%     8/11        0.00000     0.00000     0.00000
+        0.25%     8/11        0.00000     0.00000     0.00000
+        0.30%     8/11        0.00095     0.00000     0.00000
+
+
+======================================================================
+SUMMARY & HONEST READING
+======================================================================
+
+  CORE (Part 1): Great Pyramid scores 10/14 (full) / 8/11 (independent) under
+    Rhind-method operations, beating both random fraction systems (Test 1,
+    p = 0.01497) and random Old Kingdom pyramid dimensions (Test 2, p = 0.02419).
+
+  ROBUSTNESS (Part 2): the result survives matched-null and size-matched
+    controls at modest significance, but is SENSITIVE to the +/-0.2% tolerance
+    (sweep [2.3]: significant at 0.20-0.25% and at the 0.05% floor, not at
+    0.10-0.15% or 0.30%+) and is NOT significant under the evenly spaced
+    fraction null on the full 14 targets ([2.5]: p = 0.055; independent 11:
+    p = 0.031). This is reported, not optimised away. Honest scope: 'beyond
+    chance at modest significance; tolerance-sensitive'.
+
+  SYSTEM SPECIFICITY (Part 3) — the result least sensitive to tolerance:
+    a comparison with three SPECIFIED FINITE DICTIONARIES (EGY_UNIT: 1/n,
+    n=2..64, plus sums of two distinct such fractions, 1,914 distinct values;
+    BABYLON60: k/60 and k/3600, k=1..59, 118 values; DECIMAL10: k/100,
+    k=1..99, 99 values), not with whole historical notations. Random
+    63-value subsets of EGY_UNIT reached Wedjat's score in 0 of 20,000 draws
+    (full 14 at +/-0.2%; one-sided 95% upper limit about 0.00015) and in 58,
+    40, 0, 0 and 19 of 20,000 (eleven-target set, +/-0.10% to +/-0.30%).
+    The complete BABYLON60 and DECIMAL10 dictionaries score below Wedjat
+    (4 and 8 of 14), so no subset of them can reach it: those zeros follow
+    from coverage. The result is tested over 0.10-0.30% only.
+
+  Report all three parts together. Under the specified finite dictionaries,
+  subset rarity persists across the tested 0.10-0.30% band (Part 3), and it
+  is reported alongside a candidly disclosed weak spot (Part 2.3).
+
+Full output written to: giza_analysis_results.txt
+======================================================================
+
+
+======================================================================
+PART 4 — EXPLORATORY: OUTSIDE THE DECLARED SPECIFICATION
+======================================================================
+
+  *** THIS SECTION IS OUTSIDE THE DECLARED CORE ANALYSIS (PARTS 1-3). ***
+  It uses operations the declared specification EXCLUDES from the core
+  analysis: pairwise sums of dimensions (the specification permits x and /
+  only) and calendrical multipliers plus powers of ten (the specification
+  permits the 63 Wedjat fractions only). Earth's radii are NOT among the
+  declared targets. Nothing below feeds any decision rule, and no result here
+  affects Parts 1-3, which are unchanged by its presence.
+  It is reported as exploratory demonstration only.
+======================================================================
+
+  Polar     : (base+diagonal) x 10,000 / (7/8)      =  12,140,045.3 rc  err 0.0035%
+  Equatorial: (height+diagonal) x 360 x 100 x (3/8) =  12,180,428.6 rc  err 0.0073%
+  Targets: polar 12,140,474.2 rc | equatorial 12,181,315.9 rc (WGS84, 0.5236 m/rc)
+
+  Null control — same expanded grid, random log-uniform targets 5e6-5e7:
+    N = 50,000, seed 42 | median best-error 0.0093% | P(<=0.0035%) = 0.231 | P(<=0.0073%) = 0.417
+
+  READING: both radii are expressible in purely Egyptian components to
+  0.0035%/0.0073%, but under this denser grid random targets are matched
+  at comparable precision (median ~0.009%). Reported as a demonstration
+  of possibility within Egyptian arithmetic — a designated LOWER TIER —
+  not as a statistically distinctive encoding. The declared target suite
+  (Parts 1-3) is unaffected: Earth's radii were never among its targets.
+======================================================================
+
+
+======================================================================
+PART 5 — DENOMINATOR MARGIN ACROSS NINE PYRAMIDS
+======================================================================
+
+[5.1] Margin at each documented pyramid (k/64 minus best neighbouring grid)
+
+      pyramid           base height   k/64  best nbr  margin
+      ------------------------------------------------------
+      Khufu (Giza)       440    280     10         5      +5  <- subject
+      Khafre             411    274      7         7      +0
+      Menkaure           200    125      8         5      +3
+      Red Pyramid        420    200      8         6      +2
+      Bent (upper)       360    193      8        10      -2
+      Meidum             275    175      7         6      +1
+      Teti               149     94      5         7      -2
+      Unas               110     70      7         6      +1
+      Sahure             150     96      5         8      -3
+
+[5.2] Chance control: 20,000 random Old-Kingdom-scale pyramids
+
+      -10 :      3 ( 0.01%)
+       -9 :     15 ( 0.07%)
+       -8 :     83 ( 0.41%)
+       -7 :    240 ( 1.20%)
+       -6 :    592 ( 2.96%)
+       -5 :  1,121 ( 5.61%)
+       -4 :  1,744 ( 8.72%)
+       -3 :  2,445 (12.22%)
+       -2 :  3,073 (15.37%)
+       -1 :  3,117 (15.58%)
+       +0 :  2,892 (14.46%)
+       +1 :  2,175 (10.88%)
+       +2 :  1,361 ( 6.80%)
+       +3 :    731 ( 3.65%)
+       +4 :    308 ( 1.54%)
+       +5 :     76 ( 0.38%)  <- Giza
+       +6 :     19 ( 0.10%)
+       +7 :      4 ( 0.02%)
+       +8 :      1 ( 0.01%)
+
+      Giza margin +5   random mean -1.32   P(margin >= +5) = 0.00500  p < 0.01 **
+
+[5.3] Tolerance-independence of the margin
+
+           tol    Giza   rand mean   p-value  sig
+      --------------------------------------------
+         0.10%      +3       -1.09   0.04283  p < 0.05 *
+         0.15%      +5       -1.23   0.00483  p < 0.01 **
+         0.20%      +5       -1.32   0.00500  p < 0.01 **
+         0.25%      +4       -1.32   0.01850  p < 0.05 *
+         0.30%      +2       -1.30   0.11583  ns
+
+  READING: the random mean is NEGATIVE at every tolerance — for an arbitrary
+  pyramid, sixty-fourths typically underperform their neighbouring grids.
+  Giza is positive throughout and significant at 0.10-0.25%, failing only at
+  0.30%. The k/64 advantage is therefore a property of Giza's dimensions,
+  not of the number 64: Unas shares Giza's seked exactly and shows a margin of only +1 (Giza +5).
+======================================================================
+
+
+======================================================================
+PART 6 — BASE SWEEP AND SHADOW-TARGET CONTROL
+======================================================================
+
+[6.1] Rank of base 440 across the derived observational band
+      seked held at 5.5; every whole cubit 75-600 tested (526 candidates)
+
+          tol  440 margin  row pos  better  tied  comp.rank   percentile
+      ------------------------------------------------------------------
+        0.10%          +3       22       9    17         10     top 1.9%
+        0.15%          +5        4       1     3          2     top 0.4%
+        0.20%          +5        3       0     3          1     top 0.2%
+        0.25%          +4        7       0     8          1     top 0.2%
+        0.30%          +2       49      22    40         23     top 4.4%  (outside band)
+
+      Conventions: 'comp.rank' = 1 + number of bases with a strictly larger margin
+      (ties share the best position); 'tied' counts bases with an equal margin,
+      including 440. 'row pos' is the stable-sort position (ties ordered by
+      ascending base) and is NOT a tie-aware rank.
+
+      440's worst competition rank in band: 10 of 526 (top 1.9%); worst tied position 26
+      bases with comparable standing across the band: 7 of 526 (1.33%)
+      (stable-order convention: worst row position 22; 7 comparable bases)
+
+[6.2] Shadow-target control (declared tolerance)
+      each target replaced by a random draw from its own physical category
+
+      shadow lists tested          : 300
+      440 attained the maximum     : 0  (0 of 300; one-sided 95% upper limit 0.00994)
+      median rank of 440           : 275 of 526
+
+  READING: against the real Egyptian targets 440 has competition rank 10, 2,
+  1, 1 and 23 of 526 at +/-0.10%, 0.15%, 0.20%, 0.25% and 0.30% (joint first
+  at 0.20% and 0.25%, tied with 2 and 7 other bases; worst rank in the
+  derived band 10 of 526). Against shadow
+  targets it sits mid-distribution. Its standing is therefore a property of
+  the target set, not of the number. This does not demonstrate intent — an
+  optimum can be occupied without being aimed at — but it is the control the
+  formula-fitting literature does not run.
+======================================================================
+
+
+======================================================================
+PART 7 — LEAVE-ONE-OUT JACKKNIFE (DIAGNOSTIC, NOT A SELECTION)
+======================================================================
+
+  Each of the declared targets is removed in turn and the full Test 2
+  null re-run on the remaining 13. If one target carried the result, its
+  removal would collapse the significance. The declared list is NOT
+  modified on the basis of these figures.
+
+  BASELINE  all 14 targets   Giza 10/14   random mean 5.76   p = 0.02419
+
+      target removed            Giza  rand mean   p-value  sig
+      ------------------------------------------------------
+      anomalistic_month         9/13       5.58   0.06439  ns
+      sidereal_month           10/13       5.58   0.01689  p < 0.05 *
+      synodic_month            10/13       5.57   0.01647  p < 0.05 *
+      mercury                  10/13       5.25   0.00876  p < 0.01 **
+      golden_angle              9/13       5.22   0.03851  p < 0.05 *
+      sirius_70                 9/13       5.38   0.04769  p < 0.05 *
+      year_360                  9/13       5.22   0.03692  p < 0.05 *
+      civil_year                9/13       5.22   0.02892  p < 0.05 *
+      sidereal_year             9/13       5.22   0.02679  p < 0.05 *
+      saturn                    9/13       5.22   0.03861  p < 0.05 *
+      jupiter                   9/13       5.24   0.03971  p < 0.05 *
+      venus                     9/13       5.31   0.03986  p < 0.05 *
+      mars                      9/13       5.36   0.04333  p < 0.05 *
+      sothic_cycle             10/13       5.48   0.00933  p < 0.01 **
+
+      worst p : 0.06439  (removing anomalistic_month)
+      best  p : 0.00876  (removing mercury)
+      removals still significant at p<0.05 : 13 of 14
+
+  READING: 13 of 14 single deletions leave the result significant at
+  p<0.05. The exception is anomalistic_month (p = 0.06439), so
+  no single correspondence carries the result, but it is not indifferent to
+  the most influential one. Note that removing any MISS (sidereal_month,
+  synodic_month, mercury, sothic_cycle) IMPROVES the p-value, because a missed target is dead
+  weight in the denominator. All are retained. A target list from which
+  failures had been removed would score better and mean less; the four
+  misses are retained, but they do not by themselves show that the target
+  list was assembled independently of fit.
+======================================================================

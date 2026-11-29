@@ -1,0 +1,159 @@
+# Part output file: canopus_canonical_output.txt
+====================================================================================================
+CANOPUS - CANONICAL CALCULATION  (epoch x latitude x atmosphere)
+====================================================================================================
+Classes: usable <= 2.5 mag; faint <= 4.0; lost beyond.  Scenarios k: {'clean': 0.25, 'moderate': 0.35, 'heavy': 0.5}
+
+A. SINGLE-EPOCH SNAPSHOTS (compare places at the same moment)
+
+  Epoch 5500 BCE: declination -62.34 deg
+  site                 lat  altitude     refr. | clean            moderate         heavy           
+  Richat Structure    21.1      6.6     0.13   |  1.3 usable       2.1 usable       3.3 faint      
+  Nabta Playa         22.5      5.2     0.16   |  1.8 usable       2.8 faint        4.3 lost       
+  Gilf Kebir          23.5      4.2     0.18   |  2.2 usable       3.4 faint        5.2 lost       
+  Takarkori           24.6      3.1     0.22   |  3.0 faint        4.5 lost         6.7 lost       
+  Messak Settafet     25.0      2.7     0.24   |  3.4 faint        5.0 lost         7.5 lost       
+  Hierakonpolis       25.1      2.6     0.25   |  3.5 faint        5.1 lost         7.7 lost       
+  Tassili n'Ajjer     25.5      2.2     0.27   |  3.9 faint        5.8 lost         8.6 lost       
+  Thebes / Luxor      25.7      2.0     0.28   |  4.2 lost         6.1 lost         9.1 lost       
+  Giza                30.0     -2.3      nan   | below horizon    below horizon    below horizon   
+  Alexandria          31.2     -3.5      nan   | below horizon    below horizon    below horizon   
+
+  Epoch 3500 BCE: declination -57.36 deg
+  site                 lat  altitude     refr. | clean            moderate         heavy           
+  Richat Structure    21.1     11.5     0.08   |  0.5 usable       1.0 usable       1.7 usable     
+  Nabta Playa         22.5     10.1     0.09   |  0.6 usable       1.2 usable       2.0 usable     
+  Gilf Kebir          23.5      9.1     0.10   |  0.8 usable       1.4 usable       2.3 usable     
+  Takarkori           24.6      8.0     0.11   |  1.0 usable       1.6 usable       2.7 faint      
+  Messak Settafet     25.0      7.6     0.11   |  1.0 usable       1.8 usable       2.8 faint      
+  Hierakonpolis       25.1      7.5     0.12   |  1.1 usable       1.8 usable       2.9 faint      
+  Tassili n'Ajjer     25.5      7.1     0.12   |  1.2 usable       1.9 usable       3.1 faint      
+  Thebes / Luxor      25.7      6.9     0.12   |  1.2 usable       2.0 usable       3.2 faint      
+  Giza                30.0      2.7     0.24   |  3.4 faint        5.0 lost         7.5 lost       
+  Alexandria          31.2      1.4     0.32   |  5.0 lost         7.3 lost        10.7 lost       
+
+  Epoch 2570 BCE: declination -55.54 deg
+  site                 lat  altitude     refr. | clean            moderate         heavy           
+  Richat Structure    21.1     13.4     0.07   |  0.3 usable       0.7 usable       1.4 usable     
+  Nabta Playa         22.5     12.0     0.08   |  0.4 usable       0.9 usable       1.6 usable     
+  Gilf Kebir          23.5     11.0     0.08   |  0.5 usable       1.1 usable       1.8 usable     
+  Takarkori           24.6      9.9     0.09   |  0.7 usable       1.2 usable       2.1 usable     
+  Messak Settafet     25.0      9.5     0.09   |  0.7 usable       1.3 usable       2.2 usable     
+  Hierakonpolis       25.1      9.4     0.10   |  0.7 usable       1.3 usable       2.2 usable     
+  Tassili n'Ajjer     25.5      9.0     0.10   |  0.8 usable       1.4 usable       2.4 usable     
+  Thebes / Luxor      25.7      8.8     0.10   |  0.8 usable       1.5 usable       2.4 usable     
+  Giza                30.0      4.5     0.17   |  2.1 usable       3.2 faint        4.9 lost       
+  Alexandria          31.2      3.3     0.22   |  2.8 faint        4.3 lost         6.4 lost       
+
+B. DATED ROUTE (altitude where and when the people are placed by the series' own evidence)
+  stage                                    lat  epoch  altitude | clean            moderate         heavy           
+  Takarkori (genome, 7,000 BP)            24.6   5050      4.3  |  2.2 usable       3.3 faint        5.1 lost       
+  Messak platforms (5200-3800, mid)       25.0   4500      5.3  |  1.7 usable       2.7 faint        4.2 lost       
+  Gilf Kebir (Wadi Sura art ends)         23.5   4400      7.1  |  1.2 usable       1.9 usable       3.1 faint      
+  Nabta megaliths (4650-3450, mid)        22.5   4050      8.9  |  0.8 usable       1.4 usable       2.4 usable     
+  Hierakonpolis (HK6, 3800-3600, mid)     25.1   3700      7.1  |  1.2 usable       1.9 usable       3.1 faint      
+  Memphis (unification)                   29.9   3100      3.6  |  2.6 faint        3.9 faint        5.9 lost       
+  Giza (pyramid construction)             30.0   2570      4.5  |  2.1 usable       3.2 faint        4.9 lost       
+
+  Takarkori(5050) -> Memphis(3100): latitude cost 5.25 deg, precession lift 4.57 deg, net -0.68 deg
+
+C. LIMITS BY EPOCH
+  epoch           dec geometric limit | latitude beyond which the star is LOST (>4.0 mag) / not USABLE (>2.5 mag)
+  5500        -62.34          27.7 N | clean: lost>25.6 usable<=23.9 | moderate: lost>24.1 usable<=22.0 | heavy: lost>22.1 usable<=19.1
+  5050        -61.11          28.9 N | clean: lost>26.8 usable<=25.2 | moderate: lost>25.4 usable<=23.2 | heavy: lost>23.4 usable<=20.4
+  4000        -58.47          31.5 N | clean: lost>29.4 usable<=27.8 | moderate: lost>28.0 usable<=25.8 | heavy: lost>26.0 usable<=23.0
+  3500        -57.36          32.6 N | clean: lost>30.5 usable<=28.9 | moderate: lost>29.1 usable<=26.9 | heavy: lost>27.1 usable<=24.1
+  3100        -56.53          33.5 N | clean: lost>31.4 usable<=29.7 | moderate: lost>29.9 usable<=27.8 | heavy: lost>27.9 usable<=24.9
+  2570        -55.54          34.5 N | clean: lost>32.4 usable<=30.7 | moderate: lost>30.9 usable<=28.8 | heavy: lost>28.9 usable<=25.9
+
+D. SELF-TESTS
+  dec 5500 BCE: -62.34  (papers -62.30)  PASS
+  dec 4000 BCE: -58.47  (papers -58.47)  PASS
+  dec 3500 BCE: -57.36  (papers -57.36)  PASS
+  dec 3000 BCE: -56.34  (papers -56.34)  PASS
+  dec 2500 BCE: -55.42  (papers -55.42)  PASS
+  J2000 round trip: -52.6957 vs catalogue -52.6957  PASS
+  astropy cross-check 4000 BCE: -58.4739 vs -58.4739  PASS
+  astropy cross-check 3500 BCE: -57.3565 vs -57.3565  PASS
+  astropy cross-check 2570 BCE: -55.5447 vs -55.5447  PASS
+  1 deg latitude = 1 deg altitude  PASS
+  air mass at 4.6 deg = 11.0 (expected ~11)  PASS
+
+  ALL SELF-TESTS PASSED
+
+E. CROSS-PAPER CLAIMS CHECK (stated altitude vs calculation)
+  Nun                Table 1                Richat Structure   5500 BCE  stated   6.6  computed  6.56  PASS
+  Nun                Table 1                Nabta Playa        5500 BCE  stated   5.2  computed  5.16  PASS
+  Nun                Table 1                Gilf Kebir         5500 BCE  stated   4.2  computed  4.16  PASS
+  Nun                Table 1                Takarkori          5500 BCE  stated   3.1  computed  3.06  PASS
+  Nun                Table 1                Messak             5500 BCE  stated   2.7  computed  2.66  PASS
+  Nun                Table 1                Hierakonpolis      5500 BCE  stated   2.6  computed  2.56  PASS
+  Nun                Table 1                Tassili n'Ajjer    5500 BCE  stated   2.2  computed  2.16  PASS
+  Nun                Table 2                Richat Structure   2570 BCE  stated  13.4  computed 13.36  PASS
+  Nun                Table 2                Nabta Playa        2570 BCE  stated  12.0  computed 11.96  PASS
+  Nun                Table 2                Aswan/Elephantine  2570 BCE  stated  10.4  computed 10.36  PASS
+  Nun                Table 2                Hierakonpolis      2570 BCE  stated   9.4  computed  9.36  PASS
+  Nun                Table 2                Thebes             2570 BCE  stated   8.8  computed  8.76  PASS
+  Nun                Table 2                Herakleopolis      2570 BCE  stated   5.4  computed  5.36  PASS
+  Nun                Table 2                Giza               2570 BCE  stated   4.5  computed  4.48  PASS
+  Nun                Table 2                Alexandria         2570 BCE  stated   3.3  computed  3.26  PASS
+  Eye                Canopus table          Richat Structure   4000 BCE  stated  10.4  computed 10.43  PASS
+  Eye                Canopus table          Gilf Kebir         3800 BCE  stated   8.5  computed  8.48  PASS
+  Eye                Canopus table          Nabta Playa        3600 BCE  stated   9.9  computed  9.93  PASS
+  Eye                Canopus table          Takarkori          3200 BCE  stated   8.7  computed  8.67  PASS
+  Eye                Canopus table          Messak             3200 BCE  stated   8.3  computed  8.27  PASS
+  Eye                Canopus table          Hierakonpolis      3100 BCE  stated   8.4  computed  8.37  PASS
+  Zep Tepi           Corridor text          Richat Structure   5500 BCE  stated   6.6  computed  6.56  PASS
+  Zep Tepi           Corridor text          Richat Structure   4000 BCE  stated  10.4  computed 10.43  PASS
+  Zep Tepi           Corridor text          Hierakonpolis      3100 BCE  stated   8.4  computed  8.37  PASS
+  Seshat             Section on Canopus     Richat Structure   5500 BCE  stated   6.6  computed  6.56  PASS
+  Phase Zero         Corridor text          Elephantine        2570 BCE  stated  10.4  computed 10.37  PASS
+  Phase Zero         Corridor text          Giza               2570 BCE  stated   4.5  computed  4.48  PASS
+  Pyramid as Memory  Canopus text           Giza               2570 BCE  stated   4.5  computed  4.48  PASS
+  Wedjat             Astronomical application Giza               2570 BCE  stated   4.5  computed  4.48  PASS
+  Shemsu Hor         Canopus text           Thebes / Luxor     3500 BCE  stated   7.0  computed  6.94  PASS
+  Shemsu Hor         quoting Malville       Nabta Playa        4500 BCE  stated   8.0  computed  7.82  PASS
+  Zep Tepi / Nun / Shemsu Hor                visibility limit 5500 BCE stated  27.7 computed 27.66  PASS
+  Zep Tepi / Shemsu Hor                      visibility limit 3100 BCE stated  33.5 computed 33.47  PASS
+  Pyramid as Memory / Zep Tepi / Shemsu Hor  visibility limit 2570 BCE stated  34.5 computed 34.46  PASS
+
+  CLAIMS CHECK: ALL PASSED
+
+F. DETECTABILITY UNDER SCHAEFER (1998): winter night, RH 50%, 15 C, moonless
+   margin = faintest visible exo-atmospheric magnitude minus Canopus (-0.74); positive = detectable
+  stage                          alt k_V(zen)  sky mag/as2     ext   margin   margin at aerosol x 2 / 3 / 5 / 10
+  Takarkori genome 5050 BCE      4.3    0.215        22.68    2.46     5.18    4.69 /  4.16 /  3.00 / -0.26
+  Messak ~4500 BCE               5.3    0.244        22.60    2.38     5.23    4.69 /  4.09 /  2.76 / -0.99
+  Gilf Kebir 4400 BCE            7.1    0.221        21.97    1.69     5.66    5.37 /  5.07 /  4.39 /  2.39
+  Nabta ~4050 BCE                8.9    0.266        22.00    1.66     5.70    5.34 /  4.95 /  4.06 /  1.42
+  Hierakonpolis ~3700 BCE        7.1    0.275        22.38    2.11     5.42    4.90 /  4.32 /  3.02 / -0.70
+  Memphis 3100 BCE               3.6    0.271        23.74    3.61     4.38    3.23 /  1.99 / -0.68 / -7.68
+  Giza 2570 BCE                  4.5    0.268        23.20    3.02     4.81    3.95 /  3.02 /  0.97 / -4.54
+
+   Aerosol multiplier at which Canopus is LOST (margin = 0), RH 50%
+  Takarkori genome 5050 BCE    winter x  9.6 (k_V 0.68)  summer x  4.5 (k_V 0.68)
+  Messak ~4500 BCE             winter x  8.7 (k_V 0.83)  summer x  4.1 (k_V 0.82)
+  Gilf Kebir 4400 BCE          winter x 15.3 (k_V 1.07)  summer x  7.5 (k_V 1.07)
+  Nabta ~4050 BCE              winter x 12.5 (k_V 1.34)  summer x  6.3 (k_V 1.34)
+  Hierakonpolis ~3700 BCE      winter x  9.1 (k_V 1.08)  summer x  4.2 (k_V 1.08)
+  Memphis 3100 BCE             winter x  4.5 (k_V 0.60)  summer x  1.8 (k_V 0.60)
+  Giza 2570 BCE                winter x  5.9 (k_V 0.71)  summer x  2.3 (k_V 0.71)
+
+   Canopus-family temples at their building dates (Belmonte et al. 2016; latitudes approximate)
+  Karnak (Thutmose III) 1450 BCE             alt  10.4  margin  5.82 mag
+  Heryshef temple, Herakleopolis 1850 BCE    alt   6.5  margin  5.33 mag
+  Qasr el-Sagha 1850 BCE                     alt   6.0  margin  5.23 mag
+  Mendes 600 BCE                             alt   6.0  margin  5.24 mag
+  Siwa Oracle temple 550 BCE                 alt   7.8  margin  5.53 mag
+
+   Margin against altitude (30N, 50 m, RH 50, default aerosol, winter)
+   alt 10.0: extinction  1.51 mag, margin   5.80
+   alt  8.0: extinction  1.85 mag, margin   5.58
+   alt  6.0: extinction  2.38 mag, margin   5.24
+   alt  5.0: extinction  2.77 mag, margin   4.98
+   alt  4.0: extinction  3.31 mag, margin   4.60
+   alt  3.0: extinction  4.08 mag, margin   4.02
+   alt  2.0: extinction  5.29 mag, margin   3.02
+   alt  1.5: extinction  6.20 mag, margin   2.21
+   alt  1.0: extinction  7.48 mag, margin   1.03
+   alt  0.5: extinction  9.45 mag, margin  -0.86

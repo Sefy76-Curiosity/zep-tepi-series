@@ -1,0 +1,113 @@
+cff-version: 1.2.0
+message: If you use this work, please cite the individual paper you rely on, listed under references.
+title: The Zep Tepi Series
+type: dataset
+authors:
+- family-names: Levy
+  given-names: Sefy
+  orcid: https://orcid.org/0009-0002-0309-4420
+url: https://sefy76-curiosity.github.io/zep-tepi-series/
+repository-code: https://github.com/Sefy76-Curiosity/zep-tepi-series
+license: CC-BY-NC-ND-4.0
+abstract: Ten open-access hypothesis papers on how Saharan pastoral knowledge may have reached Predynastic Egypt, from the Richat Structure to the Great Pyramid.
+references:
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'The Eye of the Sahara Hypothesis: A Predictive Model and 25-Element Testing Protocol for Predynastic Saharan Migration'
+  year: 2026
+  doi: 10.5281/zenodo.18472416
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'Zep Tepi: People Of The First Time Hypothesis - Saharan Cultural Memory and the Origins of Egyptian Sacred Symbolism'
+  year: 2026
+  doi: 10.5281/zenodo.19046277
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'The Shemsu Hor Hypothesis: A Continuation – What Egypt Remembered'
+  year: 2026
+  doi: 10.5281/zenodo.19449606
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'Phase Zero Hypothesis — The Bull in the Sky: Meskhetyu and the Shemsu Hor Path from Nabta Playa to the Giza Plateau'
+  year: 2026
+  doi: 10.5281/zenodo.20150429
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'The Sphinx Hypothesis - Mehit: The Full Eye of Horus'
+  year: 2026
+  doi: 10.5281/zenodo.20727853
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'The Sekhmet-Heka Hypothesis - Magic, Medicine & Memory: Shemsu Hor Predynastic Encoding'
+  year: 2026
+  doi: 10.5281/zenodo.21466635
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'The Pyramid as Memory Hypothesis: The Hill That Rose from the Waters, Made into a Pyramid — Pyramid Texts, Utterance 600'
+  year: 2026
+  doi: 10.5281/zenodo.22070173
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'From Nun To The Stars Hypothesis: The Ladder to the Sky Inside the Great Pyramid — Pyramid Texts, Utterance 572'
+  year: 2026
+  doi: 10.5281/zenodo.22903763
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'Seshat''s Northern Anchor Hypothesis: Phecda–Megrez, Meskhetyu, and the Inherited Origin of Egyptian Sacred Orientation'
+  year: 2026
+  doi: 10.5281/zenodo.23490748
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'The Pyramid for Ascension Hypothesis: Flight from Earth to the Sky Through the Wedjat Sensorium — Pyramid Texts, Utterance 467'
+  year: 2026
+  doi: 10.5281/zenodo.24337708
+  publisher:
+    name: Zenodo

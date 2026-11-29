@@ -1,0 +1,144 @@
+==========================================================================
+ASCENSION ACOUSTICS - the geometric predictions, and nothing more
+==========================================================================
+
+  Frequencies follow from the configured dimensions and dry-air sound speed.
+  How strongly a mode responds, how sharply it is tuned and how long it rings
+  are not computed here.  Prediction 4 supplies a measurement protocol.
+  Census bands are [lower, upper), except that the highest upper endpoint
+  is included.  Distinct mode indices are counted, including degeneracy.
+
+==========================================================================
+CONVENTIONAL TEMPERATURE   T = 20 C   c = 343.21 m/s
+==========================================================================
+
+  King's Chamber: 10.47 x 5.24 x 5.84 m   (volume 320.4 m^3)
+  band                            modes  axial  tang.   obl.  density /Hz
+  -----------------------------------------------------------------------
+  30-90 Hz (lower neighbour)         41      8     22     11         0.68
+  90-150 Hz (NAMED BAND)            117      8     46     63         1.95
+  150-210 Hz (upper neighbour)      240      7     81    152         4.00
+
+  King's Chamber: axial series up to 160 Hz (the modes a single dimension sets)
+    length   10.47 m   f1 =  16.39 Hz   harmonics: 16.4, 32.8, 49.2, 65.6, 82.0, 98.3, 114.7, 131.1, 147.5
+    width     5.24 m   f1 =  32.75 Hz   harmonics: 32.7, 65.5, 98.2, 131.0
+    height    5.84 m   f1 =  29.38 Hz   harmonics: 29.4, 58.8, 88.2, 117.5, 146.9
+
+  Queen's Chamber: 5.75 x 5.23 x 6.23 m   (volume 187.4 m^3)
+  band                            modes  axial  tang.   obl.  density /Hz
+  -----------------------------------------------------------------------
+  70-95 Hz (lower neighbour)         17      2      8      7         0.68
+  95-120 Hz (NAMED BAND)             24      3     11     10         0.96
+  120-145 Hz (upper neighbour)       35      2     16     17         1.40
+
+  Queen's Chamber: axial series up to 160 Hz (the modes a single dimension sets)
+    length    5.75 m   f1 =  29.84 Hz   harmonics: 29.8, 59.7, 89.5, 119.4, 149.2
+    width     5.23 m   f1 =  32.81 Hz   harmonics: 32.8, 65.6, 98.4, 131.2
+    height    6.23 m   f1 =  27.55 Hz   harmonics: 27.5, 55.1, 82.6, 110.2, 137.7
+
+  Dead-end Passage, 16.41 m
+    closed at the far end, open at the other (quarter wave, c/4L) :  5.229 Hz   [inside the 5-6 Hz band]
+    closed at both ends                     (half wave,    c/2L) : 10.457 Hz   [the factor-of-two alternative]
+    Collins (2019) smartphone fundamental                         :  5.130 Hz   [1.9% discrepancy relative to Collins's reported value]
+
+==========================================================================
+KING'S CHAMBER TEMPERATURE SCENARIO, dry air (Sessa et al. 2026, 05:30)   T = 31.4 C   c = 349.82 m/s
+==========================================================================
+
+  King's Chamber: 10.47 x 5.24 x 5.84 m   (volume 320.4 m^3)
+  band                            modes  axial  tang.   obl.  density /Hz
+  -----------------------------------------------------------------------
+  30-90 Hz (lower neighbour)         39      8     21     10         0.65
+  90-150 Hz (NAMED BAND)            109      7     46     56         1.82
+  150-210 Hz (upper neighbour)      231      8     74    149         3.85
+
+  King's Chamber: axial series up to 160 Hz (the modes a single dimension sets)
+    length   10.47 m   f1 =  16.71 Hz   harmonics: 16.7, 33.4, 50.1, 66.8, 83.5, 100.2, 116.9, 133.6, 150.4
+    width     5.24 m   f1 =  33.38 Hz   harmonics: 33.4, 66.8, 100.1, 133.5
+    height    5.84 m   f1 =  29.95 Hz   harmonics: 30.0, 59.9, 89.9, 119.8, 149.8
+
+  Queen's Chamber: 5.75 x 5.23 x 6.23 m   (volume 187.4 m^3)
+  band                            modes  axial  tang.   obl.  density /Hz
+  -----------------------------------------------------------------------
+  70-95 Hz (lower neighbour)         15      2      7      6         0.60
+  95-120 Hz (NAMED BAND)             23      2     12      9         0.92
+  120-145 Hz (upper neighbour)       34      3     14     17         1.36
+
+  Queen's Chamber: axial series up to 160 Hz (the modes a single dimension sets)
+    length    5.75 m   f1 =  30.42 Hz   harmonics: 30.4, 60.8, 91.3, 121.7, 152.1
+    width     5.23 m   f1 =  33.44 Hz   harmonics: 33.4, 66.9, 100.3, 133.8
+    height    6.23 m   f1 =  28.08 Hz   harmonics: 28.1, 56.2, 84.2, 112.3, 140.4
+
+  Dead-end Passage, 16.41 m
+    closed at the far end, open at the other (quarter wave, c/4L) :  5.329 Hz   [inside the 5-6 Hz band]
+    closed at both ends                     (half wave,    c/2L) : 10.659 Hz   [the factor-of-two alternative]
+    Collins (2019) smartphone fundamental                         :  5.130 Hz   [3.9% discrepancy relative to Collins's reported value]
+
+==========================================================================
+KING'S CHAMBER TEMPERATURE SCENARIO, dry air (Sessa et al. 2026, 10:00)   T = 32 C   c = 350.17 m/s
+==========================================================================
+
+  King's Chamber: 10.47 x 5.24 x 5.84 m   (volume 320.4 m^3)
+  band                            modes  axial  tang.   obl.  density /Hz
+  -----------------------------------------------------------------------
+  30-90 Hz (lower neighbour)         38      8     20     10         0.63
+  90-150 Hz (NAMED BAND)            110      7     47     56         1.83
+  150-210 Hz (upper neighbour)      230      8     74    148         3.83
+
+  King's Chamber: axial series up to 160 Hz (the modes a single dimension sets)
+    length   10.47 m   f1 =  16.72 Hz   harmonics: 16.7, 33.4, 50.2, 66.9, 83.6, 100.3, 117.1, 133.8, 150.5
+    width     5.24 m   f1 =  33.41 Hz   harmonics: 33.4, 66.8, 100.2, 133.7
+    height    5.84 m   f1 =  29.98 Hz   harmonics: 30.0, 60.0, 89.9, 119.9, 149.9
+
+  Queen's Chamber: 5.75 x 5.23 x 6.23 m   (volume 187.4 m^3)
+  band                            modes  axial  tang.   obl.  density /Hz
+  -----------------------------------------------------------------------
+  70-95 Hz (lower neighbour)         15      2      7      6         0.60
+  95-120 Hz (NAMED BAND)             23      2     12      9         0.92
+  120-145 Hz (upper neighbour)       34      3     14     17         1.36
+
+  Queen's Chamber: axial series up to 160 Hz (the modes a single dimension sets)
+    length    5.75 m   f1 =  30.45 Hz   harmonics: 30.4, 60.9, 91.3, 121.8, 152.2
+    width     5.23 m   f1 =  33.48 Hz   harmonics: 33.5, 67.0, 100.4, 133.9
+    height    6.23 m   f1 =  28.10 Hz   harmonics: 28.1, 56.2, 84.3, 112.4, 140.5
+
+  Dead-end Passage, 16.41 m
+    closed at the far end, open at the other (quarter wave, c/4L) :  5.335 Hz   [inside the 5-6 Hz band]
+    closed at both ends                     (half wave,    c/2L) : 10.669 Hz   [the factor-of-two alternative]
+    Collins (2019) smartphone fundamental                         :  5.130 Hz   [4.0% discrepancy relative to Collins's reported value]
+
+==========================================================================
+SUMMARY - calculated from the current settings
+==========================================================================
+
+  King's Chamber, 90-150 Hz (named band):
+    117 modes at 20 C
+    109 modes at 31.4 C
+    110 modes at 32 C
+
+  Queen's Chamber, 95-120 Hz (named band):
+    24 modes at 20 C
+    23 modes at 31.4 C
+    23 modes at 32 C
+
+  Dead-end Passage quarter-wave fundamental:
+    5.228742 Hz at 20 C
+    5.329440 Hz at 31.4 C
+    5.334687 Hz at 32 C
+
+  Passage result: INSIDE the configured 5-6 Hz band at every tested temperature.
+
+  READING: a calculated frequency inside a named band does not establish
+  privileged decay time or modal Q.  Those require measurements against the
+  neighbouring bands.  Quarter-wave and half-wave passage cases differ by
+  exactly a factor of two.  Geometry alone establishes neither amplitude nor
+  physiological exposure, ritual use or ancient intent.
+
+  REFERENCE TEXT FROM THE PAPER (fixed quotations, not current-run results):
+    King's Chamber: "more than a hundred modes between 90 and 150 Hz"
+    Queen's Chamber: "some two dozen between 95 and 120 Hz"
+    Passage: "a 31.3-cubit passage (16.41 m) closed at its far end
+    gives about 5.2 Hz"; the paper predicts a fundamental between 5 and 6 Hz.
+    These quotations refer to the paper's original inputs.  Edited settings
+    need not reproduce them.
+==========================================================================

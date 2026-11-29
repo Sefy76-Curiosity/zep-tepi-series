@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sefy76-curiosity.github.io/zep-tepi-series/sitemap.txt
