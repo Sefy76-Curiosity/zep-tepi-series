@@ -381,6 +381,9 @@ dl.st .k-test{border-left-color:var(--copper)}
 .fig img{display:block;width:100%;height:auto;border-radius:16px;box-shadow:var(--shadow)}
 .fig figcaption{color:var(--muted);font-size:.93rem;margin-top:10px;max-width:720px}
 .fig[hidden]{display:none}
+.mapfig{max-width:1100px}
+.mapscroll{overflow-x:auto;border-radius:16px;box-shadow:var(--shadow)}
+.mapscroll img{min-width:760px;border-radius:16px;box-shadow:none}
 .paper-row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
 .cards3,.cards4{display:grid;gap:12px;margin:18px 0;max-width:1000px}
 .cards3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
@@ -389,13 +392,13 @@ dl.st .k-test{border-left-color:var(--copper)}
 .cards3 b{display:block;font-size:1.05rem;margin-bottom:6px}
 .cards4 .yr{display:block;font-size:.8rem;color:var(--muted);margin-bottom:8px;line-height:1.35}
 .cards4 b{display:block;font:700 1.9rem var(--serif);color:var(--gold-d);margin-bottom:2px}
-ol.route{list-style:none;margin:22px 0 8px;padding:0 0 0 0;max-width:720px;counter-reset:r;position:relative}
-ol.route li{position:relative;padding:0 0 22px 56px;counter-increment:r}
-ol.route li::before{content:counter(r);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--lapis);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid var(--gold)}
-ol.route li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;border-left:3px dotted var(--gold-d)}
-ol.route li:last-child::after{display:none}
-ol.route b{display:block;font-size:1.05rem}
-ol.route span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+ol.stops{list-style:none;margin:22px 0 8px;padding:0 0 0 0;max-width:720px;counter-reset:r;position:relative}
+ol.stops li{position:relative;padding:0 0 22px 56px;counter-increment:r}
+ol.stops li::before{content:counter(r);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--lapis);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid var(--gold)}
+ol.stops li::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;border-left:3px dotted var(--gold-d)}
+ol.stops li:last-child::after{display:none}
+ol.stops b{display:block;font-size:1.05rem}
+ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
 .tl{max-width:760px;margin:24px 0;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
 .tl-row{margin:0 0 14px}.tl-lab{display:block;font-size:.92rem;margin-bottom:5px}
 .tl-track{position:relative;height:16px;background:color-mix(in srgb,var(--line) 70%,transparent);border-radius:8px}
@@ -514,15 +517,17 @@ ol.route span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <h2>The route: stepping stones through the highlands</h2>
 
   <p>If people left the drying Sahara and reached the Nile, how did they travel? The papers propose not a single road but a chain of stepping stones: highland areas where springs and seepage kept water going while the lowlands dried.</p>
-  <ol class="route">
-    <li><b>Richat Structure</b><span>Mauritania. The proposed starting point.</span></li>
-    <li><b>Tassili n&rsquo;Ajjer</b><span>A highland plateau in the central Sahara.</span></li>
-    <li><b>Tadrart Acacus and Takarkori</b><span>A mountain area in Libya. A rock shelter at Takarkori yielded the ancient DNA published in 2025.</span></li>
-    <li><b>Messak Settafet</b><span>A plateau with ceremonial stone platforms radiocarbon-dated to about 5,150 to 5,290 years ago, among hundreds, probably thousands, of stone structures.</span></li>
-    <li><b>Gilf Kebir</b><span>A plateau named by Kuper and Kr&ouml;pelin as a refuge that kept settlement after 5300 BCE.</span></li>
-    <li><b>The Nile Valley</b><span>Upper Egypt, near Hierakonpolis.</span></li>
+  <figure class="fig mapfig"><div class="mapscroll"><img src="img-corridor-map.jpg" width="2166" height="480" alt="A map of North Africa as it may have looked while green, with seven numbered stations from the Richat Structure in the west to Hierakonpolis on the Nile in the east, joined by a dashed line." loading="lazy"></div>
+  <figcaption>The seven stations of the proposed corridor, from west to east. The dashed line joins them on the map. It is not a travel path.</figcaption></figure>
+  <ol class="stops">
+    <li><b>Richat Structure</b><span>Mauritania. The proposed starting point, with springs and temporary pools.</span></li>
+    <li><b>Tassili n&rsquo;Ajjer</b><span>Algeria. A highland plateau with springs and dry riverbeds.</span></li>
+    <li><b>Tadrart Acacus and Takarkori</b><span>Libya. A rock shelter near an ancient lake. It yielded the ancient DNA published in 2025.</span></li>
+    <li><b>Messak Settafet</b><span>Libya. A plateau with ceremonial stone platforms radiocarbon-dated to about 5,150 to 5,290 years ago, among hundreds, probably thousands, of stone structures.</span></li>
+    <li><b>Gilf Kebir</b><span>Egypt. A plateau named by Kuper and Kr&ouml;pelin as a refuge that kept settlement after 5300 BCE.</span></li>
+    <li><b>Nabta Playa</b><span>Egypt. A seasonal lake basin with a cattle cult dated to roughly 5550 to 3450 BCE.</span></li>
+    <li><b>Hierakonpolis</b><span>Egypt. On the Nile in Upper Egypt, where the markers in Part 8 appear.</span></li>
   </ol>
-  <p class="smallnote">A schematic of the proposed route. It is not a map and not to scale.</p>
   <figure class="fig photo"><img src="img-highland-route.jpg" alt="A highland plateau with springs, grass and a small party of herders and cattle moving through." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A highland plateau with springs, grass and a small party of herders and cattle moving through. An illustration, not a reconstruction.</figcaption></figure>
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The highlands as refuges, the Takarkori DNA and the dated Messak monuments are published evidence.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That these highlands formed a corridor that people followed to the Nile.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The papers say the timing of each stop is assumed, not dated. It is a proposed order of stages, not a dated itinerary.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Looking for transitional sites along the route, and for matching signals in dust and in cattle DNA. The first paper says finding none of these would weaken the corridor model.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a><a class="btn ghost" href="zep-tepi-people-of-the-first-time.html">Read Paper 2</a><a class="btn ghost" href="shemsu-hor.html">Read Paper 3</a></div>
