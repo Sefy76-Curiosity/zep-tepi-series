@@ -362,7 +362,7 @@ details.toc summary{cursor:pointer;font-weight:600;color:var(--gold-d)}
 details.toc ol{margin:10px 0 0;padding-left:1.4em}details.toc li{margin:4px 0}
 details.toc a{color:var(--ink)}
 .stage{padding:52px 0 8px;border-top:1px solid var(--line);margin-top:40px;scroll-margin-top:70px}
-.stage .snum .side{margin-left:10px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:.7rem;color:var(--muted);letter-spacing:.1em}
+.stage .snum .side_unused{margin-left:10px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:.7rem;color:var(--muted);letter-spacing:.1em}
 .stage.sidepath{background:color-mix(in srgb,var(--surface) 45%,transparent)}
 .stage .snum{font:700 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin:0 0 6px}
 .stage h2{margin:0 0 14px}
@@ -415,7 +415,16 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
 .dots i.on{background:var(--gold)}
 .dots i.on.grey{background:#8a93a3;border-color:#6b7380}
 .dots.small i{width:13px;height:13px;border-width:2px;gap:0}
-.closing{padding:56px 0 64px}
+.closing{padding:40px 0 64px}
+section.paperhead{background:var(--night2);color:#f4efe2;padding:46px 0 40px;margin-top:64px;scroll-margin-top:70px}
+section.paperhead.sidepath{background:#1d2a40}
+section.paperhead h2{color:#f4efe2;margin:4px 0 8px}
+.ph-k{font:700 .8rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0}
+.ph-k .side{margin-left:10px;padding:2px 9px;border:1px solid rgba(217,164,65,.5);border-radius:999px;font-size:.7rem;letter-spacing:.1em}
+.ph-sub{font-size:1.1rem;opacity:.9;max-width:42em;margin:0 0 14px}
+section.paperhead .btn{background:transparent;color:#f4efe2;border:1px solid rgba(244,239,226,.45)}
+section.paperhead + .stage{border-top:0;margin-top:0}
+ol.tocl{padding-left:1.2em}ol.tocl>li{margin:8px 0;font-weight:600}ol.tocl ul{margin:4px 0 0;padding-left:1.2em;font-weight:400}
 </style>
 </head>
 <body>
@@ -444,11 +453,11 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <p class="kicker">Start here</p>
   <div class="prose">
     <p class="big">Ancient Egypt&rsquo;s first symbols, rituals and sacred ideas had to come from somewhere. This series explores one possibility: that part of the answer lies in the Sahara, which was not always a desert.</p>
-    <p>The papers are written for specialists. This page is the long way in for everyone else: the whole argument, one step at a time, without the jargon. Everything on it is a <b>hypothesis</b>, an idea set out so that it can be tested and dropped if the evidence says no.</p>
+    <p>The papers are written for specialists. This page is the long way in for everyone else, without the jargon. It follows the reading order on the home page, one paper at a time. Everything on it is a <b>hypothesis</b>, an idea set out so that it can be tested and dropped if the evidence says no.</p>
     <p>The series mostly assembles research that others have published: climate records, ancient DNA, archaeology, geology and texts. The second paper adds one analysis of its own, a search for ancient germs in published DNA data, and the pyramid papers add calculations. The question is what all of these pieces look like when they are placed side by side.</p>
   </div>
   <div class="read-box" style="margin-top:22px">
-    <b>How to read each part</b>
+    <b>How to read each section</b>
     <ul>
       <li><b>Documented</b> means published evidence, mostly by other researchers.</li>
       <li><b>Proposed</b> means what the series suggests, which is not a finding.</li>
@@ -456,12 +465,18 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
       <li><b>Could be tested by</b> means what would support the idea or count against it.</li>
     </ul>
   </div>
-  <details class="toc"><summary>All the parts</summary><ol><li><a href="#p1">The Question</a></li><li><a href="#p2">A Green Sahara</a></li><li><a href="#p3">A Place that Fits the Description: The Richat Structure - The Eye of the Sahara</a></li><li><a href="#p4">Puzzles in Early Egypt</a></li><li><a href="#p5">The Route: Stepping Stones through the Highlands</a></li><li><a href="#p6">Following the People through their DNA</a></li><li><a href="#p7">A Question about Ancient Germs</a></li><li><a href="#p8">What Egypt remembered: Shemsu Hor - The Followers of Horus</a></li><li><a href="#p9">The Eye of Horus: Wedjat - A Symbol that may Remember...</a></li><li><a href="#p10">The Sphinx: Who named it, why? and when?</a></li><li><a href="#p11">Medicine and Magic, in the wrong order</a></li><li><a href="#p12">Phase Zero: a missing first step</a></li><li><a href="#p13">The Great Pyramid, from the outside</a></li><li><a href="#p14">Inside the Great Pyramid: a ladder to the sky</a></li><li><a href="#p15">How did they find true north?</a></li><li><a href="#p16">A Pyramid built to be walked through?</a></li><li><a href="#p17">How the whole thing could be proven wrong</a></li></ol></details>
+  <details class="toc"><summary>Contents</summary><ol class="tocl"><li><a href="#paper1">Paper 1 &middot; The Eye of the Sahara</a><ul><li><a href="#s1">The Question</a></li><li><a href="#s4">Puzzles in Early Egypt</a></li><li><a href="#s2">A Green Sahara</a></li><li><a href="#s3">A Place that Fits the Description: The Richat Structure - The Eye of the Sahara</a></li><li><a href="#s9">The Eye of Horus: Wedjat - A Symbol that may Remember...</a></li><li><a href="#s17">How the Idea could be Proven Wrong</a></li></ul></li><li><a href="#paper2">Paper 2 &middot; Zep Tepi: People of the First Time</a><ul><li><a href="#s5">The Route: Stepping Stones through the Highlands</a></li><li><a href="#s6">Following the People through their DNA</a></li><li><a href="#s7">A Question about Ancient Germs</a></li></ul></li><li><a href="#paper3">Paper 3 &middot; The Shemsu Hor Hypothesis</a><ul><li><a href="#s8">What Egypt remembered: Shemsu Hor - The Followers of Horus</a></li></ul></li><li><a href="#paper5">Paper 5 &middot; The Sphinx Hypothesis and its Addendum</a> (side path)<ul><li><a href="#s11">The Sphinx: Who named it, why? and when?</a></li></ul></li><li><a href="#paper6">Paper 6 &middot; The Sekhmet-Heka Hypothesis</a> (side path)<ul><li><a href="#s12">Medicine and Magic, in the wrong order</a></li></ul></li><li><a href="#paper4">Paper 4 &middot; Phase Zero: The Bull in the Sky</a><ul><li><a href="#s10">Phase Zero: a missing first step</a></li></ul></li><li><a href="#paper7">Paper 7 &middot; The Pyramid as Memory Hypothesis</a><ul><li><a href="#s13">The Great Pyramid, from the outside</a></li></ul></li><li><a href="#paper8">Paper 8 &middot; From Nun to the Stars</a><ul><li><a href="#s14">Inside the Great Pyramid: a ladder to the sky</a></li></ul></li><li><a href="#paper9">Paper 9 &middot; Seshat&rsquo;s Northern Anchor Hypothesis</a> (side path)<ul><li><a href="#s15">How did they find true north?</a></li></ul></li><li><a href="#paper10">Paper 10 &middot; The Pyramid for Ascension Hypothesis</a><ul><li><a href="#s16">A Pyramid built to be walked through?</a></li></ul></li></ol></details>
 </div></section>
 
 
-<section class="stage" id="p1"><div class="wrap">
-  <p class="snum">Part 1 &middot; Paper 1</p>
+<section class="paperhead" id="paper1"><div class="wrap">
+  <p class="ph-k">Paper 1</p>
+  <h2>The Eye of the Sahara</h2>
+  <p class="ph-sub">Could the creation story remember a real landscape, and can that be tested?</p>
+  <p><a class="btn ghost" href="eye-of-the-sahara.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s1"><div class="wrap">
+  <p class="snum">Paper 1 &middot; 1 of 6</p>
   <h2>The Question</h2>
 
   <p>Egyptian tradition has a name for the moment of creation: <b>Zep Tepi</b>, &ldquo;the First Time.&rdquo; Before the world existed there was only <b>Nun</b>, an endless dark water. Then a mound of land rose out of it and became the first solid ground.</p>
@@ -470,55 +485,90 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-prop"><dt>Proposed</dt><dd>That the recurring image of a mound rising from water may preserve, alongside its religious meaning, a memory of a real place.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The paper says plainly that it is a predictive model, not a report of findings. It also says the usual symbolic reading remains the default in Egyptology.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a></div>
 </div></section>
-<section class="stage" id="p2"><div class="wrap">
-  <p class="snum">Part 2 &middot; Paper 1</p>
+<section class="stage" id="s4"><div class="wrap">
+  <p class="snum">Paper 1 &middot; 2 of 6</p>
+  <h2>Puzzles in Early Egypt</h2>
+
+  <p>The usual account of early Egypt is local continuity: villages on the Nile grew into towns, and a state grew out of them. The first paper lists findings from the Predynastic record that fit that account less cleanly. Each is published by others, and each could be explained on its own. What the paper notices is that they all point west, in the same narrow window of time.</p>
+  <div class="cards3">
+    <div><b>Hard-stone vessels</b>From about 4000 BCE Egyptian craftsmen were making vessels from very hard stone, and the earliest are already skilled work. Some sources are known, such as a lava flow near Cairo and a quarry in Lower Nubia. For others the ancient quarries are still unknown, and a standard microscope cannot tell several possible sources apart. Chemical analysis can.</div>
+    <div><b>Ancient genomes</b>Ancient genomes now exist from three independent North African sites, and they show a distinct North African lineage across the region. A man from Nuwayrat who lived between 2855 and 2570 BCE is the first whole genome from an Old Kingdom Egyptian. About 77.6% of his ancestry is modelled as Middle Neolithic Moroccan, and the rest as Neolithic Mesopotamian. Isotope results are consistent with him growing up in the Nile Valley, so the ancestry was already there.</div>
+    <div><b>A named western people</b>The Libyan Palette (about 3200 to 3000 BCE) shows conflict with a people the Egyptians called the Tehenu. Later texts place the Tehenu to Egypt&rsquo;s west. Rock art in the Western Desert also shows long contact between the desert and the Nile.</div>
+  </div>
+  <p>A trade-only explanation would need a separate reason for each of these. The paper&rsquo;s argument is that a migration model explains all of them with a single mechanism.</p>
+  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The vessel sourcing studies, the genomes and the Libyan Palette are published and peer-reviewed by others.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That one migration, from the drying Sahara, is the common cause.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>No isotope study of Predynastic Hierakonpolis remains has been published, and the paper does not claim one. The biological case rests on genomic evidence alone.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>An isotope study of Predynastic Hierakonpolis remains, which the paper states as a test that could count against the idea.</dd></div></dl>
+  <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a></div>
+</div></section>
+<section class="stage" id="s2"><div class="wrap">
+  <p class="snum">Paper 1 &middot; 3 of 6</p>
   <h2>A Green Sahara</h2>
 
-  <p>Between about 14,800 and 5,500 years ago, shifts in the monsoon turned the Sahara into grassland dotted with seasonal lakes, from the Atlantic coast to the Nile. It stayed that way for nearly ten thousand years. People lived across the whole region, not just along its edges.</p>
+  <p>Between about 14,800 and 5,500 years ago, shifts in the monsoon turned the Sahara into grassland dotted with seasonal lakes, from the Atlantic coast to the Nile. It stayed that way for nearly ten thousand years, longer than the whole of recorded Egyptian history that came after it.</p>
   <figure class="fig photo"><img src="img-green-sahara.jpg" alt="The Green Sahara: grassland, a shallow lake and herders with cattle." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>The Green Sahara: grassland, a shallow lake and herders with cattle. An illustration, not a reconstruction.</figcaption></figure>
   <p>Then it ended. On a geological timescale the change was abrupt, but it was not even. The low basins dried first, while highland plateaus and massifs kept water and pasture for longer. So people were pushed toward shrinking refuges, not all at once.</p>
   <p>Researchers Rudolph Kuper and Stefan Kr&ouml;pelin counted this directly. They gathered radiocarbon dates from 150 excavations across Egypt, Sudan, Libya and Chad. Their count shows settlement in the Egyptian Sahara ending abruptly around 5300 BCE, except in refuges such as the Gilf Kebir plateau, and a movement out toward the Nile Valley and the Sudanese Sahara. They also noted that this exodus coincides with the rise of settled life along the Nile, and that Saharan cattle herding became an essential part of Neolithic life there.</p>
-  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The green phase and its end are established by climate records (cave deposits, seabed cores) and by Kuper and Kr&ouml;pelin&rsquo;s dated count of excavations.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That some of the people leaving the drying Sahara carried more than cattle with them. That is the question the rest of the series follows.</dd></div></dl>
+  <p>The paper proposes that the likely pathway was not a single river but a stepping-stone network of highlands and fossil water sources, where water lasted longer as the lowlands dried.</p>
+  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The green phase and its end are established by climate records (cave deposits, seabed cores) and by Kuper and Kr&ouml;pelin&rsquo;s dated count of excavations.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That highland refuges formed a corridor that people followed toward the Nile.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>A Sahara climate researcher quoted in the paper calls the highland corridor plausible, but says it still needs a demonstration that archaeology is preferentially found along it.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a></div>
 </div></section>
-<section class="stage" id="p3"><div class="wrap">
-  <p class="snum">Part 3 &middot; Papers 1 and 2</p>
+<section class="stage" id="s3"><div class="wrap">
+  <p class="snum">Paper 1 &middot; 4 of 6</p>
   <h2>A Place that Fits the Description:<br>The Richat Structure - The Eye of the Sahara</h2>
 
-  <p>If the creation-mound image remembers a real landscape, it should be possible to say what that landscape looked like and look for it. The first paper fixed four tests <b>before</b> looking at any candidate, so that no result could be adjusted afterwards:</p>
+  <p>If the creation-mound image remembers a real landscape, it should be possible to say what that landscape looked like and look for it. The paper fixed four tests <b>before</b> looking at any candidate, so that no result could be adjusted afterwards:</p>
   <ol class="steps-list">
     <li><b>Scale.</b> Big enough to support a population for many generations.</li>
     <li><b>Water.</b> Independently documented water at the structure itself during the green period.</li>
     <li><b>People.</b> Physical evidence that people were actually there then.</li>
     <li><b>A rise from water.</b> A central elevation with standing or retained water around it.</li>
   </ol>
-  <p>Every known Saharan formation of a similar kind (a dome, an uplift or a crater) was checked. Across the first two papers that came to twenty-eight, and twenty-seven failed. The one that passed all four was the <b>Richat Structure</b> in Mauritania.</p>
+  <p>Every known Saharan formation with a comparable dome, uplift or crater shape was checked against them: twenty-one in all. Only one has a documented record on every line the paper tests. That one is the <b>Richat Structure</b> in Mauritania.</p>
   <figure class="fig photo"><img src="img-richat-green.jpg" alt="The Richat Structure as it may have looked while the Sahara was green." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>The Richat Structure as it may have looked while the Sahara was green. An illustration, not a reconstruction.</figcaption></figure>
-  <p>The Richat is a roughly circular, eroded dome about 40 to 50 kilometres across, with a central uplift and rings of rock. Studies of the area report springs, flood-fed valleys and temporary pools, with lake and valley deposits radiocarbon-dated to between about 15,000 and 7,730 years ago. Excavators report very old stone tools there, later use of the valley waters, rock art showing elephants, and many stone monuments.</p>
-  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The geology and the Holocene water records are published by others. So are the stone tools, rock art and monuments.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the Richat is the best candidate for the landscape behind the creation-mound image. The second paper words it as the best candidate, not an established origin.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>None of the stone monuments around the Richat has been dated, and the one radiocarbon date on ash from the structure has no recorded context. The paper says direct fieldwork there is not currently possible.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Chemical analysis of Egyptian hard-stone vessels against the Richat&rsquo;s rocks. The paper calls it the fastest and cheapest test. A mismatch would end the claim that the Richat supplied the vessel stone.</dd></div></dl>
-  <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a><a class="btn ghost" href="zep-tepi-people-of-the-first-time.html">Read Paper 2</a></div>
-</div></section>
-<section class="stage" id="p4"><div class="wrap">
-  <p class="snum">Part 4 &middot; Paper 1</p>
-  <h2>Puzzles in Early Egypt</h2>
-
-  <p>The usual account of early Egypt is local: villages on the Nile grew into towns, and a state grew out of them. The first paper points to three findings that fit that account less cleanly. Each is published by others, and each could be explained on its own. What the paper notices is that they all lean west, in the same window of time.</p>
-  <div class="cards3">
-    <div><b>Hard-stone vessels</b>From about 4000 BCE Egyptian craftsmen were making vessels from very hard stone, and the earliest are already skilled work. Some sources are known, such as a lava flow near Cairo and a quarry in Lower Nubia. For others the ancient quarries are still unknown, and a standard microscope cannot tell several possible sources apart. Chemical analysis can.</div>
-    <div><b>A genome</b>In 2025 researchers sequenced the genome of a man from Nuwayrat who lived between 2855 and 2570 BCE. About 77.6% of his ancestry is modelled as coming from Middle Neolithic Morocco, and the rest from Neolithic Mesopotamia. Isotope tests suggest he grew up in the Nile Valley, so the ancestry was already established there.</div>
-    <div><b>A western people</b>The Libyan Palette (about 3200 to 3000 BCE) shows conflict with a people the Egyptians called the Tehenu. Later texts place the Tehenu to Egypt&rsquo;s west. Rock art in the Western Desert also shows long contact between the desert and the Nile.</div>
-  </div>
-  <p>The paper&rsquo;s argument is that a trade-only explanation needs a separate reason for each, while a single migration out of the drying Sahara explains all three with one cause.</p>
-  <p>A fourth puzzle comes from a later paper and is a different kind of evidence, because it is about writing, not objects:</p>
-  <div class="cards3"><div><b>Medicine in the wrong order</b>Egypt&rsquo;s oldest medical texts are the most practical and its newest are the most magical, the opposite of what a state inventing medicine would be expected to show. The sixth paper sets out the counts in Part 11.</div></div>
-  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The vessel sourcing studies, the Nuwayrat genome and the Libyan Palette are all published and peer-reviewed.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That one migration, driven by the drying of the Sahara from about 5300 BCE, is the common cause.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>No isotope study of Predynastic Hierakonpolis remains has been published, and the paper does not claim one. The genome is a single individual.</dd></div></dl>
+  <p>The Richat is a roughly circular, eroded dome about 40 to 50 kilometres across, with a central uplift and rings of rock. Studies of the area report springs, flood-fed valleys and temporary pools, with lake and valley deposits radiocarbon-dated to between about 15,000 and 7,730 years ago. Excavators report very old stone tools there, later use of the valley waters, rock art showing elephants at a site called Tililit, and a great many stone monuments.</p>
+  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The geology and the water records are published by others. So are the stone tools, the rock art and the existence of the monuments.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the Richat is the origin point of the Zep Tepi image. The paper states this as a specific claim that can be tested and dropped.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The paper says only the basic criteria rest on dated evidence. The plant evidence is circumstantial, the rock art is undated and the geochemical match is untested. The stone monuments are not excavated or dated, and direct archaeological investigation there is not currently possible.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Chemical analysis of Egyptian hard-stone vessels against the Richat&rsquo;s rocks. The paper calls it the fastest and cheapest test. A mismatch alone would end the claim that the Richat supplied the vessel stone.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a></div>
 </div></section>
-<section class="stage" id="p5"><div class="wrap">
-  <p class="snum">Part 5 &middot; Papers 1 to 3</p>
+<section class="stage" id="s9"><div class="wrap">
+  <p class="snum">Paper 1 &middot; 5 of 6</p>
+  <h2>The Eye of Horus:<br>Wedjat - A Symbol that may Remember...</h2>
+
+  <p>Near its end, the paper adds a short section that it labels an <b>interpretive aside</b>, not evidence. It rests on pattern recognition, not independent physical measurement.</p>
+  <p>The Eye of Horus (the <b>Wedjat</b>) is one of Egypt&rsquo;s best-known symbols. Later in Egyptian history its six parts were read as fractions: &frac12;, &frac14;, &#8539;, 1/16, 1/32 and 1/64. The drawn eye is not attested before the Third Dynasty, but what the name refers to is older. In the oldest religious texts, the offerings given to the dead king are themselves called &ldquo;Horus&rsquo;s eye.&rdquo;</p>
+  <p>The paper traces two further strands toward the Sahara. Cattle engraved on the Messak plateau have eyes with a tear and a spiral, like the later Egyptian eye. And a cattle cult at Nabta Playa is dated to roughly 5550 to 3450 BCE, centuries before the cow goddess Bat appears in the Nile Valley. The paper proposes that the Wedjat is where three strands were joined: a Saharan way of drawing the eye of the sacred animal, a Nile Valley rite of painting the eye and offering the bull, and a measure that halves.</p>
+  <figure class="fig photo"><img src="img-messak-cattle-engravings.jpg" alt="A sandstone rock face in the Sahara with engraved cattle." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A sandstone rock face in the Sahara with engraved cattle. An illustration, not a reconstruction.</figcaption></figure>
+  <p>It also notes that the Canopus star would have been visible all along the proposed corridor, but a little lower at each stop: about 10 degrees above the horizon at the Richat around 4000 BCE, and lowest, about 7 degrees, at Tassili n&rsquo;Ajjer.</p>
+  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The Messak cattle engravings, the Nabta Playa dates, the texts that call offerings &ldquo;Horus&rsquo;s eye&rdquo; and the star altitudes are published or can be calculated.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the Wedjat joins a Saharan way of drawing the eye with a Nile Valley rite and a halving measure.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The paper labels this section an interpretive aside, not additional confirmation. It says the echo between the Eye and the rings of the Richat is an interpretive reading, not evidence, and that the numbers behind the Canopus pattern are not in doubt but the conclusion drawn from them is.</dd></div></dl>
+  <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a></div>
+</div></section>
+<section class="stage" id="s17"><div class="wrap">
+  <p class="snum">Paper 1 &middot; 6 of 6</p>
+  <h2>How the Idea could be Proven Wrong</h2>
+
+  <p>The paper says plainly what result would end its specific claim. It sets out twenty-five tests in five groups. None has been run to completion, and several cannot currently be run at all:</p>
+  <ol class="steps-list">
+    <li><b>Chemistry of hard-stone vessels</b>, compared with the Richat&rsquo;s rocks. A mismatch here would, by itself, end the claim that the Richat supplied the vessel stone.</li>
+    <li><b>Ancient DNA and isotopes</b> from people, looking for a western Saharan link.</li>
+    <li><b>Surveys at the Richat itself</b>, for signs of habitation, once that becomes possible.</li>
+    <li><b>Textile and material-culture traditions</b>, such as the way fibre is twisted, and shared motifs.</li>
+    <li><b>Transitional sites along the corridor</b>, a shift in dust isotopes and shared cattle DNA.</li>
+  </ol>
+  <p>The first group is the most practical. The author contacted the British Museum and the Petrie Museum and identified nineteen candidate objects across both. The Petrie Museum has confirmed that non-destructive analysis on site by an outside researcher is permitted. The British Museum has pointed enquiries toward a European mobile heritage-science programme, and an application there was in preparation. No testing had been performed. The paper invites any researcher with portable equipment to make contact.</p>
+  <figure class="fig photo"><img src="img-museum-analysis.jpg" alt="A museum bench where a hard-stone vessel is examined with a portable, non-destructive analyser." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A museum bench where a hard-stone vessel is examined with a portable, non-destructive analyser. An illustration, not a reconstruction.</figcaption></figure>
+  <p>If the results fit, the paper says the Richat becomes a serious candidate. If they do not, the specific claim has to be withdrawn, and the question of where the tradition came from is reopened.</p>
+  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The museum contacts and the candidate objects are described in the paper, and no testing has yet been performed.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>A negative result in one group weakens only what that group tests. The wider idea of a Saharan migration would be weakened by a negative Richat result, but not falsified.</dd></div></dl>
+  <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a></div>
+</div></section>
+<section class="paperhead" id="paper2"><div class="wrap">
+  <p class="ph-k">Paper 2</p>
+  <h2>Zep Tepi: People of the First Time</h2>
+  <p class="ph-sub">Who might have walked from the Sahara to the Nile, and what does the evidence along the way say?</p>
+  <p><a class="btn ghost" href="zep-tepi-people-of-the-first-time.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s5"><div class="wrap">
+  <p class="snum">Paper 2 &middot; 1 of 3</p>
   <h2>The Route:<br>Stepping Stones through the Highlands</h2>
 
-  <p>If people left the drying Sahara and reached the Nile, how did they travel? The papers propose not a single road but a chain of stepping stones: highland areas where springs and seepage kept water going while the lowlands dried.</p>
+  <p>If people left the drying Sahara and reached the Nile, how did they travel? The second paper lays the journey out as seven segments, each with documented water sources and archaeological evidence. It is a chain of highland stepping stones, not a single road.</p>
   <figure class="fig mapfig"><div class="mapscroll"><img src="img-corridor-map.jpg" width="2166" height="480" alt="A map of North Africa as it may have looked while green, with seven numbered stations from the Richat Structure in the west to Hierakonpolis on the Nile in the east, joined by a dashed line." loading="lazy"></div>
   <figcaption>The seven stations of the proposed corridor, from west to east. The dashed line joins them on the map. It is not a travel path.</figcaption></figure>
   <ol class="stops">
@@ -528,14 +578,14 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
     <li><b>Messak Settafet</b><span>Libya. A plateau with ceremonial stone platforms radiocarbon-dated to about 5,150 to 5,290 years ago, among hundreds, probably thousands, of stone structures.</span></li>
     <li><b>Gilf Kebir</b><span>Egypt. A plateau named by Kuper and Kr&ouml;pelin as a refuge that kept settlement after 5300 BCE.</span></li>
     <li><b>Nabta Playa</b><span>Egypt. A seasonal lake basin with a cattle cult dated to roughly 5550 to 3450 BCE.</span></li>
-    <li><b>Hierakonpolis</b><span>Egypt. On the Nile in Upper Egypt, where the markers in Part 8 appear.</span></li>
+    <li><b>Hierakonpolis</b><span>Egypt. On the Nile in Upper Egypt, where the evidence for the Followers of Horus appears (Paper 3).</span></li>
   </ol>
   <figure class="fig photo"><img src="img-highland-route.jpg" alt="A highland plateau with springs, grass and a small party of herders and cattle moving through." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A highland plateau with springs, grass and a small party of herders and cattle moving through. An illustration, not a reconstruction.</figcaption></figure>
-  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The highlands as refuges, the Takarkori DNA and the dated Messak monuments are published evidence.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That these highlands formed a corridor that people followed to the Nile.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The papers say the timing of each stop is assumed, not dated. It is a proposed order of stages, not a dated itinerary.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Looking for transitional sites along the route, and for matching signals in dust and in cattle DNA. The first paper says finding none of these would weaken the corridor model.</dd></div></dl>
-  <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a><a class="btn ghost" href="zep-tepi-people-of-the-first-time.html">Read Paper 2</a><a class="btn ghost" href="shemsu-hor.html">Read Paper 3</a></div>
+  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The highlands as refuges, the Takarkori DNA and the dated Messak monuments are published evidence.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That these stations form a corridor that people followed to the Nile.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The paper gives dated evidence for each station, but no dated track between neighbouring stations, and the dates are given in different units from station to station.</dd></div></dl>
+  <div class="paper-row"><a class="btn ghost" href="zep-tepi-people-of-the-first-time.html">Read Paper 2</a></div>
 </div></section>
-<section class="stage" id="p6"><div class="wrap">
-  <p class="snum">Part 6 &middot; Papers 2 and 3</p>
+<section class="stage" id="s6"><div class="wrap">
+  <p class="snum">Paper 2 &middot; 2 of 3</p>
   <h2>Following the People through their DNA</h2>
 
   <p>Ancient DNA lets researchers ask who was related to whom. The series sets out a chain of populations that the idea needs. The western end of the chain is already covered by published DNA. One link in the middle is not.</p>
@@ -543,23 +593,29 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
     <picture><source media="(max-width:640px)" srcset="start-here-chain-m.svg" width="600" height="1130"><img src="start-here-chain.svg" width="1200" height="600" alt="A schematic chain of four populations: Taforalt in Morocco and Takarkori in Libya, with published ancient DNA; the A-Group of Lower Nubia, with no ancient DNA published yet; and Old Kingdom Egypt at Nuwayrat, with published ancient DNA."></picture>
     <figcaption>A schematic of the idea, not a map and not to scale. The question mark marks the missing evidence.</figcaption>
   </figure>
-  <p>The A-Group were people of Lower Nubia, just south of Egypt, from about 3700 BCE. Their skeletons, excavated at Qustul in the 1960s, are held in museums in Chicago, London and Khartoum. The first paper notes that DNA tests could be run on them today.</p>
+  <p>The A-Group were people of Lower Nubia, just south of Egypt, from about 3700 BCE. Their skeletons are held in museums in Chicago, London, Khartoum, Vienna and Copenhagen, and have never been tested for ancient DNA.</p>
   <figure class="fig photo"><img src="img-ancient-dna-lab.jpg" alt="A quiet laboratory bench where ancient DNA is prepared from small bone and tooth samples." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A quiet laboratory bench where ancient DNA is prepared from small bone and tooth samples. An illustration, not a reconstruction.</figcaption></figure>
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>Ancient DNA has been published from Taforalt (Morocco, about 15,000 years ago), from Takarkori (Libya, about 7,000 years ago, <i>Nature</i> 2025) and from the Old Kingdom individual at Nuwayrat.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the A-Group sits between the two ends, linking the Sahara to the Nile.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>No ancient DNA from the A-Group has ever been published. The two documented ends are about 2,300 years apart and thousands of kilometres apart, and nothing published comes from the corridor itself in the proposed window of 3800 to 3100 BCE. The third paper calls this the series&rsquo; most critical open question.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Ancient DNA from the A-Group is first and most important. If it points elsewhere, the second paper says the pattern dissolves.</dd></div></dl>
-  <div class="paper-row"><a class="btn ghost" href="zep-tepi-people-of-the-first-time.html">Read Paper 2</a><a class="btn ghost" href="shemsu-hor.html">Read Paper 3</a></div>
+  <div class="paper-row"><a class="btn ghost" href="zep-tepi-people-of-the-first-time.html">Read Paper 2</a></div>
 </div></section>
-<section class="stage" id="p7"><div class="wrap">
-  <p class="snum">Part 7 &middot; Paper 2</p>
+<section class="stage" id="s7"><div class="wrap">
+  <p class="snum">Paper 2 &middot; 3 of 3</p>
   <h2>A Question about Ancient Germs</h2>
 
   <p>The second paper adds one piece of original work. It searched 245 already-published ancient DNA datasets, from eight groups of samples, for traces of disease-causing bacteria. It says that question had not been asked of these sequences before.</p>
-  <p>It reports signs of the tuberculosis bacterium at Takarkori, about 1,650 years before tuberculosis can be detected at the molecular level in Egypt. It also reports a bacterium from the <i>Brucella</i> group at Takarkori, Gobero and Kadruka 1, running from west to east across the southern Sahara into the Middle Nile, and older in the west than in the east. Taforalt, the Neolithic Moroccan samples, 124 Natufian and Levantine datasets and the Old Kingdom Egyptian returned no signal.</p>
+  <p>It reports signs of the tuberculosis bacterium at Takarkori, about 1,650 years before tuberculosis can be detected at the molecular level in Egypt. It also reports a bacterium from the <i>Brucella</i> group at Takarkori, Gobero and Kadruka 1, running from west to east across the southern Sahara into the Middle Nile, and older in the west than in the east. No authenticated signal was found at Taforalt, in the Neolithic Moroccan samples, in 124 Natufian and Levantine datasets, or in the Old Kingdom Egyptian.</p>
   <figure class="fig photo"><img src="img-germs-data.jpg" alt="A researcher&rsquo;s desk with a microscope view of rod-shaped bacteria and a screen of DNA sequence data." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A researcher&rsquo;s desk with a microscope view of rod-shaped bacteria and a screen of DNA sequence data. An illustration, not a reconstruction.</figcaption></figure>
-  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The DNA datasets are public. The method is specified so that others can repeat it from public records, and the paper says the <i>Brucella</i> result has been independently re-derived from the raw data.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the pattern of germs is one more trace of movement along the corridor.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The identifications are only at genus level, and no read resolves to a <i>Brucella</i> species. Three Hungarian Neolithic individuals also showed signals, so the pattern is directional, not exclusive. The settings used for the tuberculosis analysis were lost in a system failure, and the paper reports them as originally computed.</dd></div></dl>
+  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The DNA datasets are public. The method is specified so that others can repeat it from public records, and the paper says the <i>Brucella</i> result has been independently re-derived from the raw data.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the pattern of germs is one more trace of movement along the corridor.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The identifications are only at genus level, and no read resolves to a <i>Brucella</i> species. Genus level means an organism of the <i>Brucella</i> group, and the paper says it does not establish brucellosis. Three Hungarian Neolithic individuals also showed signals, so the pattern is directional, not exclusive. The settings used for the tuberculosis analysis were lost in a system failure, and the paper reports them as originally computed.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="zep-tepi-people-of-the-first-time.html">Read Paper 2</a></div>
 </div></section>
-<section class="stage" id="p8"><div class="wrap">
-  <p class="snum">Part 8 &middot; Paper 3</p>
+<section class="paperhead" id="paper3"><div class="wrap">
+  <p class="ph-k">Paper 3</p>
+  <h2>The Shemsu Hor Hypothesis</h2>
+  <p class="ph-sub">What does Egypt&rsquo;s own memory say about people arriving before the first kings?</p>
+  <p><a class="btn ghost" href="shemsu-hor.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s8"><div class="wrap">
+  <p class="snum">Paper 3 &middot; 1 of 1</p>
   <h2>What Egypt remembered:<br>Shemsu Hor - The Followers of Horus</h2>
 
   <p>Egyptian king lists contain a category of rulers before the first dynasties: the <b>Shemsu Hor</b>, the Followers of Horus. They hold a fixed place in the king lists across about fifteen centuries of independent sources, including the Turin Royal Canon, the Pyramid Texts, state inscriptions and temple-building traditions. A stele of Thutmose I measures his deeds against records reaching back to them, and builders at Dendera in Ptolemaic times cite a leather roll of their time containing architectural plans. The Palermo Stone carries a Followers of Horus festival in every second year.</p>
@@ -578,19 +634,14 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The king-list evidence, the five Hierakonpolis markers and the temple survey are published evidence from other researchers.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the Followers of Horus remember a real arrival from the Sahara, which the paper calls the most coherent candidate for what that transition was.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>Each marker could be explained by contact or borrowing on its own. The skull evidence is suggestive, not decisive, and one study the paper cites finds mostly continuity. The paper calls the migration model the most parsimonious available explanation rather than a demonstration.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Isotope and DNA analysis of Predynastic elite burials, chemical sourcing of hard-stone vessels, and DNA from the A-Group. None has been run systematically.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="shemsu-hor.html">Read Paper 3</a></div>
 </div></section>
-<section class="stage" id="p9"><div class="wrap">
-  <p class="snum">Part 9 &middot; Papers 1 to 3</p>
-  <h2>The Eye of Horus:<br>Wedjat - A Symbol that may Remember...</h2>
-
-  <p>The Eye of Horus (the <b>Wedjat</b>) is one of Egypt&rsquo;s best-known symbols. Later in Egyptian history its six parts were read as fractions: &frac12;, &frac14;, &#8539;, 1/16, 1/32 and 1/64. The drawn eye is not attested before the Third Dynasty, but the paper notes that what the name refers to, the offerings called &ldquo;Horus&rsquo;s eye&rdquo; in the oldest texts, is older.</p>
-  <p>The series follows two threads. First, cattle engraved on the Messak plateau in the Sahara have eyes with a tear and a spiral, like the later Egyptian eye. A cattle cult at Nabta Playa is dated to roughly 5550 to 3450 BCE, centuries before the cow goddess Bat appears in the Nile Valley.</p>
-  <p>Second, the series notes a possible echo between the Eye and the concentric rings of the Richat Structure. It also calculates that Canopus would have stayed above the horizon at every stop along the proposed route, while a route much further north would have lost it in haze or below the horizon.</p>
-  <figure class="fig photo"><img src="img-messak-cattle-engravings.jpg" alt="A sandstone rock face in the Sahara with engraved cattle." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A sandstone rock face in the Sahara with engraved cattle. An illustration, not a reconstruction.</figcaption></figure>
-  <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The Messak cattle eyes, the Nabta Playa cattle cult dates and the star calculations are published or can be checked.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The paper labels the Eye&ndash;Richat echo an interpretive reading, not evidence. It says it cannot tell whether the Canopus pattern reflects choice or simply where water and pasture were. It says neither is used as evidence for the main argument.</dd></div></dl>
-  <div class="paper-row"><a class="btn ghost" href="eye-of-the-sahara.html">Read Paper 1</a><a class="btn ghost" href="shemsu-hor.html">Read Paper 3</a></div>
+<section class="paperhead sidepath" id="paper5"><div class="wrap">
+  <p class="ph-k">Paper 5<span class="side">Side path</span></p>
+  <h2>The Sphinx Hypothesis and its Addendum</h2>
+  <p class="ph-sub">Who named the Sphinx, and when?</p>
+  <p><a class="btn ghost" href="the-sphinx.html">Read the paper</a></p>
 </div></section>
-<section class="stage sidepath" id="p10"><div class="wrap">
-  <p class="snum">Part 10 &middot; Paper 5 and its addendum<span class="side">Side path</span></p>
+<section class="stage" id="s11"><div class="wrap">
+  <p class="snum">Paper 5 &middot; 1 of 1</p>
   <h2>The Sphinx:<br>Who named it, why? and when?</h2>
 
   <p>The Great Sphinx has no builder&rsquo;s inscription. The usual attribution to King Khafre (about 2558 to 2532 BCE) rests on circumstantial evidence, a point Selim Hassan, who excavated the enclosure, himself acknowledged. The Sphinx Temple was left unfinished, and no priesthood of the Sphinx appears in any Old Kingdom tomb at Giza. It is the only monument on the plateau without a documented Old Kingdom cult.</p>
@@ -600,8 +651,14 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The absence of a builder&rsquo;s inscription and of any Old Kingdom Sphinx cult, the Wepemnefret title and the Den label are published evidence.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>A Predynastic Sphinx named Mehit, with a later dynastic face.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The paper lists seven predictions, of which four carry the weight. Several depend on the earlier papers&rsquo; corridor population being real, and would fail together if it is not. It says its convergence does not prove the hypothesis.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Surface luminescence dating of the enclosure walls, already used elsewhere at Giza but not on the Sphinx&rsquo;s enclosure. A Fourth Dynasty date would require the paper&rsquo;s framework to be revised, and so would an inscription naming Khafre or another Fourth Dynasty king as builder.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="the-sphinx.html">Read Paper 5</a></div>
 </div></section>
-<section class="stage sidepath" id="p11"><div class="wrap">
-  <p class="snum">Part 11 &middot; Paper 6<span class="side">Side path</span></p>
+<section class="paperhead sidepath" id="paper6"><div class="wrap">
+  <p class="ph-k">Paper 6<span class="side">Side path</span></p>
+  <h2>The Sekhmet-Heka Hypothesis</h2>
+  <p class="ph-sub">Why are Egypt&rsquo;s oldest medical texts the most practical, and its newer ones the most magical?</p>
+  <p><a class="btn ghost" href="sekhmet-heka.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s12"><div class="wrap">
+  <p class="snum">Paper 6 &middot; 1 of 1</p>
   <h2>Medicine and Magic, in the wrong order</h2>
 
   <p>If a state invents medicine, you would expect its oldest medical writing to be the crudest and its newest the most advanced. Egypt&rsquo;s papyri run the other way. The sixth paper sets out the oldest texts as the most practical and the newest as the most magical:</p>
@@ -616,8 +673,14 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The papyri counts and the plant records are drawn from published editions and surveys.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the pattern comes from an older herding knowledge system carried along the corridor.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>Two things are marked as not confirmed: the Richat region as the source of this plant knowledge, and a medical school at the Temple of Neith at Sais before the dynasties. The paper labels every claim with a confidence level.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="sekhmet-heka.html">Read Paper 6</a></div>
 </div></section>
-<section class="stage" id="p12"><div class="wrap">
-  <p class="snum">Part 12 &middot; Paper 4</p>
+<section class="paperhead" id="paper4"><div class="wrap">
+  <p class="ph-k">Paper 4</p>
+  <h2>Phase Zero: The Bull in the Sky</h2>
+  <p class="ph-sub">Is there an earlier, smaller first step before the great pyramids?</p>
+  <p><a class="btn ghost" href="phase-zero.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s10"><div class="wrap">
+  <p class="snum">Paper 4 &middot; 1 of 1</p>
   <h2>Phase Zero: a missing first step</h2>
 
   <p>The usual story of pyramids starts with the Step Pyramid of Djoser (about 2670 BCE), designed by Imhotep, then Sneferu, then Giza. The fourth paper points to something earlier and smaller: <b>seven small step pyramids</b> in Upper and Middle Egypt, built around the late Third to Fourth Dynasty.</p>
@@ -638,8 +701,14 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The seven small pyramids exist, and Belmonte&rsquo;s field measurements place el-Kula toward the Meskhetyu.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the tradition came from Saharan herders and was carried into the Nile Valley.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>No inscription at any of the seven names the Followers of Horus, so the link is by location. The paper accepts that independent cultures can develop similar symbols and orientations without contact. Its case is that repeated overlap is better explained by transmission, which it calls an argument about parsimony and not a demonstration.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Ancient DNA, isotope tests and astronomical surveys designed to tell transmission apart from independent development.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="phase-zero.html">Read Paper 4</a></div>
 </div></section>
-<section class="stage" id="p13"><div class="wrap">
-  <p class="snum">Part 13 &middot; Paper 7</p>
+<section class="paperhead" id="paper7"><div class="wrap">
+  <p class="ph-k">Paper 7</p>
+  <h2>The Pyramid as Memory Hypothesis</h2>
+  <p class="ph-sub">What do the Great Pyramid&rsquo;s setting and measurements show?</p>
+  <p><a class="btn ghost" href="pyramid-as-memory.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s13"><div class="wrap">
+  <p class="snum">Paper 7 &middot; 1 of 1</p>
   <h2>The Great Pyramid, from the outside</h2>
 
   <p>The Great Pyramid of Giza was called <b>Akhet-Khufu</b>, the Horizon of Khufu, by the people who built it. No mummy has been found in any of the three Giza pyramids. The chambers are bare. The sarcophagus in the King&rsquo;s Chamber was placed there during construction. And the causeways of three successive reigns average 269.4 degrees, within 0.6 degrees of due west.</p>
@@ -654,8 +723,14 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The causeway orientation, the missing mummies and the engineered water are published findings from other researchers.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That Giza is a built encoding of the Zep Tepi system carried from the Sahara.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>No arithmetical test can show what the builders intended. The paper says each test only narrows what else the dimensions could plausibly be. It also says its model is not yet discriminated from an Egyptian-only cosmological account, or from one that combines tomb and cosmology.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Nine proposed tests and observational expectations, stated in the paper.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="pyramid-as-memory.html">Read Paper 7</a></div>
 </div></section>
-<section class="stage" id="p14"><div class="wrap">
-  <p class="snum">Part 14 &middot; Paper 8</p>
+<section class="paperhead" id="paper8"><div class="wrap">
+  <p class="ph-k">Paper 8</p>
+  <h2>From Nun to the Stars</h2>
+  <p class="ph-sub">What are the rooms inside the Great Pyramid for?</p>
+  <p><a class="btn ghost" href="from-nun-to-the-stars.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s14"><div class="wrap">
+  <p class="snum">Paper 8 &middot; 1 of 1</p>
   <h2>Inside the Great Pyramid: a ladder to the sky</h2>
 
   <p>The eighth paper asks what the rooms are for. They have never produced a mummy, an inscription or grave goods. It lists four features that it says resist the usual tomb explanation:</p>
@@ -676,8 +751,14 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The chamber features, the Unas texts, the Dendera ceiling and the Osiris Shaft are published by others.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the interior encodes a vertical cosmos with the Grand Gallery as its axis of ascent.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The four witnesses differ in date, and some share a textual tradition, so the paper offers them as a unified explanation, not four independent confirmations. The date of the Osiris Shaft is unresolved. The stellar targets of the shafts are debated. The paper says the symbolic roles are proposals, not a demonstrated physical sequence, and it does not claim to prove intentional design.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Seven falsifiable predictions, several testable by current archaeological work, including the announced Hawass corridor.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="from-nun-to-the-stars.html">Read Paper 8</a></div>
 </div></section>
-<section class="stage sidepath" id="p15"><div class="wrap">
-  <p class="snum">Part 15 &middot; Paper 9<span class="side">Side path</span></p>
+<section class="paperhead sidepath" id="paper9"><div class="wrap">
+  <p class="ph-k">Paper 9<span class="side">Side path</span></p>
+  <h2>Seshat&rsquo;s Northern Anchor Hypothesis</h2>
+  <p class="ph-sub">How did the builders find true north?</p>
+  <p><a class="btn ghost" href="seshat-northern-anchor.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s15"><div class="wrap">
+  <p class="snum">Paper 9 &middot; 1 of 1</p>
   <h2>How did they find true north?</h2>
 
   <p>Old Kingdom builders lined their pyramids up with true north to within a few arcminutes (an arcminute is a sixtieth of a degree). After a quarter-century of archaeoastronomy there is still no agreed method.</p>
@@ -688,8 +769,14 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The Edfu and Palermo Stone texts, the star positions and Belmonte&rsquo;s earlier work are published.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the builders used this star pair, and that the method was inherited from earlier practice.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The pairing is chosen mainly because both stars belong to the named constellation. The comparison with the monuments is consistent with it but does not decide between it and its rivals. The star catalogue used to cross-check it cannot supply these bright stars, so that check was inconclusive. The Predynastic structure at Hierakonpolis is identified with the Meskhetyu by Belmonte and his collaborators alone.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>An independent re-measurement of the Hierakonpolis axes by someone other than Belmonte and his colleague Lull, and a new survey of Menkaure&rsquo;s pyramid.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="seshat-northern-anchor.html">Read Paper 9</a></div>
 </div></section>
-<section class="stage" id="p16"><div class="wrap">
-  <p class="snum">Part 16 &middot; Paper 10</p>
+<section class="paperhead" id="paper10"><div class="wrap">
+  <p class="ph-k">Paper 10</p>
+  <h2>The Pyramid for Ascension Hypothesis</h2>
+  <p class="ph-sub">Was the pyramid built to be experienced by the living?</p>
+  <p><a class="btn ghost" href="pyramid-for-ascension.html">Read the paper</a></p>
+</div></section>
+<section class="stage" id="s16"><div class="wrap">
+  <p class="snum">Paper 10 &middot; 1 of 1</p>
   <h2>A Pyramid built to be walked through?</h2>
 
   <p>The tenth paper asks what the rooms were built to <i>do</i>. It proposes that the Great Pyramid may have been a working instrument for a rite of ascension, in which the living re-enacted the journey of a king, physically dead but for the Egyptians alive and a god, from Nun to the Imperishable Stars. The effects fall on the people performing the rite, not on the king.</p>
@@ -706,28 +793,8 @@ ol.stops span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
   <dl class="st"><div class="k-doc"><dt>Documented</dt><dd>The offering ritual, the Opening of the Mouth and the Petrie measurement are published.</dd></div><div class="k-prop"><dt>Proposed</dt><dd>That the interior was built as a structured sequence of sensory experiences for the living.</dd></div><div class="k-lim"><dt>Limits the paper states</dt><dd>The first stream, the sensory grammar, is the most speculative, and the others do not depend on it. The paper found no calibrated acoustic measurement of the chambers in the literature (to November 2026) and no residue analysis. It says the evidence is convergent, not experimentally confirmed, and that the five claims are separable, not five independent witnesses.</dd></div><div class="k-test"><dt>Could be tested by</dt><dd>Nine predictions, each stating what would count for the idea, what would leave the question open, and for all but one, what would count against it.</dd></div></dl>
   <div class="paper-row"><a class="btn ghost" href="pyramid-for-ascension.html">Read Paper 10</a></div>
 </div></section>
-<section class="stage" id="p17"><div class="wrap">
-  <p class="snum">Part 17 &middot; Papers 1 to 3</p>
-  <h2>How the whole thing could be proven wrong</h2>
 
-  <p>Every paper in the series says what would count against it. The tests the first three papers rely on mostly use things that already exist in museums:</p>
-  <ol class="steps-list">
-    <li><b>Ancient DNA from the A-Group.</b> First and most important.</li>
-    <li><b>Chemical analysis of hard-stone vessels</b> against the Richat&rsquo;s rocks.</li>
-    <li><b>Dating of Saharan rock art.</b></li>
-    <li><b>Ancient DNA from cattle and crops.</b></li>
-    <li><b>Genetic testing for eye pigmentation.</b></li>
-    <li><b>Isotope and DNA tests</b> on Predynastic elite burials from Hierakonpolis.</li>
-  </ol>
-  <p>The first paper names nineteen candidate objects in the British Museum and the Petrie Museum. It reports that the Petrie Museum has confirmed that non-destructive analysis on site by an outside researcher is permitted, and that the British Museum has pointed enquiries toward a European mobile heritage-science programme, for which an application was in preparation. It states that no testing had been performed. It invites any researcher with portable equipment to make contact.</p>
-  <figure class="fig photo"><img src="img-museum-analysis.jpg" alt="A museum bench where a hard-stone vessel is examined with a portable, non-destructive analyser." loading="lazy" onerror="this.closest('figure').hidden=true"><figcaption>A museum bench where a hard-stone vessel is examined with a portable, non-destructive analyser. An illustration, not a reconstruction.</figcaption></figure>
-  <p>If the results fit, Egyptian sacred symbolism would look like cultural memory carried across the Sahara, not a sudden invention. If they do not, the paper says the pattern dissolves, and that a negative result is still a real result.</p>
-  <div class="paper-row">
-    <a class="btn primary" href="/zep-tepi-series/#papers">All papers</a>
-    <a class="btn ghost" href="/zep-tepi-series/#route">Reading order</a>
-    <a class="btn ghost" href="/zep-tepi-series/#contact">Contact and corrections</a>
-  </div>
-</div></section>
+<section class="closing"><div class="wrap"><div class="paper-row"><a class="btn primary" href="/zep-tepi-series/#papers">All papers</a><a class="btn ghost" href="/zep-tepi-series/#route">Reading order</a><a class="btn ghost" href="/zep-tepi-series/#contact">Contact and corrections</a></div></div></section>
 </main>
 <footer><div class="wrap">
   <div><h2>Sefy Levy</h2>
