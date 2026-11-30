@@ -452,22 +452,9 @@ ol.tocl{padding-left:1.2em}ol.tocl>li{margin:8px 0;font-weight:600}ol.tocl ul{ma
     <h1>The Zep Tepi Series,<br>in plain language</h1>
     <p class="lede-sub">Where did ancient Egypt&rsquo;s earliest symbols come from?</p>
     <div class="langbar">
-      <label for="langsel">Read this page in another language</label>
-      <select id="langsel" class="notranslate" translate="no" aria-label="Choose a language">
-        <option value="" selected>&#127760;</option>
-        <option value="en">English (original)</option>
-        <option value="es">Espa&ntilde;ol</option>
-        <option value="fr">Fran&ccedil;ais</option>
-        <option value="de">Deutsch</option>
-        <option value="it">Italiano</option>
-        <option value="pt">Portugu&ecirc;s</option>
-        <option value="ru">&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;</option>
-        <option value="he">&#1506;&#1489;&#1512;&#1497;&#1514;</option>
-        <option value="ar">&#1593;&#1585;&#1576;&#1610;&#1577;</option>
-        <option value="zh-CN">&#20013;&#25991;</option>
-        <option value="ja">&#26085;&#26412;&#35486;</option>
-      </select>
-      <small>Machine translation by Google Translate. It has not been checked by a person.</small>
+      <label>Read this page in another language</label>
+      <div id="gt_wrapper" class="gtw notranslate" translate="no"></div>
+      <small>Machine translation. It has not been checked by a person.</small>
     </div>
   </div>
 </div>
@@ -821,18 +808,9 @@ ol.tocl{padding-left:1.2em}ol.tocl>li{margin:8px 0;font-weight:600}ol.tocl ul{ma
 <section class="closing"><div class="wrap"><div class="paper-row"><a class="btn primary" href="/zep-tepi-series/#papers">All papers</a><a class="btn ghost" href="/zep-tepi-series/#route">Reading order</a><a class="btn ghost" href="/zep-tepi-series/#contact">Contact and corrections</a></div></div></section>
 </main>
 <script>
-(function(){
-  var SRC="https://sefy76-curiosity.github.io/zep-tepi-series/start_here.html";
-  var sel=document.getElementById("langsel"); if(!sel) return;
-  sel.addEventListener("change",function(){
-    var l=sel.value; if(!l) return;
-    var inTr=/[.]translate[.]goog$/.test(location.hostname);
-    var base=inTr?SRC:location.href.split("#")[0];
-    if(l==="en"){ location.href=SRC; return; }
-    location.href="https://translate.google.com/translate?sl=en&tl="+encodeURIComponent(l)+"&u="+encodeURIComponent(base);
-  });
-})();
+window.gtranslateSettings={"default_language":"en","languages":["en","es","fr","de","it","pt","ru","he","ar","zh-CN","ja"],"wrapper_selector":"#gt_wrapper"};
 </script>
+<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
 
 <footer><div class="wrap">
   <div><h2>Sefy Levy</h2>
