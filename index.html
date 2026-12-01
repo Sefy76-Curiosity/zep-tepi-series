@@ -22,7 +22,7 @@
 <script>try{var t=localStorage.getItem("zt-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101722'/%3E%3Cpath d='M32 12 56 50H8z' fill='none' stroke='%23d9a441' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23d9a441'/%3E%3C/svg%3E">
 <style>
-.nav-start{color:#e9c47a!important;font-weight:600}.hero .btn.ghost.start{border-color:var(--gold);color:var(--gold)}
+.nav-start{color:#e9c47a!important}.hero .btn.ghost.start{border-color:var(--gold);color:var(--gold)}
 
 .theme-toggle{width:44px;padding:8px 0!important;color:#cdd3dd}.theme-toggle:hover{color:#e9c47a}.theme-toggle .lb{fill:none}.theme-toggle[aria-pressed="true"] .lb{fill:#e9c47a;stroke:#e9c47a}html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:light}
 
@@ -333,7 +333,7 @@ footer .foot-slim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   nav li{display:none}
   nav li.mobile-keep{display:block}
   nav li.mobile-keep+li.mobile-keep{border-left:1px solid #ffffff35}
-  nav a,nav .navlink{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 15px;box-sizing:border-box}
+  nav a,nav .navlink{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 12px;box-sizing:border-box}
 }
 @media (max-width:900px){
   .grid2{grid-template-columns:1fr}
@@ -400,7 +400,7 @@ html.leaving main,html.leaving footer{opacity:0;transform:translateY(-8px);trans
 .hero .cta{gap:10px}.hero .cta .btn{white-space:nowrap;padding:11px 16px;font-size:.94rem;border-radius:10px}
 @media (min-width:760px){.hero .cta.fit{flex-wrap:nowrap}.hero .cta.fit .btn{flex:1 1 auto;justify-content:center}}
 @media (min-width:901px){nav a,nav .navlink{padding:8px 5px}}
-header.top .brandrow{gap:7px}
+@media (max-width:900px), (pointer:coarse) and (max-width:1100px){header.top .wrap{position:relative}header.top .wrap>.gtw{position:absolute;inset-inline-end:6px;top:10px}header.top .wrap>.gtw select{width:34px;height:34px;background-size:20px 20px}}
 .cta-hint{position:relative;min-height:1.6em;margin:12px 0 0;font-size:.92rem;color:#aab3c2}
 .cta-hint span{position:absolute;inset-inline-start:0;top:0;text-align:start;opacity:0;transition:opacity .15s;pointer-events:none;max-width:100%}
 .cta-hint span.on{opacity:1}
@@ -421,11 +421,12 @@ header.top .brandrow{gap:7px}
 
 <header class="top">
   <div class="wrap">
-    <div class="brandrow"><div id="gt_wrapper" class="gtw notranslate" translate="no"></div>
+    <div class="brandrow">
     <a class="brand" href="#top" aria-label="Sefy Levy’s Hypothesis Papers, home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 58 52H6z" fill="none" stroke="#d9a441" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="38" r="5.5" fill="#d9a441"/></svg>
       Sefy Levy’s Hypothesis Papers
     </a></div>
+    <div id="gt_wrapper" class="gtw notranslate" translate="no"></div>
     <nav aria-label="Main"><ul>
       <li class="mobile-keep"><a href="start_here.html" class="nav-start">New Here?</a></li>
       <li><a href="#idea">The Idea</a></li>
