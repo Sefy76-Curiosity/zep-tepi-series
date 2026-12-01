@@ -299,13 +299,21 @@ footer .foot-slim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 @media (max-width:900px), (pointer:coarse) and (max-width:1100px){
   header.top .wrap{height:auto;min-height:60px;flex-wrap:wrap;justify-content:center;gap:3px 12px;padding-top:7px;padding-bottom:5px}
   header.top .brand{max-width:100%;font-size:1rem}
-  nav{display:block;width:100%}
+  nav{display:block;width:auto}
+  header.top .brandrow,header.top .wrap>.brand{flex:0 0 100%;justify-content:center}
+  header.top .wrap{gap:0 2px;width:calc(100% - 8px)}
   nav ul{justify-content:center;align-items:center;flex-wrap:wrap}
   nav li{display:none}
   nav li.mobile-keep{display:block}
   nav li.mobile-keep+li.mobile-keep{border-left:1px solid #ffffff35}
-  nav a,nav .navlink{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 12px;box-sizing:border-box}
+  nav a,nav .navlink{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 7px;box-sizing:border-box;font-size:.9rem}
+  nav .theme-toggle{width:38px;padding:8px 0}
+}@media (max-width:370px){
+  nav a,nav .navlink{padding:8px 5px;font-size:.86rem}
+  nav .theme-toggle{width:32px}
+  header.top .wrap>.gtw select{width:32px;height:32px}
 }
+
 @media (max-width:900px){
   .grid2{grid-template-columns:1fr}
   .route{grid-template-columns:1fr;gap:6px}
