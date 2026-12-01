@@ -449,6 +449,9 @@ section.paperhead .btn{background:transparent;color:#f4efe2;border:1px solid rgb
 section.paperhead + .stage{border-top:0;margin-top:0}
 ol.tocl{padding-left:1.2em}ol.tocl>li{margin:8px 0;font-weight:600}ol.tocl ul{margin:4px 0 0;padding-left:1.2em;font-weight:400}
 @media (min-width:901px){nav a,nav .navlink{padding:8px 5px}}
+.totop{position:fixed;inset-inline-start:max(12px,calc((100vw - min(1120px,100vw - 40px))/2 - 64px));bottom:18px;z-index:40;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#101722;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.totop.show{opacity:1;visibility:visible;transform:none}.totop:hover{background:#e8b556}.totop svg{width:22px;height:22px}
+@media print{.totop{display:none}}
 </style>
 </head>
 <body>
@@ -845,5 +848,7 @@ window.gtranslateSettings={"default_language":"en","languages":["en","es","fr","
   <p>Independent researcher. The Zep Tepi Series is free to read. <a href="index.html#contact">Contact and corrections</a></p></div>
 </div></footer>
 <script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;var r=document.documentElement;function cur(){var t=r.getAttribute("data-theme");return t||(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}function paint(){var l=cur()==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark mode":"Switch to light mode");b.title=l?"Switch to dark mode":"Switch to light mode"}b.addEventListener("click",function(){var n=cur()==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("zt-theme",n)}catch(e){}paint()});paint()})();</script>
+<button type="button" class="totop" id="totop" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script>(function(){var b=document.getElementById("totop");if(!b)return;var t=0;function u(){t=0;b.classList.toggle("show",(window.pageYOffset||document.documentElement.scrollTop)>innerHeight)}addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(u)},{passive:true});addEventListener("resize",u);u();b.addEventListener("click",function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})})})();</script>
 </body>
 </html>
