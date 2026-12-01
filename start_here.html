@@ -308,9 +308,11 @@ footer .foot-slim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   nav li.mobile-keep+li.mobile-keep{border-left:1px solid #ffffff35}
   nav a,nav .navlink{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 7px;box-sizing:border-box;font-size:.9rem}
   nav .theme-toggle{width:38px;padding:8px 0}
+  nav .nav-mail{width:38px;padding:8px 0}
 }@media (max-width:370px){
   nav a,nav .navlink{padding:8px 5px;font-size:.86rem}
   nav .theme-toggle{width:32px}
+  nav .nav-mail{width:32px}
   header.top .wrap>.gtw select{width:32px;height:32px}
 }
 
@@ -462,6 +464,11 @@ ol.tocl{padding-left:1.2em}ol.tocl>li{margin:8px 0;font-weight:600}ol.tocl ul{ma
 @media print{.totop{display:none}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:760px){body{font-size:clamp(16px,4.4vw,18.5px)}}
+.nav-mail{width:44px;padding:8px 0!important;text-align:center;color:#cdd3dd}.nav-mail:hover{color:#e9c47a}.nav-mail svg{display:inline-block;vertical-align:middle}
+nav .theme-toggle,nav .nav-mail{display:flex;align-items:center;justify-content:center;height:40.5px;padding:0!important;box-sizing:border-box}nav .theme-toggle svg,nav .nav-mail svg{display:block}
+.nav-mail{position:relative}.nav-mail .tip{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;white-space:nowrap;background:#0d121b;color:#f3efe4;border:1px solid #ffffff2a;font-size:.8rem;line-height:1.2;padding:5px 9px;border-radius:7px;opacity:0;pointer-events:none;transition:opacity .12s;z-index:60}
+@media (hover:hover){.nav-mail:hover .tip,.nav-mail:focus-visible .tip{opacity:1}}
+@media (hover:none){.nav-mail:focus .tip{opacity:0}}
 </style>
 </head>
 <body>
@@ -480,7 +487,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <li><a href="index.html#cite">Cite</a></li>
       <li class="mobile-keep"><a href="media.html">Media</a></li>
       <li class="mobile-keep"><a href="index.html#supp-visitors">Visitors</a></li>
-      <li class="mobile-keep"><a href="index.html#contact">Contact</a></li>
+      <li class="mobile-keep"><a href="index.html#contact" class="nav-mail"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg><span class="tip">Email me</span></a></li>
       <li class="mobile-keep"><button type="button" class="navlink theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="lb" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button></li>
     </ul></nav>
   </div>
