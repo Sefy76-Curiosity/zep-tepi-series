@@ -418,7 +418,6 @@ html.leaving main,html.leaving footer{opacity:0;transform:translateY(-8px);trans
       <li class="mobile-keep"><a href="start_here.html" class="nav-start">Start Here</a></li>
       <li><a href="#idea">The Idea</a></li>
       <li><a href="#route">Reading Order</a></li>
-      <li><a href="#papers">Papers</a></li>
       <li><a href="#approach">Approach</a></li>
       <li><a href="#cite">Cite</a></li>
       <li class="mobile-keep"><button type="button" class="navlink" data-supp="media" data-supp-id="media-data" data-kicker="Media" data-title="The September 2026 media coverage" data-wide="1">Media</button></li>
@@ -1180,7 +1179,9 @@ html.leaving main,html.leaving footer{opacity:0;transform:translateY(-8px);trans
     if(txt){frame.removeAttribute('src');
       fetch(url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(s){
         var esc=s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-        frame.srcdoc='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0f1722;color:#e6edf3}pre{margin:0;padding:18px 22px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:4}</style><pre>'+esc+'</pre>';
+        frame.srcdoc='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0f1722;color:#e6edf3}pre{margin:0;padding:18px 22px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:4}@media (min-width:901px){nav a,nav .navlink{padding:8px 5px}}
+header.top .brandrow{gap:7px}
+</style><pre>'+esc+'</pre>';
       }).catch(function(){hide();window.open(url,'_blank','noopener')});
     }else{frame.removeAttribute('srcdoc');frame.src=sch?url:url+'#view=FitH';}
     v.hidden=false;document.body.classList.add('viewer-open');
