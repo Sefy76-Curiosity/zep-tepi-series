@@ -8,8 +8,13 @@
 <meta name="description" content="A plain-language guide to the Zep Tepi Series: a series of hypothesis papers asking where ancient Egypt&rsquo;s earliest symbols came from.">
 <meta name="author" content="Sefy Levy">
 <meta name="theme-color" content="#101722">
+<script>try{var t=localStorage.getItem("zt-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101722'/%3E%3Cpath d='M32 12 56 50H8z' fill='none' stroke='%23d9a441' stroke-width='3.5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%23d9a441'/%3E%3C/svg%3E">
 <style>
+.theme-toggle{width:44px;padding:8px 0!important;color:#cdd3dd}.theme-toggle:hover{color:#e9c47a}.theme-toggle .lb{fill:none}.theme-toggle[aria-pressed="true"] .lb{fill:#e9c47a;stroke:#e9c47a}html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:light}
+
+.nav-start{color:#e9c47a!important;font-weight:600}
+
 :root{
   --bg:#f7f4ec; --surface:#fffdf8; --ink:#1c2128; --muted:#5b6470; --line:#e3dccb;
   --night:#101722; --night2:#17233a; --gold:#d9a441; --gold-d:#9a6c14; --lapis:#2c4f86; --copper:#a9522f; --sage:#4d7a64;
@@ -18,8 +23,9 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0d121b;--surface:#141b27;--ink:#e8e6df;--muted:#9aa4b2;--line:#263043;--gold-d:#e0b25a;--lapis:#7aa2e6;--copper:#e08a62;--sage:#7cc0a0;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6)}
+  :root:not([data-theme=light]){--bg:#0d121b;--surface:#141b27;--ink:#e8e6df;--muted:#9aa4b2;--line:#263043;--gold-d:#e0b25a;--lapis:#7aa2e6;--copper:#e08a62;--sage:#7cc0a0;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6)}
 }
+:root[data-theme=dark]{--bg:#0d121b;--surface:#141b27;--ink:#e8e6df;--muted:#9aa4b2;--line:#263043;--gold-d:#e0b25a;--lapis:#7aa2e6;--copper:#e08a62;--sage:#7cc0a0;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
@@ -27,8 +33,8 @@ a{color:var(--lapis);text-underline-offset:3px}
 a:hover{color:var(--gold-d)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#101722;padding:8px 14px;border-radius:8px;z-index:100}
-.skip:focus{left:12px}
+.skip{position:absolute;left:0;top:8px;transform:translateY(-300%);background:var(--gold);color:#101722;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{transform:none;left:12px}
 
 /* header */
 header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #ffffff14}
@@ -127,7 +133,8 @@ h2{font:600 clamp(1.8rem,3.6vw,2.6rem)/1.15 var(--serif);margin:0 0 18px;letter-
 .chip{font:600 .88rem var(--sans);padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .chip:hover{border-color:var(--gold-d)}
 .chip[aria-pressed="true"]{background:var(--night);color:#f3efe4;border-color:var(--night)}
-@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{background:var(--gold);color:#101722;border-color:var(--gold)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed="true"]{background:var(--gold);color:#101722;border-color:var(--gold)}}
+:root[data-theme=dark] .chip[aria-pressed="true"]{background:var(--gold);color:#101722;border-color:var(--gold)}
 
 /* cards */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,500px),1fr));gap:22px}
@@ -150,7 +157,8 @@ h2{font:600 clamp(1.8rem,3.6vw,2.6rem)/1.15 var(--serif);margin:0 0 18px;letter-
 .card .actions{gap:8px}.card .btn{padding:10px 12px;font-size:.86rem}
 .card .btn.primary{background:var(--night);color:#f3efe4}
 .card .btn.primary:hover{background:var(--accent);color:#fff}
-@media (prefers-color-scheme:dark){.card .btn.primary{background:var(--gold);color:#101722}.card .btn.primary:hover{background:#e8b556;color:#101722}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .card .btn.primary{background:var(--gold);color:#101722}:root:not([data-theme=light]) .card .btn.primary:hover{background:#e8b556;color:#101722}}
+:root[data-theme=dark] .card .btn.primary{background:var(--gold);color:#101722}:root[data-theme=dark] .card .btn.primary:hover{background:#e8b556;color:#101722}
 .btn.done{border-color:var(--sage)!important;color:var(--sage)!important}
 
 
@@ -288,6 +296,16 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer small{display:block;color:#7f8a9c;line-height:1.6}
 footer .foot-slim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;align-items:baseline}
 
+@media (max-width:900px), (pointer:coarse) and (max-width:1100px){
+  header.top .wrap{height:auto;min-height:60px;flex-wrap:wrap;justify-content:center;gap:3px 12px;padding-top:7px;padding-bottom:5px}
+  header.top .brand{max-width:100%;font-size:1rem}
+  nav{display:block;width:100%}
+  nav ul{justify-content:center;align-items:center;flex-wrap:wrap}
+  nav li{display:none}
+  nav li.mobile-keep{display:block}
+  nav li.mobile-keep+li.mobile-keep{border-left:1px solid #ffffff35}
+  nav a,nav .navlink{min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 15px;box-sizing:border-box}
+}
 @media (max-width:900px){
   .grid2{grid-template-columns:1fr}
   .route{grid-template-columns:1fr;gap:6px}
@@ -295,7 +313,6 @@ footer .foot-slim{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
   .route li{text-align:left;padding-left:34px}
   .route .r-dot{position:absolute;left:0;top:6px;margin:0}
   .gp-row{flex-direction:column;margin-left:0!important;width:100%!important}.gp-row::before,.gp-stem,.gp-sup::before{display:none}.gp-node{text-align:left;padding:8px 0 8px 34px}.gp-node .r-dot,.gp-sup .r-dot{position:absolute;left:0;margin:6px 0 0}.gp-sup{padding:8px 0 0 22px}.gp-sup .r-dot{left:22px}.gpanel{padding-top:10px}
-  nav{display:none}
   section{padding:60px 0}
   .hero .wrap{padding:64px 0 90px}
   .hero .pyr{opacity:.35}
@@ -435,25 +452,35 @@ ol.tocl{padding-left:1.2em}ol.tocl>li{margin:8px 0;font-weight:600}ol.tocl ul{ma
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-  <a class="brand" href="/zep-tepi-series/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#17233a"/><path d="M32 12 56 50H8z" fill="none" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/></svg>Sefy Levy&rsquo;s Hypothesis Papers</a>
-  <nav aria-label="Main"><ul>
-    <li><a href="/zep-tepi-series/#papers">Papers</a></li>
-    <li><a href="/zep-tepi-series/#route">Reading Order</a></li>
-    <li><a href="/zep-tepi-series/#cite">Cite</a></li>
-    <li><a href="/zep-tepi-series/media.html">Media</a></li>
-    <li><a href="/zep-tepi-series/#contact">Contact</a></li>
-  </ul></nav>
-</div></header>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Sefy Levy’s Hypothesis Papers, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 58 52H6z" fill="none" stroke="#d9a441" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="38" r="5.5" fill="#d9a441"/></svg>
+      Sefy Levy’s Hypothesis Papers
+    </a>
+    <nav aria-label="Main"><ul>
+      <li class="mobile-keep"><a href="start_here.html" class="nav-start" aria-current="page">Start Here</a></li>
+      <li><a href="index.html#idea">The Idea</a></li>
+      <li><a href="index.html#route">Reading Order</a></li>
+      <li><a href="index.html#papers">Papers</a></li>
+      <li><a href="index.html#approach">Approach</a></li>
+      <li><a href="index.html#cite">Cite</a></li>
+      <li class="mobile-keep"><a href="media.html">Media</a></li>
+      <li class="mobile-keep"><a href="index.html#supp-visitors">Visitors</a></li>
+      <li class="mobile-keep"><a href="index.html#contact">Contact</a></li>
+      <li class="mobile-keep"><button type="button" class="navlink theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to light mode" title="Switch to light mode"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="lb" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button></li>
+    </ul></nav>
+  </div>
+</header>
 <main id="main">
 <div class="hero">
   <div class="stars" aria-hidden="true"></div>
   <div class="wrap">
-    <a class="back" href="/zep-tepi-series/">&larr; The Zep Tepi Series</a>
-    <h1>The Zep Tepi Series,<br>in plain language</h1>
+    <a class="back" href="index.html">&larr; Return Home</a>
+    <h1>The Zep Tepi Series,<br>in plain native language!</h1>
     <p class="lede-sub">Where did ancient Egypt&rsquo;s earliest symbols come from?</p>
     <div class="langbar">
-      <label>Read this page in another language</label>
+      <label>Read this page in your own language</label>
       <div id="gt_wrapper" class="gtw notranslate" translate="no"></div>
       <small>Machine translation. It has not been checked by a person.</small>
     </div>
@@ -806,7 +833,7 @@ ol.tocl{padding-left:1.2em}ol.tocl>li{margin:8px 0;font-weight:600}ol.tocl ul{ma
   <div class="paper-row"><a class="btn ghost" href="pyramid-for-ascension.html">Read Paper 10</a></div>
 </div></section>
 
-<section class="closing"><div class="wrap"><div class="paper-row"><a class="btn primary" href="/zep-tepi-series/#papers">All papers</a><a class="btn ghost" href="/zep-tepi-series/#route">Reading order</a><a class="btn ghost" href="/zep-tepi-series/#contact">Contact and corrections</a></div></div></section>
+<section class="closing"><div class="wrap"><div class="paper-row"><a class="btn primary" href="index.html#papers">All papers</a><a class="btn ghost" href="index.html#route">Reading order</a><a class="btn ghost" href="index.html#contact">Contact and corrections</a></div></div></section>
 </main>
 <script>
 window.gtranslateSettings={"default_language":"en","languages":["en","es","fr","de","it","pt","ru","iw","ar","zh-CN","ja"],"wrapper_selector":"#gt_wrapper"};
@@ -815,7 +842,8 @@ window.gtranslateSettings={"default_language":"en","languages":["en","es","fr","
 
 <footer><div class="wrap">
   <div><h2>Sefy Levy</h2>
-  <p>Independent researcher. The Zep Tepi Series is free to read. <a href="/zep-tepi-series/#contact">Contact and corrections</a></p></div>
+  <p>Independent researcher. The Zep Tepi Series is free to read. <a href="index.html#contact">Contact and corrections</a></p></div>
 </div></footer>
+<script>(function(){var b=document.getElementById("theme-toggle");if(!b)return;var r=document.documentElement;function cur(){var t=r.getAttribute("data-theme");return t||(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}function paint(){var l=cur()==="light";b.setAttribute("aria-pressed",l?"true":"false");b.setAttribute("aria-label",l?"Switch to dark mode":"Switch to light mode");b.title=l?"Switch to dark mode":"Switch to light mode"}b.addEventListener("click",function(){var n=cur()==="light"?"dark":"light";r.setAttribute("data-theme",n);try{localStorage.setItem("zt-theme",n)}catch(e){}paint()});paint()})();</script>
 </body>
 </html>

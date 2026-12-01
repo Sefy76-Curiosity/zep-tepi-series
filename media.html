@@ -38,8 +38,8 @@ a{color:var(--lapis);text-underline-offset:3px}
 a:hover{color:var(--gold-d)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-.skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#101722;padding:8px 14px;border-radius:8px;z-index:100}
-.skip:focus{left:12px}
+.skip{position:absolute;left:0;top:8px;transform:translateY(-300%);background:var(--gold);color:#101722;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{transform:none;left:12px}
 
 /* header */
 header.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--night) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #ffffff14}
@@ -430,7 +430,7 @@ document.querySelectorAll('[data-cite]').forEach(function(b){b.addEventListener(
   window.addEventListener('pageshow',function(e){if(e.persisted)document.documentElement.classList.remove('leaving')});
 })();
 </script>
-<div id="gt_wrapper" class="notranslate" translate="no" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"></div>
+<div id="gt_wrapper" class="notranslate" translate="no" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"></div>
 <script>
 window.gtranslateSettings={"default_language":"en","languages":["en","es","fr","de","it","pt","ru","iw","ar","zh-CN","ja"],"wrapper_selector":"#gt_wrapper"};
 </script>
