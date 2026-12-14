@@ -371,6 +371,7 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
                     <button type="button" class="pill3d" onclick="setCameraPreset('queens')">Queen's Ch.</button>
                     <button type="button" class="pill3d" onclick="setCameraPreset('gallery')">Gallery</button>
                     <button type="button" class="pill3d" onclick="setCameraPreset('subterranean')">Subterranean</button>
+                    <button type="button" class="pill3d" style="color:#6ee7b7;border-color:rgba(52,211,153,.6)" onclick="AKHETListen.open()" title="Stand inside a chamber, drive it with a frequency and hear a wave simulation">🔊 Listen inside</button>
                     <button type="button" class="pill3d" style="color:#fda4af;border-color:rgba(244,63,94,.5)" onclick="toggleScale()">⚖ Scale check</button>
                     <button type="button" class="pill3d" style="color:#86efac;border-color:rgba(52,211,153,.5)" onclick="toggleSources()">ⓘ Sources</button>
                 </div>
@@ -596,6 +597,11 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
                                 <line data-gen="subPitFloor" x1="0" y1="0" x2="0" y2="0" stroke="#38bdf8" stroke-width="1.1"/>
                                 <line data-gen="subPitFloorRight" x1="0" y1="0" x2="0" y2="0" stroke="#38bdf8" stroke-width="1.1"/>
                                 <path data-gen="subPitU" d="M0,0" fill="none" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5,1.8" opacity="0.9" class="hover-ring"/>
+                                <!-- Perring's modern round shaft: Petrie's "about 30 feet deep" for the
+                                     whole hole, less the ancient work. Approximate, and NOT Old Kingdom. -->
+                                <path data-gen="subPitModern" d="M0,0" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3,2.5" opacity="0.85"/>
+                                <!-- fissure crossing the horizontal passage, stations 76-91: approximate -->
+                                <line data-gen="subFissure" x1="0" y1="0" x2="0" y2="0" stroke="#a78bfa" stroke-width="0.9" stroke-dasharray="3,2.2" opacity="0.95"/>
                             </g>
                                 <line data-gen="subDead" x1="442.2" y1="676.5" x2="488.9" y2="676.5" stroke="#0b111e" stroke-width="1.5"/>
 
@@ -1487,8 +1493,35 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
                            diagonalReported: 100, upperDepth: 67, upperBottom: -1321, ledgeApprox: 20,
                            lowerSides: { NE: 57, SE: 53, SW: 60, NW: 56 }, lowerDepth: null,
                            lowerDepthReportedApprox: 40, margin: 26, sourced: true, reconstructed: true,
+                           // "This hole in the dimly-lighted chamber, about 30 feet deep (with water in
+                           // it after heavy rains have rushed down the entrance passage)". That is the
+                           // whole opening as Petrie found it, ancient square shaft plus Perring's
+                           // modern round shaft sunk in its bottom. Approximate, and NOT ancient work.
+                           overallApproxFt: 30,
                            convention: 'N–S diagonal aligned with chamber axes; NE midpoint; NW below rounding; offsets referenced to wall stations' }, 
-                    dead: { x: 280, w: 28, h: 29.4, a: 366, b: 1012, y: -1215 } }
+                    // Petrie §37 (1883 pp. 59-61). Stations are measured from the end of the
+                    // entrance-passage floor; s = station - 306 in this model's frame.
+                    // The horizontal passage is NOT straight. Petrie gives its axis east of the
+                    // pyramid mid-line at five stations, and its offsets west of the entrance axis.
+                    axis: { pts: [[-306, 286.4], [-286, 285.8], [40, 286.3], [366, 284.9], [1012, 277.1]],
+                            offW: [0.4, 1.0, 0.5, 1.9, 9.7] },
+                    // A fissure crosses the passage. Petrie's table carries "76 W" and "91 E" between
+                    // stations 20 and 121; the flattened scans do not resolve which column they belong
+                    // to, nor which row is the fissure. Drawn as an oblique band over 76-91: APPROXIMATE.
+                    fissure: { sW: -230, sE: -215, alsoListed: -185, approx: true },
+                    // Margin of rock round the flat end of the entrance passage, at the mouth of the
+                    // horizontal passage.
+                    epEnd: { marginE: 4.5, marginW: 3.2, marginTopLo: 5.4, marginTopHi: 6.0 },
+                    // N doorway of the large chamber: the sill is not square and the top rounds off.
+                    // roundRise is 1.5 in per 10 in from the page image read 25 Nov; two later
+                    // transcriptions give 1 in. Levels are above the entrance-passage floor end.
+                    nDoor: { sillE: 351, sillW: 347, roundRise: 1.5, roundRun: 10, roundRiseAlt: 1,
+                             roofN: 124.3, roofSLo: 125.4, roofSHi: 127.6 },
+                    dead: { x: 280, w: 28, h: 29.4, a: 366, b: 1012, y: -1215,
+                            // "its sides wind 6 or 8 inches in and out" - a first drift-way, never dressed
+                            windLo: 6, windHi: 8,
+                            // axis east of the mid-line: 284.9 at the S wall, 277.1 at the far end
+                            xStart: 284.9, xEnd: 277.1 } }
         };
         // Survey enhancement policy: R = peer-reviewed result; P = primary technical field report;
         // D = derived placement / simplified connector. P is NEVER relabelled as peer-reviewed.
@@ -1700,6 +1733,9 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
             p.bounds = bounds(p.plan); p.lowerBounds = bounds(p.lowerPlan);
             p.s0 = p.bounds.s0; p.s1 = p.bounds.s1;
             p.lowerDrawBottom = p.upperBottom - p.lowerDepthReportedApprox; // OPEN END, not a measured bottom
+            // Petrie's "about 30 feet deep" for the whole hole, taken from the dressed floor around it.
+            // This reaches below the ancient work: most of it is Perring's modern round shaft.
+            p.overallBottomApprox = SURVEY.sub.room.fPit - p.overallApproxFt * 12;
             p.diagonalModel = ns; p.diagonalResidual = ns - p.diagonalReported;
             p.hollowPlan = [[p.bounds.x0-p.margin,p.s0-p.margin],[p.bounds.x1+p.margin,p.s0-p.margin],
                             [p.bounds.x1+p.margin,p.s1+p.margin],[p.bounds.x0-p.margin,p.s1+p.margin]];
@@ -2015,6 +2051,17 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
             set('subPitFloor', { x1: X(sub.pit.s0 - sub.pit.margin), y1: Y(sub.room.fPit), x2: X(sub.pit.s0), y2: Y(sub.room.fPit) });
             set('subPitFloorRight', { x1: X(sub.pit.s1), y1: Y(sub.room.fPit), x2: X(sub.pit.s1 + sub.pit.margin), y2: Y(sub.room.fPit) });
             set('subPitU', { d: pitSectionPath('s', X, Y) });
+            (function () {                                          // Perring's modern round shaft, open-ended
+                var p = sub.pit, l = p.lowerBounds, c = (l.s0 + l.s1) / 2, r = (l.s1 - l.s0) / 4;
+                set('subPitModern', { d: 'M' + X(c - r).toFixed(2) + ',' + Y(p.lowerDrawBottom).toFixed(2) +
+                    ' L' + X(c - r).toFixed(2) + ',' + Y(p.overallBottomApprox).toFixed(2) +
+                    ' M' + X(c + r).toFixed(2) + ',' + Y(p.lowerDrawBottom).toFixed(2) +
+                    ' L' + X(c + r).toFixed(2) + ',' + Y(p.overallBottomApprox).toFixed(2) });
+            })();
+            // fissure: an oblique band across the passage, W wall at station 76, E wall at 91
+            // a fissure in the rock runs well beyond the corridor it crosses
+            set('subFissure', { x1: X(sub.fissure.sW - 34), y1: Y(sub.hp.y + sub.hp.h + 95),
+                                x2: X(sub.fissure.sE + 34), y2: Y(sub.hp.y - 95) });
             set('asc', { x1: X(a.a[0]), y1: Y(a.a[1]), x2: X(a.b[0]), y2: Y(a.b[1]) });
             (function () {                                              // plug blocks along the ascending floor
                 var dz = a.b[0] - a.a[0], dy = a.b[1] - a.a[1], L = Math.sqrt(dz * dz + dy * dy), p0 = a.plug[0] / L, p1 = a.plug[1] / L;
@@ -2448,6 +2495,13 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
             add('Subterranean works', 'Square shaft: upper depth / ledge', '67 in below dressed pit surface; 265 below high roof; 1,321 below pavement; ledge about 20 in', sb.pit.upperDepth, 'Petrie §37, printed p.60', D);
             add('Subterranean works', 'Smaller shaft: sides', 'NE 57?; SE 53?; SW 60; NW 56 in. Descends from northern corner, sharing NE/NW side planes', null, 'Petrie §37, printed p.60', D);
             add('Subterranean works', 'Smaller shaft: original depth', 'Petrie could not see it; apparently about 40 in according to Vyse. Shown open-ended for 40 in only; measured bottom unknown. Modern round deepening not drawn', null, 'Petrie §37, printed p.60; secondhand approximate depth', D);
+            add('Subterranean works', 'Whole opening as Petrie found it', '“about 30 feet deep” — 17.46 rc (360 in) below the dressed hollow, with water in it after heavy rains rushed down the entrance passage. This is the ancient square shaft PLUS Perring’s modern round shaft sunk in its bottom, so most of the drawn amber continuation is 19th-century work', sb.pit.overallApproxFt * 12, 'Petrie §37, printed pp.60-61; approximate, includes modern excavation', D);
+            add('Subterranean works', 'Horizontal passage: axis is not straight', 'east of the pyramid mid-line at five stations: 286.4, 285.8, 286.3, 284.9, 277.1 in — a drift of 9.3 in (0.45 rc) west over the full run. Offsets west of the entrance-passage axis: 0.4, 1.0, 0.5, 1.9, 9.7 in. The model draws the passage straight at 285 in and the dead-end at 280 in', 286.4 - 277.1, 'Petrie §37 (table)', D);
+            add('Subterranean works', 'Dead-end passage: sides wind', '“its sides wind 6 or 8 inches in and out” — Petrie calls it a first drift-way, only just large enough to work in, meant to be enlarged and smoothed later. The model draws a clean 28-in box', sb.dead.windHi, 'Petrie §37 (p. 20 / printed p.61)', D);
+            add('Subterranean works', 'Fissure crossing the passage', 'Petrie’s table carries “76 W” and “91 E” between stations 20 and 121; the flattened scans do not resolve which row is the fissure or which column those figures belong to. Drawn as an oblique band over stations 76–91 — approximate', 91 - 76, 'approximate — Petrie §37 (table); station unresolved', D);
+            add('Subterranean works', 'Flat end of the entrance passage', 'margin of rock round the mouth of the horizontal passage: 4.5 in at the E, 3.2 in at the W, 5.4 to 6.0 in along the top', sb.epEnd.marginE, 'Petrie §37 (p. 19 / printed p.59)', D);
+            add('Subterranean works', 'N doorway of the large chamber', 'the sill is not square: 351 in on the E side, 347 in on the W, the wall not fully dressed down there. The top rounds off, rising about 1.5 in in the 10 in (two later transcriptions give 1 in). The model draws a rectangle', sb.nDoor.sillE - sb.nDoor.sillW, 'Petrie §37 (table, footnotes)', D);
+            add('Subterranean works', 'Roof levels at the doorways', '+124.3 in above the entrance-passage floor end at the N doorway; +125.4 to +127.6 at the S doorway, the roof cut away higher just in the corner', sb.nDoor.roofSHi - sb.nDoor.roofN, 'Petrie §37 (table, footnote)', D);
             add('Ascending passage', 'Lower end (floor)', 'level 172.9 in; 146.3 rc N (§39: 172.9 + 679.7 = 852.6). §64 prints +179.9 ± .2, 7 in higher; the model keeps 172.9, which agrees with §39 and with the descending floor line', a.a[1], 'Petrie §38-39; §64', A);
             add('Ascending passage', 'Slope length / angle', '1,546.8 in; 26°02′30″ (≈75 cubits)', 1546.8, 'Petrie §38-39, §149', A);
             add('Ascending passage', 'Section / plugs', '41.6 × 47.3 in; granite plugs 74.2 → ≈277 in, 38.2 in wide at foot', 47.3, 'Petrie §38', A);
@@ -3700,7 +3754,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
                 badge: "LOWER REGISTER • -57.3 RC",
                 specs: "Foot of descending passage: -57.3 rc | Large chamber (Petrie §37): ~14.1 × 8.3 m, centred 9.85 rc S of the axis, roof -51.2 rc, floor ≈ -58.0 rc (irregular) | Dead-End Passage: 646 in = 31.3 rc (16.41 m)",
                 formula: "Wedjat 1/64 (Teardrop • Sense: TOUCH) — Notation boundary before ro (not a minimum dose) notation",
-                body: "Excavated deep into bedrock with a dressed eastern floor and deliberately unfinished western rock mounds—representing primordial Nun (formlessness). The narrow 16.41 m (31.3-cubit) south tunnel predicts a 5–6 Hz infrasonic fundamental (consistent with Collins 2019 exploratory peak at 5.13 Hz). Nothing here is regular: Petrie estimates the walls irregular by ± 0.03 rc and the roof by ± 0.15 rc, the roof falls from −51.23 rc at its highest to −55.40 rc at the N door and −57.63 rc at the S wall, the plan is skewed (walls 14.69 rc E / 12.16 rc W at the north, 14.53 rc E / 12.35 rc W at the south), and the floor is four different surfaces. The box drawn in the section is the envelope; the dashed line inside it is the roof as surveyed. See also the E–W transverse inset, the side chamber and the square shaft.",
+                body: "Excavated deep into bedrock with a dressed eastern floor and deliberately unfinished western rock mounds—representing primordial Nun (formlessness). The narrow 16.41 m (31.3-cubit) south tunnel predicts a 5–6 Hz infrasonic fundamental (consistent with Collins 2019 exploratory peak at 5.13 Hz). Nothing here is regular: Petrie estimates the walls irregular by ± 0.03 rc and the roof by ± 0.15 rc, the roof falls from −51.23 rc at its highest to −55.40 rc at the N door and −57.63 rc at the S wall, the plan is skewed (walls 14.69 rc E / 12.16 rc W at the north, 14.53 rc E / 12.35 rc W at the south), and the floor is four different surfaces. The box drawn in the section is the envelope; the dashed line inside it is the roof as surveyed. See also the E–W transverse inset, the side chamber and the square shaft. <strong>Nor is the approach straight:</strong> Petrie's table puts the passage axis 286.4 in east of the mid-line at its start and 277.1 in at the far end of the dead-end passage — a drift of 0.45 rc west, with offsets from the entrance-passage axis of 0.4, 1.0, 0.5, 1.9 and 9.7 in. The dead-end passage itself he calls a first drift-way, <em>“its sides wind 6 or 8 inches in and out”</em>, never enlarged or smoothed. A fissure crosses the horizontal passage around stations 76–91, drawn here as an oblique violet band and approximate: the table's flattening leaves its exact station unresolved. At the mouth, the flat end of the entrance passage leaves a margin of 4.5 in east, 3.2 in west and 5.4–6.0 in along the top. The north doorway is not square either — sill 351 in on the east, 347 on the west, the wall not fully dressed, and the top rounding off about 1.5 in in the 10 — and the chamber roof stands +124.3 in above the entrance floor end at that doorway against +125.4 to +127.6 at the south, cut away higher in the corner. The model draws the doorway as a rectangle and the passages straight; these are the figures it is straightening.",
                 reading: "<p>Run against the Wedjat fractions, this chamber returns nothing. <strong class=\"text-rose-300\">None of its 18 principal dimensions</strong> lands on a k/64 target within the tolerance used everywhere else in this model, where about 1.6 would be expected by chance. Of its <strong class=\"text-rose-300\">91 dimension ratios, 3</strong> fall on Wedjat fractions, against about 10 expected at random (p &asymp; 0.008). The first figure is uninformative on its own &mdash; 18 trials is too few, and 0 hits would happen by chance about one time in five. The second is a real under-performance: the chamber does not merely fail to fit the scheme, it fits it worse than random rock would.</p>" +
                     "<p>The hypothesis reads that as the point rather than the problem. The Eye&rsquo;s fractions are the parts of something already divided; Nun is the undivided water before any division. The register places this chamber at the 1/64 boundary &mdash; the last unit the notation can express, below which the scribes change to the <code class=\"text-sky-300\">ro</code> glyph. That is exactly where the arithmetic is supposed to stop. Had the fractions measured the chamber cleanly, they would have measured the one thing the scheme says they cannot reach.</p>" +
                     "<p class=\"text-slate-400\">This is offered as coherence, not as confirmation. A null result supports a hypothesis only where the hypothesis called for it beforehand, and a reader who concludes simply that the fractions do not work here is not being unreasonable. What the result does establish is that nothing was fitted after the fact: the chamber was tested on the same terms as every other space in the model, and allowed to fail.</p>"
@@ -3720,6 +3774,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
                 body: "<p><strong>Source correction:</strong> Petrie’s original printed p.60 explicitly supplies these figures. The earlier statement that §37 lacked the pit’s sides, offsets and upper depth was wrong. The same page distinguishes the ancient square cutting from <strong>Perring’s round shaft sunk in its bottom</strong>; the 1838 plate annotation must not be used to date the whole ancient opening.</p>" +
                     "<p>The model now shows an irregular diagonal reference outline, the " + pitUnits(67) + " upper stage, the ledge and the smaller shaft descending from the northern corner with continuous NE/NW side planes. Both 2D projections and 3D use the same computed coordinates and the existing conversion <strong>1 rc = 20.6142 in = 0.5236 m</strong>. Display rounding does not change the source measurements or geometry.</p>" + pitPlanSVG() +
                     "<p><strong>Reconstruction, not unique survey coordinates:</strong> three offsets alone do not fix an irregular four-corner plan. Here the N–S diagonal is assumed parallel to the chamber axes; the uncertain NE side uses " + pitUnits(71.5) + " and the NW side uses " + pitUnits(79) + " below the rounded corner. With the chamber’s " + pitUnits(326) + " N–S wall interval, the offsets imply <strong>" + pitUnits(101) + "</strong>, not Petrie’s " + pitUnits(100) + " diagonal. This " + pitUnits(1) + " residual is retained openly. The rounded upper lip and exact azimuth are not recovered, and no exact 45° rotation is claimed. The drawn dressed-hollow margin of " + pitUnits(26) + " remains nominal; it is not the approximately " + pitUnits(20) + " ledge.</p>" +
+                    "<p><strong>The whole hole:</strong> Petrie describes it as <em>“about 30 feet deep”</em> — " + pitUnits(360) + " below the dressed hollow — <em>“with water in it after heavy rains have rushed down the entrance passage”</em>, and says he deliberately left it unfilled, neither with earth from the passage nor with the stones Perring excavated, <em>“in case anyone should afterwards wish to excavate farther at the bottom.”</em> That 30 ft covers the ancient square shaft <em>and</em> Perring's modern round shaft sunk in its bottom, so the amber continuation drawn below the ancient work is 19th-century excavation and is marked approximate.</p>" +
                     "<p><strong>Lower depth remains uncertain:</strong> Petrie says he could not see the original bottom, but reports it as apparently about " + pitUnits(40) + " according to Vyse. The smaller shaft is therefore drawn with an <em>open end</em> after that illustrative continuation; it is not a measured bottom. The deeper modern round excavation is not reconstructed. All survey dimensions remain unchanged.</p>"
             },
             sub_transverse: {
@@ -5418,6 +5473,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
                 window.setWedjat3D(document.body.classList.contains('wedjat-on'));
                 window.applyArchitectureDisplay3D(architecturalDisplay);
                 camera.lookAt(controls.target);
+                window.__akhetAcoustic3D = { THREE: THREE, scene: scene, camera: camera, controls: controls, renderer: renderer, U: U };   // acoustic lab hook
                 window.setCameraPreset('interior', true);
 
                 // Click / tap picking (ignores drags used for orbiting)
@@ -7044,6 +7100,1067 @@ function setup(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
+</script>
+<script id="akhet-acoustic-lab">
+// ===== Acoustic chamber lab: FDTD wave simulation of each chamber's air, listening via impulse response (plausibility model) =====
+/* ===== AKHET acoustic lab: engine (pure JS, no DOM) ===== */
+var AKAC = (function () {
+  'use strict';
+  var RHO = 1.204, INM = 0.0254;
+  function soundSpeed(T) { return 331.3 * Math.sqrt(1 + T / 273.15); }
+  function pip(px, py, poly) { var c = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) { var xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]; if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi)) c = !c; } return c; }
+  function inBox(x, s, y, x0, x1, s0, s1, y0, y1) { return x > x0 && x < x1 && s > s0 && s < s1 && y > y0 && y < y1; }
+
+  /* ---------- chamber definitions, built from the model's own SURVEY / CDF_DATA ----------
+     World frame (Petrie inches): x = east of the N-S mid-plane, s = south of the E-W mid-plane, y = above the pavement.
+     Each chamber: local axes a,b,c (metres) with toWorld(a,b,c) -> [x,s,y]; ranges; inside(x,s,y). */
+  function axisFrame(x0, s0, y0) { return function (a, b, c) { return [x0 + a / INM, s0 + b / INM, y0 + c / INM]; }; }
+  function chambers(S, N) {
+    var out = {};
+    // ---- King's Chamber (Petrie mean lengths 412.25 x 206.13 in, centred on the model's walls) + coffer
+    (function () {
+      var k = S.kc, cx = (k.x0 + k.x1) / 2, cs = (k.s0 + k.s1) / 2, L = 412.25, W = 206.13;
+      var x0 = cx - L / 2, x1 = cx + L / 2, s0 = cs - W / 2, s1 = cs + W / 2, y0 = k.floor, y1 = k.ceil, cf = k.coffer;
+      out.kings = { id: 'kings', name: "King's Chamber", node: 'kings_chamber', material: 'granite',
+        toWorld: axisFrame(x0, s0, y0), range: [L * INM, W * INM, (y1 - y0) * INM], axisNames: ['east', 'south', 'up'],
+        boxDims: [L * INM, W * INM, (y1 - y0) * INM],
+        geomNote: 'Petrie mean lengths 412.25 × 206.13 in, floor-to-ceiling ' + (y1 - y0).toFixed(1) + ' in from the model (floor ' + y0 + ', ceiling ' + y1 + ' in); flat ceiling of nine beams treated as one plane.',
+        cofferModes: true,
+        beams: { a0: 0, a1: L * INM, b0: 0, b1: W * INM, n: 9, span: W * INM, edges: PETRIE_EDGES(L) },
+        inside: function (x, s, y, opt) {
+          if (!inBox(x, s, y, x0, x1, s0, s1, y0, y1)) return false;
+          var mode = opt && opt.coffer || 'open';
+          if (mode === 'none' || y >= y0 + cf.h) return true;
+          if (!pip(x, s, cf.plan)) return true;
+          if (mode === 'solid') return false;
+          return pip(x, s, cf.innerPlan) && y > y0 + cf.base;
+        },
+        stand: [6.8, 2.6, 1.6], source: [1.0, 3.2, 0.9], sourceNote: 'west end, beside the coffer'
+      };
+    })();
+    // ---- King's Chamber + doorway passage + Antechamber + short passage to the Gallery's head (one air volume)
+    (function () {
+      var k = S.kc, a = S.ante, cx = (k.x0 + k.x1) / 2, cs = (k.s0 + k.s1) / 2, L = 412.25, W = 206.13;
+      var kx0 = cx - L / 2, kx1 = cx + L / 2, ks0 = cs - W / 2, ks1 = cs + W / 2, ky0 = k.floor, ky1 = k.ceil, cf = k.coffer;
+      var ax0 = a.x - a.hw, ax1 = a.x + a.hw, as0 = a.s0, as1 = a.s1, ay0 = a.floor, ay1 = a.floor + a.h;
+      var px0 = a.x - a.passW / 2, px1 = a.x + a.passW / 2, py1 = a.floor + a.passH, gs = S.gg.step.s1;
+      var X0 = Math.min(kx0, ax0), X1 = Math.max(kx1, ax1), S0 = gs, S1 = ks1, Y0 = Math.min(ky0, ay0), Y1 = ky1;
+      out.kingsAnte = { id: 'kingsAnte', name: "King's Chamber with Antechamber", node: 'kings_chamber', material: 'granite', alias: 'kings',
+        toWorld: axisFrame(X0, S0, Y0), range: [(X1 - X0) * INM, (S1 - S0) * INM, (Y1 - Y0) * INM], axisNames: ['east', 'south', 'up'],
+        boxDims: [L * INM, W * INM, (ky1 - ky0) * INM], cofferModes: true,
+        beams: { a0: (kx0 - X0) * INM, a1: (kx1 - X0) * INM, b0: (ks0 - S0) * INM, b1: (ks1 - S0) * INM, n: 9, span: W * INM, edges: PETRIE_EDGES(L, (kx0 - X0)) },
+        geomNote: "King's Chamber (Petrie mean 412.25 × 206.13 in) joined through its doorway passage (" + a.passW + " × " + a.passH + " in, " + (ks0 - as1).toFixed(1) + " in long) to the Antechamber box (" + (ax1 - ax0).toFixed(1) + " × " + (as1 - as0).toFixed(1) + " × " + a.h + " in), and the " + (as0 - gs).toFixed(1) + " in passage from the Antechamber toward the head of the Grand Gallery. Granite leaf and wainscot grooves are not in the model. The far end of that passage is either a closed wall or an open, fully absorbing end that stands in for the much larger Gallery volume (a bracket, not a model of the Gallery).",
+        inside: function (x, s, y, opt) {
+          if (inBox(x, s, y, kx0, kx1, ks0, ks1, ky0, ky1)) {
+            var mode = opt && opt.coffer || 'open';
+            if (mode === 'none' || y >= ky0 + cf.h) return true;
+            if (!pip(x, s, cf.plan)) return true;
+            if (mode === 'solid') return false;
+            return pip(x, s, cf.innerPlan) && y > ky0 + cf.base;
+          }
+          if (inBox(x, s, y, ax0, ax1, as0, as1, ay0, ay1)) return true;
+          if (inBox(x, s, y, px0, px1, as1 - 0.5, ks0 + 0.5, ay0, py1)) return true;
+          if (inBox(x, s, y, px0, px1, gs, as0 + 0.5, ay0, py1)) return true;
+          return false;
+        },
+        openFace: function (a_, b_, c_, bit) { return (bit === 4 && b_ < 0.3) ? 1 : 0; },
+        stand: [(kx0 - X0) * INM + 6.8, (ks0 - S0) * INM + 2.6, (ky0 - Y0) * INM + 1.6], source: [(kx0 - X0) * INM + 1.0, (ks0 - S0) * INM + 3.2, (ky0 - Y0) * INM + 0.9], sourceNote: 'west end, beside the coffer'
+      };
+    })();
+    // ---- Antechamber (box; granite leaf and wainscots not dimensioned in the model's sources)
+    (function () {
+      var a = S.ante, x0 = a.x - a.hw, x1 = a.x + a.hw, s0 = a.s0, s1 = a.s1, y0 = a.floor, y1 = a.floor + a.h;
+      out.ante = { id: 'ante', name: 'Antechamber', node: 'antechamber_survey', material: 'granite / limestone',
+        toWorld: axisFrame(x0, s0, y0), range: [(x1 - x0) * INM, (s1 - s0) * INM, (y1 - y0) * INM], axisNames: ['east', 'south', 'up'],
+        boxDims: [(x1 - x0) * INM, (s1 - s0) * INM, (y1 - y0) * INM],
+        geomNote: 'Box ' + (x1 - x0).toFixed(1) + ' × ' + (s1 - s0).toFixed(1) + ' × ' + a.h + ' in (Petrie §§47–50 as in the model). The granite leaf and wainscot grooves are not in the model (no sourced dimensions) and are not simulated.',
+        inside: function (x, s, y) { return inBox(x, s, y, x0, x1, s0, s1, y0, y1); },
+        stand: [0.8, 1.6, 1.6], source: [0.4, 0.4, 1.0], sourceNote: 'north-west corner'
+      };
+    })();
+    // ---- Queen's Chamber: gabled roof (ridge E-W on the mid-plane) + east-wall niche (CDF_DATA.niche)
+    (function () {
+      var q = S.qc, x0 = q.x - q.halfL, x1 = q.x + q.halfL, n = N, xN = x1 + n.meanDepthIn;
+      function roofAt(s) { return q.ridge - (q.ridge - q.eaves) * Math.abs(s) / q.sS; }
+      out.queens = { id: 'queens', name: "Queen's Chamber", node: 'queens_chamber', material: 'limestone',
+        toWorld: axisFrame(x0, q.sN, q.floor), range: [(xN - x0) * INM, (q.sS - q.sN) * INM, (q.ridge - q.floor) * INM], axisNames: ['east', 'south', 'up'],
+        boxDims: [(x1 - x0) * INM, (q.sS - q.sN) * INM, (q.ridge - q.floor) * INM],
+        geomNote: 'Plan ' + (x1 - x0).toFixed(2) + ' × ' + (q.sS - q.sN).toFixed(1) + ' in, walls to ' + (q.eaves - q.floor).toFixed(1) + ' in, gabled roof to ' + (q.ridge - q.floor).toFixed(1) + ' in; east-wall niche from Petrie §43 (five mean-width bands, mean depth ' + n.meanDepthIn + ' in). Rough floor not modelled.',
+        inside: function (x, s, y) {
+          if (y <= q.floor) return false;
+          if (x > x0 && x < x1 && s > q.sN && s < q.sS) return y < (Math.abs(s) < q.sS ? roofAt(s) : q.eaves);
+          if (x >= x1 && x < xN) { var h = y - q.floor; for (var k = 0; k < 5; k++) if (h >= n.levelsAboveFloorIn[k] && h < n.levelsAboveFloorIn[k + 1]) return Math.abs(s - n.centresSouthOfRoofPlumbIn[k]) < n.widthsIn[k] / 2; }
+          return false;
+        },
+        stand: [2.4, 2.6, 1.6], source: [3.0, 0.4, 1.0], sourceNote: 'north wall, centre'
+      };
+    })();
+    // ---- Grand Gallery: local frame along the floor slope (a = up-slope, b = east, c = normal to the floor)
+    (function () {
+      var g = S.gg, sa = g.a[0], ya = g.a[1], sb = g.b[0], yb = g.b[1], Ls = Math.hypot(sb - sa, yb - ya), ds = (sb - sa) / Ls, dy = (yb - ya) / Ls;
+      var dl = g.lap / g.laps, Lc = (g.top - g.v1) / g.laps;
+      function halfW(h) { if (h < g.rampH) return g.rampHw; if (h < g.v1) return g.hw; var k = Math.min(g.laps, Math.ceil((h - g.v1) / Lc)); return g.hw - k * dl; }
+      var corners = [[sa, ya], [sb, yb], [sa, ya + g.top], [sb, yb + g.top]].map(function (p) { return [(p[0] - sa) * ds + (p[1] - ya) * dy, -(p[0] - sa) * dy + (p[1] - ya) * ds]; });
+      var u0 = Math.min.apply(null, corners.map(function (p) { return p[0]; })), u1 = Math.max.apply(null, corners.map(function (p) { return p[0]; }));
+      var w0 = Math.min.apply(null, corners.map(function (p) { return p[1]; })), w1 = Math.max.apply(null, corners.map(function (p) { return p[1]; }));
+      var xw0 = g.x - g.hw;
+      out.gallery = { id: 'gallery', name: 'Grand Gallery', node: 'grand_gallery', material: 'limestone',
+        toWorld: function (a, b, c) { var u = u0 + a / INM, w = w0 + c / INM; return [xw0 + b / INM, sa + u * ds - w * dy, ya + u * dy + w * ds]; },
+        range: [(u1 - u0) * INM, 2 * g.hw * INM, (w1 - w0) * INM], axisNames: ['up the slope (north → south)', 'east', 'normal to floor'],
+        slopeDeg: Math.atan2(yb - ya, sb - sa) * 180 / Math.PI,
+        geomNote: 'Floor line ' + (Ls * INM).toFixed(2) + ' m at ' + (Math.atan2(yb - ya, sb - sa) * 180 / Math.PI).toFixed(2) + '°, side ramps ' + g.rampHw + ' in from the axis and ' + g.rampH + ' in high, walls to ' + g.v1 + ' in, ' + g.laps + ' corbel laps of ' + dl.toFixed(2) + ' in to ' + g.top + ' in (vertical), Great Step included. Simulated on a grid aligned with the slope. Laps of about 3 in are smaller than the grid cells and appear as a sloped staircase. Openings (ascending passage, well shaft, Queen\'s passage, passage to the Antechamber) are closed.',
+        inside: function (x, s, y) {
+          if (s <= sa || s >= sb) return false;
+          var fl = ya + (yb - ya) * (s - sa) / (sb - sa), h = y - fl; if (h <= 0 || h >= g.top) return false;
+          if (Math.abs(x - g.x) >= halfW(h)) return false;
+          if (s > g.step.s0 && s < g.step.s1 && y < g.step.top && Math.abs(x - g.x) < g.hw) return false;
+          return true;
+        },
+        stand: null, source: null, sourceNote: 'lower end, between the ramps'
+      };
+      var gl = out.gallery; gl.stand = [gl.range[0] * 0.5, gl.range[1] * 0.5, 0]; gl.source = [gl.range[0] * 0.12, gl.range[1] * 0.5, 0];
+      gl.fixStand = true;   // c chosen at runtime (1.6 m / 1.0 m above the floor)
+    })();
+    // ---- Subterranean chamber + passages (as drawn by the model)
+    (function () {
+      var u = S.sub, r = u.room, hp = u.hp, rc = u.recess, dd = u.dead, p = u.pit;
+      var X0 = r.x0, X1 = r.x1, S0 = hp.a, S1 = dd.b, Y0 = p.lowerDrawBottom, Y1 = r.roof;
+      out.sub = { id: 'sub', name: 'Subterranean Chamber', node: 'subterranean_chamber', material: 'bedrock',
+        toWorld: axisFrame(X0, S0, Y0), range: [(X1 - X0) * INM, (S1 - S0) * INM, (Y1 - Y0) * INM], axisNames: ['east', 'south', 'up'],
+        geomNote: 'Unfinished rock-cut chamber as drawn in the model: east part ' + (r.x1 - r.xStep).toFixed(1) + ' × ' + (r.s1 - r.s0) + ' in, ' + (r.roof - r.fEast) + ' in high; western half left as rock to ' + (r.roof - r.fWest) + ' in below the roof; pit (three stages to ' + p.lowerDrawBottom + ' in); recess; horizontal passage (closed where it meets the descending passage); Dead-end passage ' + ((dd.b - dd.a) * INM).toFixed(2) + ' m, ' + dd.w + ' × ' + dd.h + ' in. In the model the Dead-end passage meets the room over only ' + (dd.y + dd.h - r.fEast).toFixed(1) + ' in of height. Irregular walls and floor mounds are not reproduced.',
+        inside: function (x, s, y) {
+          if (inBox(x, s, y, r.xStep, r.x1, r.s0, r.s1, r.fEast, r.roof)) return true;
+          if (inBox(x, s, y, r.x0, r.xStep, r.s0, r.s1, r.fWest, r.roof)) return true;
+          if (y > r.fPit && y <= r.fEast && pip(x, s, p.hollowPlan)) return true;
+          if (y > p.upperBottom && y <= r.fPit && pip(x, s, p.plan)) return true;
+          if (y > p.lowerDrawBottom && y <= p.upperBottom && pip(x, s, p.lowerPlan)) return true;
+          if (inBox(x, s, y, rc.xW, rc.xE, rc.s0, rc.s1, hp.y, rc.roof)) return true;
+          if (inBox(x, s, y, hp.x - hp.w / 2, hp.x + hp.w / 2, hp.a, hp.b + 1, hp.y, hp.y + hp.h)) return true;
+          if (inBox(x, s, y, dd.x - dd.w / 2, dd.x + dd.w / 2, dd.a - 1, dd.b, dd.y, dd.y + dd.h)) return true;
+          var mf = out.sub.mouthFix;
+          if (mf && s <= r.s1 && s >= r.s1 - mf.rampIn && x >= r.xStep && x <= r.x1 && Math.abs(x - dd.x) <= mf.halfW) { var fl = mf.yLow + (r.fEast - mf.yLow) * ((r.s1 - s) / mf.rampIn); if (y > fl && y <= r.fEast) return true; }
+          return false;
+        },
+        stand: [((r.xStep + r.x1) / 2 - X0) * INM, ((r.s0 + r.s1) / 2 - S0) * INM, (r.fEast - Y0) * INM + 1.6],
+        source: [((r.x1 - 20) - X0) * INM, ((r.s1 - 20) - S0) * INM, (r.fEast - Y0) * INM + 1.0], sourceNote: 'south-east corner, near the Dead-end passage',
+        mouthFix: { yLow: -1224, rampIn: 276, halfW: 60, note: 'Floor near the Dead-end passage mouth lowered to about the passage floor, rising to the east-part floor over 7 m, as drawn on Maragioglio & Rinaldi 1965 Tav. 4 fig. 1 (read by eye; not a surveyed profile).' },
+        deadEnd: { len: (dd.b - dd.a) * INM, a: [(dd.x - X0) * INM, (dd.a - S0) * INM, (dd.y + dd.h / 2 - Y0) * INM], b: [(dd.x - X0) * INM, (dd.b - S0 - 10) * INM, (dd.y + dd.h / 2 - Y0) * INM] }
+      };
+    })();
+    return out;
+  }
+
+
+  // Petrie 1883 s53: nine granite roof beams, exposed widths (in) cumulative from the EAST wall, mean of N and S edges (N/S differ by up to ~2.2 in)
+  var PETRIE_CUM = [0, 22.4, 67.9, 120.4, 169.5, 223.4, 268.2, 326.3, 389.0, 412.3], PETRIE_CUS = [0, 17.8, 63.6, 116.6, 167.6, 223.0, 268.8, 328.1, 388.9, 412.3];
+  function PETRIE_EDGES(Lin, offIn) {
+    var o = offIn || 0, e = [];
+    for (var q = 9; q >= 0; q--) { var cm = (PETRIE_CUM[q] + PETRIE_CUS[q]) / 2; e.push((o + (Lin - cm * Lin / 412.3)) * INM); }
+    return e;
+  }
+  /* ---------- ceiling beams: modal properties of a rectangular beam (width b, depth d, span L) ----------
+     E = 2 G (1 + nu), G = rho Vs^2.  pinned: Timoshenko (kappa = 5/6), sin shapes.  clamped: Euler-Bernoulli (an upper bound; Timoshenko would be lower). */
+  var CLAMP_BETA = [4.7300407, 7.8532046, 10.9956078, 14.1371655];
+  function beamModes(o) {
+    var rho = o.rho, G = rho * o.Vs * o.Vs, E = 2 * G * (1 + o.nu), b = o.b, d = o.d, L = o.L, A = b * d, I = b * d * d * d / 12, kap = 5 / 6, nm = o.nModes || 2, out = [], n, i;
+    for (n = 1; n <= nm; n++) {
+      var w, shape;
+      if (o.ends === 'clamped') {
+        w = Math.pow(CLAMP_BETA[n - 1] / L, 2) * Math.sqrt(E * I / (rho * A)); var be = CLAMP_BETA[n - 1], sg = (Math.cosh(be) - Math.cos(be)) / (Math.sinh(be) - Math.sin(be));
+        shape = (function (be, sg) { return function (xi) { return Math.cosh(be * xi) - Math.cos(be * xi) - sg * (Math.sinh(be * xi) - Math.sin(be * xi)); }; })(be, sg);
+      } else {
+        var lam = n * Math.PI / L, a4 = rho * rho * I / (kap * G), a2 = -rho * (A + I * lam * lam * (1 + E / (kap * G))), a0 = E * I * Math.pow(lam, 4);
+        w = Math.sqrt((-a2 - Math.sqrt(a2 * a2 - 4 * a4 * a0)) / (2 * a4));
+        shape = (function (n) { return function (xi) { return Math.sin(n * Math.PI * xi); }; })(n);
+      }
+      var mu = 0, N = 400; for (i = 0; i < N; i++) { var v = shape((i + 0.5) / N); mu += v * v / N; }
+      out.push({ n: n, w: w, f: w / (2 * Math.PI), shape: shape, mu: mu, zeta: 1 / (2 * o.Q) });
+    }
+    return out;
+  }
+
+  /* ---------- grid ---------- */
+  function makeGrid(ch, h, opt) {
+    var nx = Math.max(4, Math.round(ch.range[0] / h)), ny = Math.max(4, Math.round(ch.range[1] / h)), nz = Math.max(4, Math.round(ch.range[2] / h));
+    var dx = ch.range[0] / nx, dy = ch.range[1] / ny, dz = ch.range[2] / nz, solid = new Uint8Array(nx * ny * nz), nf = 0;
+    for (var k = 0; k < nz; k++) for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+      var w = ch.toWorld((i + .5) * dx, (j + .5) * dy, (k + .5) * dz), f = ch.inside(w[0], w[1], w[2], opt);
+      solid[(k * ny + j) * nx + i] = f ? 0 : 1; if (f) nf++;
+    }
+    // surface area exposed to air (cell faces between fluid and solid/outside)
+    var faces = 0, id;
+    for (k = 0; k < nz; k++) for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+      id = (k * ny + j) * nx + i; if (solid[id]) continue;
+      if (i === 0 || solid[id - 1]) faces += dy * dz; if (i === nx - 1 || solid[id + 1]) faces += dy * dz;
+      if (j === 0 || solid[id - nx]) faces += dx * dz; if (j === ny - 1 || solid[id + nx]) faces += dx * dz;
+      if (k === 0 || solid[id - nx * ny]) faces += dx * dy; if (k === nz - 1 || solid[id + nx * ny]) faces += dx * dy;
+    }
+    return { nx: nx, ny: ny, nz: nz, dx: dx, dy: dy, dz: dz, solid: solid, fluid: nf, V: nf * dx * dy * dz, Svox: faces, ch: ch };
+  }
+
+  /* ---------- FDTD (pressure form; 2nd-order; locally reacting walls with real admittance beta = alpha/8) ---------- */
+  /* ---------- frequency-dependent wall (shared with the 1-D harness) ----------
+/* wallnet.js — ONE implementation of the frequency-dependent wall, used by BOTH the 1-D
+   harness (lab1d.js) and the patched 3-D engine (injected verbatim by patch_engine.py).
+
+   Wall force on a boundary cell (fluid side):
+        F = -Aeff * [ Rs*v  +  sum_b c_b * S_b(v) ]
+   v      = the cell's normal velocity across the boundary face, v = (p_new - p_prev)/dt
+   Aeff   = 0.5*c*sum over solid faces of 1/d_axis  (so that Rs = 2*beta reproduces the
+           engine's own flat dashpot exactly)
+   S_b(v) = the branch output, a filtered version of v:
+              'lp'  : cascade of k one-pole low-pass sections at fc
+              'bp'  : k one-pole high-pass sections at f1 followed by k low-pass sections at f2,
+                      normalised so that |H(sqrt(f1*f2))| = 1
+              'bq'  : a direct-form-II-transposed biquad (digital, coefficients given),
+                      used to realise a RESONANT wall element (mass-spring-damper), i.e. the
+                      standard model of a frequency-dependent (resonant absorber) surface.
+
+   Every branch output is affine in p_new, so the whole wall term stays affine in p_new and
+   can be solved implicitly in the boundary update (no explicit instability).
+
+   Filter update for the one-pole sections (trapezoidal):
+        tau dG/dt + G = u  ->  G_new = [ (2 tau - dt) G_old + dt (u_new + u_old) ] / (2 tau + dt)
+   written with E = 1 - dt/(2 tau), D = 1 + dt/(2 tau), a = dt/(2 tau):
+        G_new = ( E*G_old + a*(u_new + u_old) ) / D
+*/
+
+function AKAC_wallNet(spec) {
+  var nodes = [], branchOut = [], gnorm = 1;
+  for (var b = 0; b < spec.branches.length; b++) {
+    var br = spec.branches[b], k = br.k || 1, cur = -1, i;
+    if (br.type === 'bq') {
+      nodes.push({ kind: 'bq', b0: br.b0, b1: br.b1, b2: br.b2, a1: br.a1, a2: br.a2, src: -1 });
+      cur = nodes.length - 1;
+    } else if (br.type === 'bp') {
+      var fc = Math.sqrt(br.f1 * br.f2);
+      for (i = 0; i < k; i++) { nodes.push({ kind: 'hp', fc: br.f1, src: cur, tau: 1 / (2 * Math.PI * br.f1) }); cur = nodes.length - 1; }
+      for (i = 0; i < k; i++) { nodes.push({ kind: 'lp', fc: br.f2, src: cur, tau: 1 / (2 * Math.PI * br.f2) }); cur = nodes.length - 1; }
+      var hpw = fc / br.f1, lpw = fc / br.f2;
+      var hpm = hpw / Math.sqrt(1 + hpw * hpw), lpm = 1 / Math.sqrt(1 + lpw * lpw);
+      gnorm = 1 / Math.pow(hpm * lpm, k);
+    } else if (br.type === 'lp') {
+      for (i = 0; i < k; i++) { nodes.push({ kind: 'lp', fc: br.fc, src: cur, tau: 1 / (2 * Math.PI * br.fc) }); cur = nodes.length - 1; }
+    } else if (br.type === 'hp') {
+      for (i = 0; i < k; i++) { nodes.push({ kind: 'hp', fc: br.fc, src: cur, tau: 1 / (2 * Math.PI * br.fc) }); cur = nodes.length - 1; }
+    } else { throw new Error('bad branch type ' + br.type); }
+    branchOut.push({ idx: cur, c: (br.c === undefined ? 1 : br.c) * gnorm });
+    gnorm = 1;
+  }
+  return { cv: spec.cv, nodes: nodes, branchOut: branchOut };
+}
+
+function AKAC_wallState(net, n) {
+  var nn = net.nodes.length, G = [], prevOut = [], s1 = [], s2 = [];
+  for (var i = 0; i < nn; i++) { G.push(new Float64Array(n)); prevOut.push(new Float64Array(n)); s1.push(new Float64Array(n)); s2.push(new Float64Array(n)); }
+  return { G: G, prevOut: prevOut, s1: s1, s2: s2,
+    sc: new Float64Array(nn), sk: new Float64Array(nn), Gc: new Float64Array(nn), Gk: new Float64Array(nn),
+    yc: new Float64Array(nn), yk: new Float64Array(nn), z1c: new Float64Array(nn), z1k: new Float64Array(nn),
+    z2c: new Float64Array(nn), z2k: new Float64Array(nn) };
+}
+
+/* per-cell: returns the affine coefficients of the wall force, F = f0 + f1*p_new */
+function AKAC_wallCell(net, st, m, dt, Aeff, pc, qb) {
+  var nodes = net.nodes, sc = st.sc, sk = st.sk;
+  var u0 = -pc / dt, u1 = 1 / dt;                 // v = (p_new - p_prev)/dt, affine in p_new
+  for (var i = 0; i < nodes.length; i++) {
+    var nd = nodes[i];
+    if (nd.kind === 'bq') {
+      // DF2T biquad:  y = b0 x + s1 ;  s1' = b1 x - a1 y + s2 ;  s2' = b2 x - a2 y
+      // with the OLD s1 used in y  =>  y = b0 x + s1_old  (affine in x), and
+      // s1' = (b1 - a1 b0) x - a1 s1_old + s2_old,  s2' = b2 x - a2 y.
+      var cA = nd.b1 - nd.a1 * nd.b0;
+      var y0 = nd.b0 * u0 + st.s1[i][m], y1 = nd.b0 * u1;
+      var z10 = cA * u0 - nd.a1 * st.s1[i][m] + st.s2[i][m], z1k = cA * u1;
+      var z20 = nd.b2 * u0 - nd.a2 * y0, z2k = nd.b2 * u1 - nd.a2 * y1;
+      st.yc[i] = y0; st.yk[i] = y1; st.z1c[i] = z10; st.z1k[i] = z1k; st.z2c[i] = z20; st.z2k[i] = z2k;
+      sc[i] = y0; sk[i] = y1;
+      u0 = y0; u1 = y1;
+    } else {
+      var uOld = (nd.src < 0) ? (pc - qb) / dt : st.prevOut[nd.src][m];
+      var E = 1 - dt / (2 * nd.tau), D = 1 + dt / (2 * nd.tau), a = dt / (2 * nd.tau);
+      var gc = (E * st.G[i][m] + a * (u0 + uOld)) / D;
+      var gk = a * u1 / D;
+      st.Gc[i] = gc; st.Gk[i] = gk;
+      if (nd.kind === 'lp') { sc[i] = gc; sk[i] = gk; } else { sc[i] = u0 - gc; sk[i] = u1 - gk; }
+      u0 = sc[i]; u1 = sk[i];
+    }
+  }
+  var fv0 = net.cv * (-pc / dt), fv1 = net.cv * (1 / dt);
+  for (var b = 0; b < net.branchOut.length; b++) {
+    var bo = net.branchOut[b];
+    fv0 += bo.c * sc[bo.idx];
+    fv1 += bo.c * sk[bo.idx];
+  }
+  return { f0: -Aeff * fv0, f1: -Aeff * fv1 };
+}
+
+/* after p_new is known, commit the filter states */
+function AKAC_wallCommit(net, st, m, pNew) {
+  for (var i = 0; i < net.nodes.length; i++) {
+    if (net.nodes[i].kind === 'bq') {
+      st.s1[i][m] = st.z1c[i] + st.z1k[i] * pNew;
+      st.s2[i][m] = st.z2c[i] + st.z2k[i] * pNew;
+    } else {
+      st.G[i][m] = st.Gc[i] + st.Gk[i] * pNew;
+      st.prevOut[i][m] = st.sc[i] + st.sk[i] * pNew;
+    }
+  }
+}
+
+
+  function Sim(g, P) {
+    this.g = g; var nx = g.nx, ny = g.ny, nz = g.nz, dx = g.dx, dy = g.dy, dz = g.dz, solid = g.solid;
+    this.c = P.c; this.alpha = P.alpha; this.beta = P.alpha / 8;
+    this.dt = 0.95 / (this.c * Math.sqrt(1 / (dx * dx) + 1 / (dy * dy) + 1 / (dz * dz)));
+    this.lx = Math.pow(this.c * this.dt / dx, 2); this.ly = Math.pow(this.c * this.dt / dy, 2); this.lz = Math.pow(this.c * this.dt / dz, 2);
+    this.p = new Float32Array(nx * ny * nz); this.q = new Float32Array(nx * ny * nz); this.t = 0;
+    var I = [], B = [], M = []; var dxs2 = [dx, dy, dz], axisOf2 = [0, 0, 1, 1, 2, 2];
+    function sol(i, j, k) { return (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz) ? 1 : solid[(k * ny + j) * nx + i]; }
+    for (var k = 0; k < nz; k++) for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+      var c0 = (k * ny + j) * nx + i; if (solid[c0]) continue;
+      var m = (sol(i - 1, j, k) ? 1 : 0) | (sol(i + 1, j, k) ? 2 : 0) | (sol(i, j - 1, k) ? 4 : 0) | (sol(i, j + 1, k) ? 8 : 0) | (sol(i, j, k - 1) ? 16 : 0) | (sol(i, j, k + 1) ? 32 : 0);
+      if (m) { B.push(c0); M.push(m); } else I.push(c0);
+    }
+    this.ic = Int32Array.from(I); this.bc = Int32Array.from(B); this.bm = Uint8Array.from(M); this.qb = new Float32Array(B.length);
+    var ch = g.ch, self = this, bi;
+    // open (matched, beta_eff) faces: extra damping on top of the uniform wall admittance
+    this.bo = null;
+    if (P.openEnd && ch.openFace) {
+      var bo = new Float32Array(B.length), any = false, dxs = [dx, dy, dz], bitsFace = [1, 2, 4, 8, 16, 32], axisOf = [0, 0, 1, 1, 2, 2], c0b = this.c * this.beta;
+      for (bi = 0; bi < B.length; bi++) {
+        var id0 = B[bi], ii = id0 % nx, jj = Math.floor(id0 / nx) % ny, kk = Math.floor(id0 / (nx * ny)), ex = 0;
+        for (var fb = 0; fb < 6; fb++) if (M[bi] & bitsFace[fb]) { var be = ch.openFace((ii + 0.5) * dx, (jj + 0.5) * dy, (kk + 0.5) * dz, bitsFace[fb]); if (be > 0) { ex += this.c * (be - this.beta) / dxs[axisOf[fb]]; any = true; } }
+        bo[bi] = ex;
+      }
+      if (any) this.bo = bo;
+    }
+    /* ---------- frequency-dependent wall ----------
+       The wall's force on a boundary cell is  F = -Aeff*[ Rs*v + sum_b c_b*S_b(v) ], with
+       Aeff = 0.5*c*sum(1/d_axis) over the cell's solid faces (so Rs = 2*beta reproduces the
+       engine's own flat dashpot), v = the cell velocity (p_new - p_prev)/dt, and S_b filtered
+       velocities.  The filters are integrated trapezoidally, implicitly in the new pressure,
+       which keeps the scheme passive (|R| <= 1).  The implementation is the SAME code as the
+       1-D harness (wallnet.js), so a wall designed in 1-D is the wall simulated here. */
+    this.wb = null;
+    if (P.wall) {
+      var WNET = AKAC_wallNet(P.wall);
+      this.wb = { net: WNET, st: AKAC_wallState(WNET, B.length), nf: new Uint8Array(B.length),
+        Aeff: new Float64Array(B.length) };
+      for (bi = 0; bi < B.length; bi++) {
+        var mkc = M[bi], nf = 0, aeff = 0;
+        for (var fb2 = 0; fb2 < 6; fb2++) if (mkc & (1 << fb2)) {
+          nf++; aeff += 0.5 * this.c / dxs2[axisOf2[fb2]];
+        }
+        this.wb.nf[bi] = nf; this.wb.Aeff[bi] = aeff;
+      }
+    }
+    // ceiling beams as vibrating plates coupled to the air (each beam may have its own depth and modes)
+    this.bm_ = null;
+    if (P.beams && ch.beams) {
+      var R = ch.beams, nBm = R.n, bw = (R.a1 - R.a0) / nBm, cells = [], phi = [], bid = [];
+      var ED = R.edges || Array.apply(null, Array(nBm + 1)).map(function (_, q) { return R.a0 + q * bw; });
+      var BL = P.beams.list || Array.apply(null, Array(nBm)).map(function () { return { d: P.beams.d, modes: P.beams.modes }; });
+      var okm = BL.map(function (e) { return e.modes.filter(function (m) { return m.w * self.dt < 0.9; }); });
+      var nM = Math.min.apply(null, okm.map(function (l) { return l.length; }));
+      if (nM > 0) {
+        for (bi = 0; bi < B.length; bi++) {
+          if (!(M[bi] & 32)) continue;
+          var id1 = B[bi], i1 = id1 % nx, j1 = Math.floor(id1 / nx) % ny, a_ = (i1 + 0.5) * dx, b_ = (j1 + 0.5) * dy;
+          if (a_ < R.a0 || a_ >= R.a1 || b_ < R.b0 || b_ >= R.b1) continue;
+          var ib = 0; while (ib < nBm - 1 && a_ >= ED[ib + 1]) ib++; var xi = (b_ - R.b0) / (R.b1 - R.b0);
+          cells.push(bi); bid.push(ib); for (var mm = 0; mm < nM; mm++) phi.push(okm[0][mm].shape(xi));
+        }
+        var Mm = new Float64Array(nBm * nM), Wq = new Float64Array(nBm * nM), Zq = new Float64Array(nBm * nM);
+        for (var qb2 = 0; qb2 < nBm; qb2++) for (var mm2 = 0; mm2 < nM; mm2++) { var md = okm[qb2][mm2]; Mm[qb2 * nM + mm2] = P.beams.rho * BL[qb2].d * (ED[qb2 + 1] - ED[qb2]) * R.span * md.mu; Wq[qb2 * nM + mm2] = md.w; Zq[qb2 * nM + mm2] = md.zeta; }
+        this.bm_ = { cells: Int32Array.from(cells), bid: Int32Array.from(bid), phi: Float32Array.from(phi), nM: nM, nB: nBm, M: Mm, W: Wq, Z: Zq, eta: new Float64Array(nBm * nM), etaP: new Float64Array(nBm * nM), F: new Float64Array(nBm * nM), acc: new Float64Array(nBm * nM), accB: new Float32Array(B.length) };
+      }
+    }
+  }
+  Sim.prototype.cellAt = function (a, b, c) {
+    var g = this.g, i = Math.min(g.nx - 1, Math.max(0, Math.floor(a / g.dx))), j = Math.min(g.ny - 1, Math.max(0, Math.floor(b / g.dy))), k = Math.min(g.nz - 1, Math.max(0, Math.floor(c / g.dz)));
+    return (k * g.ny + j) * g.nx + i;
+  };
+  Sim.prototype.reset = function () { this.p.fill(0); this.q.fill(0); this.t = 0; if (this.bm_) { this.bm_.eta.fill(0); this.bm_.etaP.fill(0); this.bm_.accB.fill(0); } if (this.wb) { for (var wi = 0; wi < this.wb.net.nodes.length; wi++) { this.wb.st.G[wi].fill(0); this.wb.st.prevOut[wi].fill(0); } } };
+  Sim.prototype.step = function (n, src, probeIdx, out, off) {
+    var g = this.g, nx = g.nx, nxy = g.nx * g.ny, lx = this.lx, ly = this.ly, lz = this.lz, dt = this.dt;
+    var sxd = this.c * this.beta / g.dx, syd = this.c * this.beta / g.dy, szd = this.c * this.beta / g.dz;
+    var ic = this.ic, bc = this.bc, bm = this.bm, qb = this.qb, ni = ic.length, nb = bc.length, bo = this.bo, BM = this.bm_, rhoDz = RHO * g.dz * lz; var WB = this.wb;
+    for (var s = 0; s < n; s++) {
+      var p = this.p, q = this.q, m, id, pc;
+      if (BM) {
+        var nM = BM.nM, cl = BM.cells, ph = BM.phi, bd = BM.bid, F = BM.F, eta = BM.eta, etaP = BM.etaP, acc = BM.acc, accB = BM.accB, ar = g.dx * g.dy, k2, mo;
+        F.fill(0);
+        for (m = 0; m < cl.length; m++) { var pv = p[bc[cl[m]]] * ar, bb = bd[m] * nM; for (k2 = 0; k2 < nM; k2++) F[bb + k2] += pv * ph[m * nM + k2]; }
+        for (var qi = 0; qi < eta.length; qi++) { var wq = BM.W[qi], zw = BM.Z[qi] * wq * dt, e1 = (2 * eta[qi] - (1 - zw) * etaP[qi] + dt * dt * (F[qi] / BM.M[qi] - wq * wq * eta[qi])) / (1 + zw); acc[qi] = (e1 - 2 * eta[qi] + etaP[qi]) / (dt * dt); etaP[qi] = eta[qi]; eta[qi] = e1; }
+        for (m = 0; m < cl.length; m++) { var a2 = 0, bb2 = bd[m] * nM; for (k2 = 0; k2 < nM; k2++) a2 += ph[m * nM + k2] * acc[bb2 + k2]; accB[cl[m]] = a2; }
+      }
+      for (m = 0; m < nb; m++) qb[m] = q[bc[m]];
+      for (m = 0; m < ni; m++) {
+        id = ic[m]; pc = p[id];
+        q[id] = 2 * pc - q[id] + lx * (p[id - 1] + p[id + 1] - 2 * pc) + ly * (p[id - nx] + p[id + nx] - 2 * pc) + lz * (p[id - nxy] + p[id + nxy] - 2 * pc);
+      }
+      for (m = 0; m < nb; m++) {
+        id = bc[m]; var mk = bm[m], lap = 0, sig = 0; pc = p[id];
+        if (mk & 1) sig += sxd; else lap += lx * (p[id - 1] - pc);
+        if (mk & 2) sig += sxd; else lap += lx * (p[id + 1] - pc);
+        if (mk & 4) sig += syd; else lap += ly * (p[id - nx] - pc);
+        if (mk & 8) sig += syd; else lap += ly * (p[id + nx] - pc);
+        if (mk & 16) sig += szd; else lap += lz * (p[id - nxy] - pc);
+        if (mk & 32) sig += szd; else lap += lz * (p[id + nxy] - pc);
+        if (bo) sig += bo[m];
+        var hh = 0.5 * sig * dt;
+        if (WB) {
+          var wc = AKAC_wallCell(WB.net, WB.st, m, dt, WB.Aeff[m], pc, qb[m]);
+          var pn = (2 * pc - qb[m] + lap - (BM ? rhoDz * BM.accB[m] : 0) + dt * dt * wc.f0) / (1 - dt * dt * wc.f1);
+          AKAC_wallCommit(WB.net, WB.st, m, pn);
+          q[id] = pn;
+          continue;
+        }
+        q[id] = (2 * pc - (1 - hh) * qb[m] + lap - (BM ? rhoDz * BM.accB[m] : 0)) / (1 + hh);
+      }
+      this.t += dt;
+      if (src) q[src.idx] += dt * dt * src.fn(this.t);
+      this.p = q; this.q = p;
+      if (out) { if (probeIdx.length !== undefined) { for (var pk = 0; pk < probeIdx.length; pk++) out[off + s * probeIdx.length + pk] = this.p[probeIdx[pk]]; } else out[off + s] = this.p[probeIdx]; }
+    }
+  };
+
+  /* ---------- analytic helpers ---------- */
+  function boxModes(L, c, fmax) {
+    var o = [], m = L.map(function (l) { return Math.ceil(2 * fmax * l / c); });
+    for (var a = 0; a <= m[0]; a++) for (var b = 0; b <= m[1]; b++) for (var d = 0; d <= m[2]; d++) {
+      if (a + b + d === 0) continue; var f = c / 2 * Math.sqrt(Math.pow(a / L[0], 2) + Math.pow(b / L[1], 2) + Math.pow(d / L[2], 2));
+      if (f <= fmax) o.push({ f: f, n: [a, b, d] });
+    }
+    return o.sort(function (u, v) { return u.f - v.f; });
+  }
+  /* ISO 9613-1:1993 pure-tone atmospheric absorption, dB/m (T in C, RH in %, pa in kPa) */
+  function airAbsDB(f, T, RH, pa) {
+    pa = pa || 101.325; var pr = 101.325, TK = T + 273.15, T0 = 293.15, T01 = 273.16;
+    var C = -6.8346 * Math.pow(T01 / TK, 1.261) + 4.6151, psat = pr * Math.pow(10, C), h = RH * (psat / pa);
+    var frO = (pa / pr) * (24 + 4.04e4 * h * (0.02 + h) / (0.391 + h));
+    var frN = (pa / pr) * Math.pow(TK / T0, -0.5) * (9 + 280 * h * Math.exp(-4.170 * (Math.pow(TK / T0, -1 / 3) - 1)));
+    return 8.686 * f * f * (1.84e-11 * (pr / pa) * Math.pow(TK / T0, 0.5) + Math.pow(TK / T0, -2.5) * (0.01275 * Math.exp(-2239.1 / TK) / (frO + f * f / frO) + 0.1068 * Math.exp(-3352.0 / TK) / (frN + f * f / frN)));
+  }
+
+  /* ---------- signal tools ---------- */
+  function fft(re, im, inv) {
+    var N = re.length, i, j, len;
+    for (i = 1, j = 0; i < N; i++) { var bit = N >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (len = 2; len <= N; len <<= 1) {
+      var ang = (inv ? 2 : -2) * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang), half = len >> 1;
+      for (i = 0; i < N; i += len) { var cr = 1, ci = 0;
+        for (j = 0; j < half; j++) { var a = i + j, b = a + half, vr = re[b] * cr - im[b] * ci, vi = re[b] * ci + im[b] * cr;
+          re[b] = re[a] - vr; im[b] = im[a] - vi; re[a] += vr; im[a] += vi; var tt = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = tt; } }
+    }
+    if (inv) for (i = 0; i < N; i++) { re[i] /= N; im[i] /= N; }
+  }
+  function nextPow2(n) { var N = 1; while (N < n) N <<= 1; return N; }
+  function ricker(fp) { var a = Math.PI * fp, t0 = 1.5 / fp; return { t0: t0, fn: function (t) { var u = a * (t - t0), u2 = u * u; return (1 - 2 * u2) * Math.exp(-u2); } }; }
+  /* deconvolved transfer function on the sim's FFT grid */
+  function transfer(rec, F, fs) {
+    var n = rec.length, N = nextPow2(2 * n), Rr = new Float64Array(N), Ri = new Float64Array(N), Fr = new Float64Array(N), Fi = new Float64Array(N), tp = Math.floor(n * 0.05);
+    for (var i = 0; i < n; i++) { var w = i < n - tp ? 1 : 0.5 * (1 + Math.cos(Math.PI * (i - (n - tp)) / tp)); Rr[i] = rec[i] * w; Fr[i] = F[i]; }
+    fft(Rr, Ri); fft(Fr, Fi);
+    var Hr = new Float64Array(N), Hi = new Float64Array(N), fmaxF = 0;
+    for (i = 0; i <= N / 2; i++) fmaxF = Math.max(fmaxF, Fr[i] * Fr[i] + Fi[i] * Fi[i]);
+    var eps = fmaxF * 1e-8;
+    for (i = 0; i < N; i++) { var d = Fr[i] * Fr[i] + Fi[i] * Fi[i] + eps; Hr[i] = (Rr[i] * Fr[i] + Ri[i] * Fi[i]) / d; Hi[i] = (Ri[i] * Fr[i] - Rr[i] * Fi[i]) / d; }
+    return { re: Hr, im: Hi, N: N, df: fs / N, fs: fs };
+  }
+  function pickPeaks(f, mag, df, ratio, fmin) {
+    var out = [], n = mag.length, w = Math.max(3, Math.round(3 / df)), fl = new Float64Array(n);
+    for (var i = 0; i < n; i++) { var lo = Math.max(0, i - w), hi = Math.min(n - 1, i + w), buf = []; for (var k = lo; k <= hi; k += 2) buf.push(mag[k]); buf.sort(function (a, b) { return a - b; }); fl[i] = buf[buf.length >> 1]; }
+    for (i = 2; i < n - 2; i++) {
+      if (f[i] < fmin) continue;
+      if (mag[i] > mag[i - 1] && mag[i] >= mag[i + 1] && mag[i] > ratio * fl[i]) {
+        var a = Math.log(mag[i - 1] + 1e-30), b = Math.log(mag[i] + 1e-30), c2 = Math.log(mag[i + 1] + 1e-30), den = a - 2 * b + c2, d = den !== 0 ? 0.5 * (a - c2) / den : 0;
+        out.push({ f: (i + d) * df, a: mag[i] });
+      }
+    }
+    return out;
+  }
+  function schroederT(x, fs, hi, lo) {
+    var n = x.length, e = new Float64Array(n), acc = 0, i; for (i = n - 1; i >= 0; i--) { acc += x[i] * x[i]; e[i] = acc; }
+    var i0 = -1, i1 = -1; for (i = 0; i < n; i++) { var db = 10 * Math.log10(e[i] / e[0] + 1e-30); if (i0 < 0 && db <= -hi) i0 = i; if (i1 < 0 && db <= -lo) { i1 = i; break; } }
+    if (i0 < 0 || i1 < 0 || i1 - i0 < 10) return null;
+    var sx = 0, sy = 0, sxx = 0, sxy = 0, N = 0; for (i = i0; i <= i1; i++) { var t = i / fs, y = 10 * Math.log10(e[i] / e[0] + 1e-30); sx += t; sy += y; sxx += t * t; sxy += t * y; N++; }
+    return -60 / ((N * sxy - sx * sy) / (N * sxx - sx * sx));
+  }
+  function gauss() { var u = 0, v = 0; while (u === 0) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  /* ---------- auralisation: hybrid impulse response at the audio rate ----------
+     low band (<= fc): the simulated transfer function;  high band: diffuse (Sabine) tail per octave + direct sound;
+     crossfade in the frequency domain; level matched over [0.55 fc, 0.95 fc]. */
+  function buildIR(o) {
+    var fsA = o.fsAudio, Tlen = o.seconds, n = Math.round(Tlen * fsA), N = nextPow2(n + 1024), df = fsA / N;
+    var H = o.H, fc = o.fc, i;
+    // low band: interpolate H (sim grid) onto audio grid
+    var Lr = new Float64Array(N), Li = new Float64Array(N);
+    var simScale = 1; // H already per unit pulse spectrum
+    for (i = 0; i <= N / 2; i++) {
+      var f = i * df, w = f <= fc ? 1 : (f >= 1.3 * fc ? 0 : 0.5 * (1 + Math.cos(Math.PI * (f - fc) / (0.3 * fc)))), lowcut = f < 2 ? 0 : (f < 4 ? 0.5 * (1 - Math.cos(Math.PI * (f - 2) / 2)) : 1);
+      if (w === 0) continue;
+      var x = f / H.df, k = Math.floor(x), u = x - k; if (k + 1 >= H.N / 2) continue;
+      // complex interpolation; correct for the time origin difference (pulse t0 removed by deconvolution)
+      Lr[i] = w * lowcut * ((1 - u) * H.re[k] + u * H.re[k + 1]); Li[i] = w * lowcut * ((1 - u) * H.im[k] + u * H.im[k + 1]);
+    }
+    // high band tail: octave bands with their own decay
+    var bands = [125, 250, 500, 1000, 2000, 4000, 8000], tail = new Float64Array(N);
+    var Aeff = 0.161 * o.V / o.T60;   // effective absorption area (m^2 Sabine) taken from the simulation's own decay
+    for (var bI = 0; bI < bands.length; bI++) {
+      var fb = bands[bI], m = airAbsDB(fb, o.T, o.RH) / 4.343, T60b = 0.161 * o.V / (Aeff + 4 * m * o.V), dec = 6.908 / T60b;
+      // band-limited noise: white noise filtered by a 2nd-order band-pass (RBJ), one octave wide
+      var w0 = 2 * Math.PI * fb / fsA; if (w0 >= Math.PI * 0.95) continue;
+      var Q = 1.414, al = Math.sin(w0) / (2 * Q), b0 = al, b2 = -al, a0 = 1 + al, a1 = -2 * Math.cos(w0), a2 = 1 - al;
+      var x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+      for (i = 0; i < n; i++) { var xn = gauss() * Math.exp(-dec * i / fsA), yn = (b0 * xn + b2 * x2 - a1 * y1 - a2 * y2) / a0; x2 = x1; x1 = xn; y2 = y1; y1 = yn; tail[i] += yn; }
+    }
+    var Tr = new Float64Array(N), Ti = new Float64Array(N); for (i = 0; i < N; i++) Tr[i] = tail[i]; fft(Tr, Ti);
+    // level match: mean |.|^2 over [0.55 fc, 0.95 fc]
+    var pl = 0, pt = 0, cnt = 0; for (i = Math.ceil(0.55 * fc / df); i <= Math.floor(0.95 * fc / df); i++) { pl += Lr[i] * Lr[i] + Li[i] * Li[i]; pt += Tr[i] * Tr[i] + Ti[i] * Ti[i]; cnt++; }
+    var gT = pt > 0 ? Math.sqrt(pl / pt) : 0;
+    // direct sound in the high band: energy density ratio direct/reverberant = A / (16 pi r^2)  (Sabine diffuse theory)
+    var tailESD = pl / Math.max(1, cnt), r = Math.max(0.3, o.r), dAmp = Math.sqrt(tailESD * Aeff / (16 * Math.PI * r * r)), tau = r / o.c;
+    var Or = new Float64Array(N), Oi = new Float64Array(N);
+    for (i = 0; i <= N / 2; i++) {
+      f = i * df; var wl = f <= fc ? 1 : (f >= 1.3 * fc ? 0 : 0.5 * (1 + Math.cos(Math.PI * (f - fc) / (0.3 * fc)))), wh = 1 - wl;
+      var ph = -2 * Math.PI * f * tau, dr = dAmp * Math.cos(ph), di = dAmp * Math.sin(ph);
+      // shift the tail to start at the direct-sound arrival
+      var cs = Math.cos(ph), sn = Math.sin(ph), tr = gT * (Tr[i] * cs - Ti[i] * sn), ti = gT * (Tr[i] * sn + Ti[i] * cs);
+      Or[i] = Lr[i] + (o.highBand ? wh * (tr + dr) : 0); Oi[i] = Li[i] + (o.highBand ? wh * (ti + di) : 0);
+      if (i > 0 && i < N / 2) { Or[N - i] = Or[i]; Oi[N - i] = -Oi[i]; }
+    }
+    Oi[0] = 0; Oi[N / 2] = 0;
+    fft(Or, Oi, true);
+    var ir = new Float32Array(n), mx = 0; for (i = 0; i < n; i++) { ir[i] = Or[i]; mx = Math.max(mx, Math.abs(ir[i])); }
+    var fade = Math.round(0.05 * fsA); for (i = 0; i < fade; i++) ir[n - 1 - i] *= i / fade;
+    if (mx > 0) for (i = 0; i < n; i++) ir[i] /= mx;
+    return { ir: ir, fs: fsA, Aeff: Aeff, dAmp: dAmp, gT: gT };
+  }
+
+  return { RHO: RHO, INM: INM, soundSpeed: soundSpeed, chambers: chambers, makeGrid: makeGrid, Sim: Sim, boxModes: boxModes, airAbsDB: airAbsDB,
+    fft: fft, nextPow2: nextPow2, ricker: ricker, transfer: transfer, pickPeaks: pickPeaks, schroederT: schroederT, buildIR: buildIR, pip: pip, beamModes: beamModes };
+})();
+window.AKAC = AKAC;
+
+/* ===== AKHET acoustic lab: UI, 3D integration, audio ===== */
+(function () {
+  'use strict';
+  if (!window.AKAC) return;
+  var A = window.AKAC, $ = function (id) { return document.getElementById(id); };
+  var NODE_TO_CH = { kings_chamber: 'kings', coffer: 'kings', antechamber_survey: 'ante', queens_chamber: 'queens', grand_gallery: 'gallery', subterranean_chamber: 'sub', sub_pit: 'sub' };
+  var CH = null;
+  var CHV = {};
+  function chs() {
+    if (!CH) CH = A.chambers(SURVEY, CDF_DATA.niche);
+    var key = ST && ST.rooms || 'alone'; if (CHV[key]) return CHV[key];
+    var m = {}; Object.keys(CH).forEach(function (k) { if (k !== 'kingsAnte') m[k] = CH[k]; });
+    if (key !== 'alone') m.kings = Object.assign({}, CH.kingsAnte, { id: 'kings', name: "King's Chamber" });
+    CHV[key] = m; return m;
+  }
+  var ST = { id: 'kings', h: 0.15, alpha: 0.02, dip: 0, T: 20, RH: 50, cof: 'open', rooms: 'alone', beams: { on: false, d: 2.1, ends: 'pinned', Q: 150, spread: false }, g: null, sim: null, you: null, src: null, sl: { a: 0.5, b: 0.5, c: 0.3 },
+    job: null, tone: null, amp: null, env: [], spec: null, peaks: [], ir: null, irInfo: null, click: 'you', open: false, planes3d: true, saved: null, scaleP: 1e-30, lastKey: '' };
+
+  /* ---------------- presets (frequencies used in the series, with their status) ---------------- */
+  function presets(id) {
+    var c = A.soundSpeed(ST.T), L = 412.25 * A.INM;
+    if (id === 'kings') return [
+      { f: c / (2 * L), label: 'Length fundamental', note: 'f = c/2L for the 10.47 m length. The Wedjat paper gives 16.38 Hz at c = 343 m/s (20 °C); here at the current temperature. Below 20 Hz: infrasound, you will not hear it on normal speakers.' },
+      { f: 2 * c / (2 * L), label: 'Length 2nd = width 1st', note: 'The 2:1 plan puts the second length harmonic and the width fundamental on the same frequency (32.76 Hz at 343 m/s; Wedjat paper).' },
+      { f: 7 * c / (2 * L), label: '7th length harmonic', note: '114.65 Hz at 343 m/s: inside the 95–120 Hz band named in the series (Ascension Prediction 4). The paper notes that some forty modes fall in that band, so one landing there is expected.' },
+      { f: 118, label: 'Reid 1997 range (centre)', src: 'coffer', note: 'Reid (1997) cymatic demonstration with the sound in the coffer: 114–122 Hz. The paper notes it and does not rely on it. This button puts the source inside the coffer at 118 Hz, the middle of the range.' }
+    ];
+    if (id === 'queens') return [
+      { f: 95, label: 'Band low edge', note: "95–120 Hz is the named band for the Queen's Chamber in the series (Hearing, 1/16 stage). Band edges are not resonances; use the analysis to find the chamber's own peaks inside the band." },
+      { f: 107.5, label: 'Band centre', note: 'Centre of the 95–120 Hz named band.' },
+      { f: 120, label: 'Band high edge', note: 'Upper edge of the named band.' }
+    ];
+    if (id === 'sub') { var dl = chs().sub.deadEnd.len; return [
+      { f: c / (4 * dl), label: 'Dead-end passage c/4L', src: 'deadEnd', note: 'Quarter-wave estimate for the ' + dl.toFixed(2) + ' m passage closed at its far end (the file gives 5–6 Hz). Infrasound: inaudible on normal speakers; the pressure view still shows it.' },
+      { f: 5.13, label: 'Collins 2019 peak', src: 'deadEnd', note: 'Collins (2019): exploratory smartphone recording, 5.13 Hz; noted in the series, not relied on.' }
+    ]; }
+    return [];
+  }
+
+  /* ---------------- styles + DOM ---------------- */
+  function injectCSS() {
+    if ($('akl-css')) return;
+    var st = document.createElement('style'); st.id = 'akl-css';
+    st.textContent = '#akl{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:2147483000;transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.7,.2,1);display:none;background:#0b111e;color:#e2e8f0;border-left:1px solid #d4af37;box-shadow:-8px 0 30px rgba(0,0,0,.5);overflow-y:auto;font:12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '#akl.in{transform:none}#akl *{box-sizing:border-box}#akl h2{margin:0;font-size:15px;color:#d4af37;letter-spacing:.3px}#akl h3{margin:0 0 6px;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:#d4af37}' +
+      '#akl .sec{border-top:1px solid #1f2b44;padding:10px 14px}#akl .hd{position:sticky;top:0;background:#0b111e;z-index:2;padding:10px 14px;border-bottom:1px solid #1f2b44}' +
+      '#akl .note{background:#1b1707;border:1px solid #6b5a1e;color:#f3e3a0;border-radius:6px;padding:7px 9px;font-size:11.5px}#akl .mut{color:#94a3b8}#akl .sm{font-size:11.3px}#akl .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.3px}' +
+      '#akl .v{color:#d4af37;font-family:ui-monospace,Menlo,Consolas,monospace}#akl label{display:block;color:#94a3b8;font-size:11.3px;margin:6px 0 2px}#akl input[type=range]{width:100%;accent-color:#d4af37}' +
+      '#akl select,#akl input[type=number]{width:100%;background:#0e1524;color:#e2e8f0;border:1px solid #263552;border-radius:5px;padding:4px 6px;font:inherit}' +
+      '#akl button{background:#16213a;color:#e2e8f0;border:1px solid #2c3d63;border-radius:6px;padding:6px 9px;font:inherit;cursor:pointer}#akl button:hover{border-color:#d4af37}#akl button:disabled{opacity:.4;cursor:default}' +
+      '#akl button.pri{background:#3b3010;border-color:#d4af37;color:#ffe9a6}#akl button.go{background:#0f2e25;border-color:#34d399;color:#bbf7d0}#akl button.stop{background:#33141c;border-color:#f43f5e}' +
+      '#akl .row{display:flex;gap:6px;align-items:center}#akl .row>*{flex:1}#akl .chips{display:flex;flex-wrap:wrap;gap:5px}#akl .chips button{padding:4px 7px;font-size:11.3px}' +
+      '#akl canvas{display:block;width:100%;background:#070b14;border:1px solid #1f2b44;border-radius:5px}#akl .bar{height:5px;background:#0e1524;border:1px solid #1f2b44;border-radius:3px;overflow:hidden;margin-top:5px}#akl .bar i{display:block;height:100%;width:0;background:#d4af37}' +
+      '#akl details summary{cursor:pointer;color:#38bdf8;font-weight:600}#akl details p,#akl details li{color:#cbd5e1;font-size:11.5px}#akl .eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background:#0e1524;border:1px solid #1f2b44;border-radius:5px;padding:5px 7px;white-space:pre;overflow-x:auto;color:#bfe3ff}' +
+      '#akl table{border-collapse:collapse;width:100%;font-size:11px}#akl td,#akl th{padding:2px 5px;border-bottom:1px solid #1f2b44;text-align:right}#akl td:first-child,#akl th:first-child{text-align:left}#akl .ok{color:#34d399}#akl .warn{color:#fbbf24}' +
+      '#akl-hud{position:fixed;right:14px;bottom:14px;z-index:2147482999;background:rgba(11,17,30,.88);border:1px solid #34d399;color:#d1fae5;border-radius:8px;padding:7px 11px;font:12px system-ui,sans-serif;max-width:min(400px,calc(100vw - 470px));pointer-events:none}' +
+      '.akl-insp{margin-top:8px;padding:8px;border:1px solid rgba(52,211,153,.5);background:#0f2e25;border-radius:6px;color:#d1fae5;font-size:11px}.akl-insp button{margin-top:5px;background:#134e3a;border:1px solid #34d399;color:#ecfdf5;border-radius:5px;padding:5px 9px;cursor:pointer;font-size:11.5px}';
+    document.head.appendChild(st);
+  }
+  function chamberOptions() { var o = chs(); return Object.keys(o).map(function (k) { return '<option value="' + k + '"' + (k === ST.id ? ' selected' : '') + '>' + o[k].name + '</option>'; }).join(''); }
+  function buildPanel() {
+    var d = document.createElement('div'); d.id = 'akl'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Acoustic chamber lab');
+    d.innerHTML =
+      '<div class="hd"><div class="row"><h2 style="flex:3">🔊 Stand inside &amp; listen</h2><button id="akl-close" style="flex:0 0 auto" title="Leave the chamber">Leave ✕</button></div>' +
+      '<div class="row" style="margin-top:6px"><select id="akl-ch">' + chamberOptions() + '</select></div></div>' +
+      '<div class="sec"><div class="note"><b>Plausibility model, not evidence.</b> A wave simulation of the air in this space, with the walls treated as hard surfaces with one absorption value. It shows what the physics predicts if those assumptions hold. It does not show that any sound was made, heard or intended, and it cannot predict absolute loudness.</div></div>' +
+      '<div class="sec"><h3>1 · Chamber</h3><div class="sm" id="akl-geo"></div><div id="akl-cofw"><label>Coffer (sarcophagus)</label><select id="akl-cof"><option value="open">Open box, lid absent (as Petrie found it)</option><option value="solid">Closed, lid on (assumed)</option><option value="none">Absent</option></select></div>' +
+      '<div id="akl-roomw"><label>Rooms in the simulation</label><select id="akl-rooms"><option value="alone">King’s Chamber only, doorway closed</option><option value="closed">+ doorway passage and Antechamber (far end closed)</option><option value="open">+ doorway passage and Antechamber (far end open and absorbing)</option></select><div class="sm mut" id="akl-roomn"></div></div>' +
+      '<label>Grid</label><select id="akl-h"><option value="0.25">Coarse 0.25 m (fast)</option><option value="0.2">Quick 0.20 m</option><option value="0.15" selected>Standard 0.15 m</option><option value="0.1">Fine 0.10 m (slow)</option></select><div class="mono mut" id="akl-gi" style="margin-top:4px"></div></div>' +
+      '<div class="sec"><h3>2 · Walls and air</h3><label>Wall absorption α <span class="v" id="akl-av"></span></label><input type="range" id="akl-a" min="0.005" max="0.15" step="0.0025" value="0.02"><label class="sm">Published reference values (not the real chamber)</label><select id="akl-ref"><option value="">Choose a reference value…</option><option value="0.0082">0.0082 · Sabine 1920, plastered 18-in brick wall, 64–128 Hz</option><option value="0.010">0.010 · granite row, 125 Hz (Amran et al. 2021 review table)</option><option value="0.020">0.020 · paper default (assumption)</option><option value="0.022">0.022 · Sabine 1920, unpainted hard brick wall, 64–128 Hz</option></select><div class="sm mut" id="akl-anote"></div><label class="sm">What-if: narrow dip in wall absorption at 107.5 Hz <span class="v" id="akl-dv"></span></label><input type="range" id="akl-dip" min="0" max="60" step="5" value="0"><div class="sm mut">An assumption, not a measurement: no measured stone shows such a dip. At 0 the wall is flat. About 13 Hz wide.</div>' +
+      '<label>Air temperature <span class="v" id="akl-tv"></span> → c = <span class="v" id="akl-cv"></span> m/s</label><input type="range" id="akl-t" min="5" max="45" step="0.1" value="20"><div class="chips"><button data-t="20">20 °C (paper)</button><button data-t="31.4">31.4 °C</button><button data-t="32">32.0 °C</button></div><div class="sm mut">31.4 and 32.0 °C are the King’s Chamber readings this file already uses (Sessa et al.).</div>' +
+      '<label>Relative humidity <span class="v" id="akl-rv"></span> (affects only what you hear above the simulated band)</label><input type="range" id="akl-rh" min="10" max="90" step="1" value="50">' +
+      '<div id="akl-beamw" style="margin-top:8px"><label><input type="checkbox" id="akl-bon"> Ceiling beams: let the nine granite beams vibrate</label><div id="akl-bopt" style="display:none">' +
+      '<label>Beam depth, top to bottom <span class="v" id="akl-bdv"></span></label><input type="range" id="akl-bd" min="1" max="2.3" step="0.05" value="2.1">' +
+      '<label>Ends</label><select id="akl-be"><option value="pinned">Resting on the walls (pinned)</option><option value="clamped">Locked into the masonry (upper bound)</option></select>' +
+      '<label>Loss in the granite</label><select id="akl-bq"><option value="150">Q = 150: intact granite (Birch &amp; Bancroft 1938)</option><option value="200">Q = 200 (Birch 1975)</option><option value="50">Q = 50: jointed or cracked (assumed)</option></select>' +
+      '<label style="margin-top:6px"><input type="checkbox" id="akl-bs"> unequal depths (±0.4 m across the nine beams)</label><div class="mono sm" id="akl-bf" style="margin-top:4px"></div>' +
+      '<div class="sm mut" id="akl-bn">The depth is not given by any source the lab holds (Petrie §63 says only that the beams are very unequal in depth); try the range. Stiffness from the chamber’s own granite (shear-wave speed 3035 ± 90 m/s, Maier et al. 2026); density 2690 kg/m³ is a stand-in. Each beam is a freely vibrating beam with the span of the chamber; masonry above and joints are not modelled.</div></div></div></div>' +
+      '<div class="sec"><h3>3 · Where you stand, and the sound source</h3><div class="row sm"><label style="margin:0"><input type="radio" name="akl-cm" value="you" checked> click map: move me</label><label style="margin:0"><input type="radio" name="akl-cm" value="src"> click map: move source</label></div>' +
+      '<canvas id="akl-map" style="cursor:crosshair;margin-top:5px"></canvas><div class="mono" id="akl-pos" style="margin-top:4px"></div><div class="chips" id="akl-srcp" style="margin-top:5px"></div>' +
+      '<div class="sm mut" style="margin-top:4px">You are the listener: the 3D view puts you there at eye height. Drag in the 3D view to look around. A source or listener on a node of a mode cannot excite or hear that mode.</div></div>' +
+      '<div class="sec"><h3>4 · Frequency</h3><div class="chips" id="akl-pre"></div><div class="sm mut" id="akl-pnote" style="margin-top:5px"></div>' +
+      '<div class="row" style="margin-top:6px"><input type="number" id="akl-f" step="0.01" min="2" max="400" value="16.38"><span class="mut" style="flex:0 0 22px">Hz</span><button id="akl-snap" style="flex:0 0 auto">nearest peak</button></div><div class="mono mut" id="akl-crowd"></div></div>' +
+      '<div class="sec"><h3>6 · See it: drive the chamber</h3><div class="row"><button class="pri" id="akl-tone">Start tone</button><button id="akl-cut" disabled>Cut source</button><button class="stop" id="akl-halt" disabled>Halt</button></div>' +
+      '<div class="row sm" style="margin-top:6px"><label style="margin:0"><input type="checkbox" id="akl-p3" checked> slices in the 3D view</label><select id="akl-disp" style="flex:1"><option value="auto">auto colour</option><option value="amp">amplitude at the drive frequency</option><option value="inst">instantaneous pressure</option></select></div>' +
+      '<label>Plan height <span class="v" id="akl-zv"></span></label><input type="range" id="akl-zs" min="0" max="1" step="0.002" value="0.3"><label>Section position <span class="v" id="akl-yv"></span></label><input type="range" id="akl-ys" min="0" max="1" step="0.002" value="0.5">' +
+      '<div class="sm mut" id="akl-ts"></div><canvas id="akl-sxz" style="margin-top:5px"></canvas><div class="sm mut" id="akl-scale"></div><canvas id="akl-env" style="margin-top:6px"></canvas><div class="sm" id="akl-envi"></div></div>' +
+      '<div class="sec"><h3>5 · Hear it: what this spot would sound like</h3><div class="sm" style="margin-bottom:6px">Press <b>▶ Tone</b>, <b>▶ Clap</b>, <b>🎤 Your voice</b> or <b>▶ Audio file</b>. The first time at a spot, the lab computes the chamber’s response there (a few seconds), then plays. Use headphones.</div><div class="row"><label style="margin:0">Record length</label><select id="akl-rl"><option value="3">3 s</option><option value="5">5 s</option><option value="7" selected>7 s</option><option value="10">10 s</option></select></div>' +
+      '<button class="pri" id="akl-imp" style="width:100%;margin-top:6px">Compute the chamber’s response here</button><div class="bar"><i id="akl-prog"></i></div><div class="sm mut" id="akl-is">Fires one short pulse from the source, records it where you stand, and turns that recording into (a) the chamber’s resonances and (b) a filter you can listen through.</div>' +
+      '<canvas id="akl-sp" style="margin-top:6px;cursor:pointer"></canvas><div class="mono sm" id="akl-spi"></div><div class="mono sm mut" id="akl-t60"></div>' +
+      '<div class="row" style="margin-top:8px"><button class="go" id="akl-pt">▶ Tone</button><button class="go" id="akl-pc">▶ Clap</button><button class="stop" id="akl-ps" style="flex:0 0 44px">■</button></div><div class="row" style="margin-top:6px"><button class="go" id="akl-pm">🎤 Your voice (microphone)</button><button class="go" id="akl-pf" style="flex:0 0 auto">▶ Audio file…</button></div><input type="file" id="akl-file" accept="audio/*" style="display:none">' +
+      '<label>Room ↔ dry <span class="v" id="akl-wv"></span></label><input type="range" id="akl-wet" min="0" max="1" step="0.01" value="1"><label>Volume <span class="v" id="akl-gv"></span></label><input type="range" id="akl-gain" min="0" max="1" step="0.01" value="0.25">' +
+      '<div class="row" style="margin-top:6px"><label style="margin:0"><input type="checkbox" id="akl-hb" checked> add the statistical high band (see method)</label><button id="akl-wav" disabled style="flex:0 0 auto">IR .wav</button></div>' +
+      '<div class="sm mut" id="akl-as">Use headphones, especially with the microphone (speakers feed back). Normal speakers cannot reproduce the lowest chamber modes; below 20 Hz nobody hears them.</div></div>' +
+      '<div class="sec"><h3>Checks, method and sources</h3><details><summary>Self-test against exact room acoustics</summary><p>Runs the same solver on an empty rectangular box with the King’s Chamber dimensions (0.20 m cells) and compares its peaks with the exact formula.</p><button id="akl-self">Run self-test</button><div class="bar"><i id="akl-prog2"></i></div><div id="akl-selfo" class="sm"></div></details>' +
+      '<details><summary>The mathematics</summary><p>Pressure in the air obeys the wave equation; c = 331.3·√(1 + T/273.15).</p><div class="eq">∂²p/∂t² = c²∇²p + s(t)·δ(source)</div><p>Walls and stone surfaces are rigid with a small real admittance β: ∂p/∂n = −(β/c)·∂p/∂t, with β = α/8 (random-incidence α ≈ 8β for small β).</p><div class="eq">p(n+1)(1+½σΔt) = 2p(n) − (1−½σΔt)p(n−1) + Σ (cΔt/d)²(p₊+p₋−2p)\nσ = Σ over the cell’s wall faces of cβ/d,   Δt = 0.95/(c√(1/dx²+1/dy²+1/dz²))</div>' +
+      '<p>Shapes are read from this file’s SURVEY and CDF data (the same numbers that draw the 3D model) and filled into cubic cells. The Grand Gallery is simulated on a grid tilted with its floor.</p><p>Resonances: the recording is divided by the pulse’s own spectrum. What you hear: below fc the simulated response is used directly; above fc (where the grid cannot resolve the waves) a statistical reverberant tail is added, one octave band at a time, with the decay time measured from the simulation and air absorption from ISO 9613-1. The direct sound is added at the level that Sabine diffuse-field theory predicts. Early reflections above fc are not modelled. The two bands are blended in the frequency domain and matched in level just below fc.</p>' +
+      '<div class="eq">fc = min(250 Hz, c/(10·h))   (10 cells per wavelength)\nT60(band) = 0.161 V / (A + 4mV),   A from the simulated decay,  m = air absorption (ISO 9613-1)\ndirect/reverberant energy density = A / (16π r²)</div></details>' +
+      '<details><summary>What is and is not included</summary><ul><li>Included: the chamber’s air volume as the 3D model draws it, one absorption value for all surfaces, air temperature, the coffer (King’s Chamber).</li><li>Closed off: every passage, shaft and doorway leading out of the space (unless listed in the chamber note; the King’s Chamber can optionally be joined to its doorway passage and the Antechamber in section 1). Their mouths are small compared with the walls.</li><li>Not included: joints, cracks, the masonry’s own vibration (except the King’s Chamber ceiling beams, which you can switch on in section 2), people, humidity below the high band.</li><li>Absorption values for granite, limestone and bedrock at these low frequencies have not been measured in the pyramid. 0.015–0.025 is the range the Wedjat paper assumes for granite; for limestone and bedrock no sourced value is used, so the same default applies and you can change it.</li><li>Loudness is relative. Nothing here is calibrated.</li></ul></details>' +
+      '<details><summary>Sources</summary><ul><li>Geometry: this file’s SURVEY (Petrie 1883 and the other sources it cites) and CDF niche data.</li><li>Sabine, W.C. (1900). Reverberation. American Architect 68: 3–11.</li><li>ISO 9613-1:1993, Acoustics — Attenuation of sound during propagation outdoors — Part 1: Calculation of the absorption of sound by the atmosphere.</li><li>Birch, F. &amp; Bancroft, D. (1938). Elasticity and internal friction in a long column of granite. Bulletin of the Seismological Society of America 28(4): 243–254, doi:10.1785/bssa0280040243 (Quincy granite, 140–4500 Hz, Q ≈ 150).</li><li>Birch, F. (1975). Velocity and attenuation from resonant vibrations of spheres of rock, glass, and steel. Journal of Geophysical Research 80(5): 756–764, doi:10.1029/JB080i005p00756 (Barre and Quincy granite, Q ≈ 200).</li><li>Maier, A. et al. (2026). Scientific Reports 16(1), doi:10.1038/s41598-026-54151-6 (King’s Chamber granite, shear-wave speed 3035 ± 90 m/s).</li><li>Petrie, W.M.F. (1883). The Pyramids and Temples of Gizeh, §53 (roof of the King’s Chamber) and §§62–63 (chambers of construction).</li><li>Frequencies in section 4: the Wedjat paper and the series as cited in this file (Reid 1997 and Collins 2019 are noted there, not relied on).</li></ul></details></div>';
+    document.body.appendChild(d);
+    var secHear = d.querySelector('#akl-imp').closest('.sec'), secSee = d.querySelector('#akl-tone').closest('.sec'); secSee.parentNode.insertBefore(secHear, secSee);
+    var hud = document.createElement('div'); hud.id = 'akl-hud'; document.body.appendChild(hud);
+    wire();
+  }
+
+  /* ---------------- 3D integration ---------------- */
+  function T3() { return window.__akhetAcoustic3D || null; }
+  function toScene(l) { var ch = chs()[ST.id], w = ch.toWorld(l[0], l[1], l[2]), t = T3(); return new t.THREE.Vector3(w[0] * t.U, w[2] * t.U, w[1] * t.U); }
+  var obj3 = { plan: null, sect: null, src: null, cvP: null, cvS: null, txP: null, txS: null };
+  function clear3D() { var t = T3(); if (!t) return; ['plan', 'sect', 'src'].forEach(function (k) { if (obj3[k]) { t.scene.remove(obj3[k]); if (obj3[k].geometry) obj3[k].geometry.dispose(); if (obj3[k].material) { if (obj3[k].material.map) obj3[k].material.map.dispose(); obj3[k].material.dispose(); } obj3[k] = null; } }); }
+  function quad(corners, tex) {
+    var t = T3(), THREE = t.THREE, g = new THREE.BufferGeometry(), p = [], uv = [[0, 1], [1, 1], [1, 0], [0, 0]], P = [], U = [];
+    [0, 1, 2, 0, 2, 3].forEach(function (i) { P.push(corners[i].x, corners[i].y, corners[i].z); U.push(uv[i][0], uv[i][1]); });
+    g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+    var m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.92, side: THREE.DoubleSide, depthWrite: false });
+    var mesh = new THREE.Mesh(g, m); mesh.renderOrder = 999; return mesh;
+  }
+  function build3D() {
+    var t = T3(); if (!t) return; clear3D(); var THREE = t.THREE, g = ST.g, R = chs()[ST.id].range;
+    obj3.cvP = document.createElement('canvas'); obj3.cvP.width = g.nx; obj3.cvP.height = g.ny;
+    obj3.cvS = document.createElement('canvas'); obj3.cvS.width = g.nx; obj3.cvS.height = g.nz;
+    obj3.txP = new THREE.CanvasTexture(obj3.cvP); obj3.txS = new THREE.CanvasTexture(obj3.cvS);
+    var c = ST.sl.c * R[2], b = ST.sl.b * R[1];
+    obj3.plan = quad([toScene([0, 0, c]), toScene([R[0], 0, c]), toScene([R[0], R[1], c]), toScene([0, R[1], c])], obj3.txP);
+    obj3.sect = quad([toScene([0, b, R[2]]), toScene([R[0], b, R[2]]), toScene([R[0], b, 0]), toScene([0, b, 0])], obj3.txS);
+    obj3.src = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfbbf24 })); obj3.src.renderOrder = 1000;
+    obj3.src.position.copy(toScene(ST.src));
+    t.scene.add(obj3.plan); t.scene.add(obj3.sect); t.scene.add(obj3.src);
+    obj3.plan.visible = obj3.sect.visible = ST.planes3d;
+  }
+  function placeCamera(lookAlongA) {
+    var t = T3(); if (!t) return; var ch = chs()[ST.id];
+    if (window.stopExplorerMotion) try { window.stopExplorerMotion(); } catch (e) {}
+    var eye = toScene(ST.you), dirL = [ST.you[0] + (lookAlongA ? 1 : 0.0), ST.you[1] + (lookAlongA ? 0 : 1), ST.you[2]], tgt = toScene(dirL);
+    if (!lookAlongA) { var cur = t.controls.target.clone().sub(t.camera.position); cur.y = 0; if (cur.lengthSq() < 1e-8) cur.set(1, 0, 0); tgt = eye.clone().add(cur.normalize()); }
+    var d = tgt.clone().sub(eye); d.y = 0; if (d.lengthSq() < 1e-9) d.set(1, 0, 0); d.normalize(); d.y = -0.3; d.normalize().multiplyScalar(0.25);
+    t.controls.minDistance = 0.02; t.controls.maxPolarAngle = Math.PI - 0.05;
+    t.controls.target.copy(eye.clone().add(d)); t.camera.position.copy(eye); t.camera.near = 0.02; t.camera.updateProjectionMatrix(); t.controls.update();
+  }
+  function hud() { var h = $('akl-hud'); if (!h) return; h.style.display = ST.open ? 'block' : 'none'; if (!ST.open) return; var ch = chs()[ST.id];
+    h.innerHTML = '<b style="color:#6ee7b7">You are standing in the ' + ch.name + '</b> · drag to look around · the gold sphere is the sound source' + (ST.planes3d ? ' · coloured planes = sound pressure in the air' : ''); }
+
+  /* ---------------- grid / sim ---------------- */
+  function cOf() { return A.soundSpeed(ST.T); }
+  function fcOf() { return Math.min(250, cOf() / (10 * ST.h)); }
+  function defaultsFor(id) {
+    var ch = chs()[id], R = ch.range;
+    ST.you = ch.stand.slice(); ST.src = ch.source.slice();
+    if (ch.fixStand) { ST.you[2] = 1.6; ST.src[2] = 1.0; }
+    var off = Math.min(2.2, 0.35 * R[1]) / R[1];
+    ST.sl = { a: 0.5, b: Math.min(0.92, Math.max(0.08, ST.you[1] / R[1] + (ST.you[1] / R[1] < 0.5 ? off : -off))), c: Math.max(0.04, Math.min(0.9, (ST.you[2] - 0.9) / R[2])) };
+    if (id === 'gallery') { ST.sl.b = 0.5; ST.sl.c = 0.06; }
+  }
+  function fluidNear(l) {   // move a point into air if it falls in stone
+    var g = ST.g, i = Math.min(g.nx - 1, Math.max(0, Math.floor(l[0] / g.dx))), j = Math.min(g.ny - 1, Math.max(0, Math.floor(l[1] / g.dy))), k = Math.min(g.nz - 1, Math.max(0, Math.floor(l[2] / g.dz)));
+    if (!g.solid[(k * g.ny + j) * g.nx + i]) return l;
+    for (var r = 1; r < 60; r++) for (var dk = -r; dk <= r; dk++) for (var dj = -r; dj <= r; dj++) for (var di = -r; di <= r; di++) {
+      if (Math.max(Math.abs(di), Math.abs(dj), Math.abs(dk)) !== r) continue;
+      var I = i + di, J = j + dj, K = k + dk; if (I < 0 || J < 0 || K < 0 || I >= g.nx || J >= g.ny || K >= g.nz) continue;
+      if (!g.solid[(K * g.ny + J) * g.nx + I]) return [(I + .5) * g.dx, (J + .5) * g.dy, (K + .5) * g.dz];
+    }
+    return l;
+  }
+  function beamP(ch) {
+    var B = ST.beams; if (!ch.beams || !B.on) return null;
+    var bw = (ch.beams.a1 - ch.beams.a0) / ch.beams.n, pat = [4, 0, 7, 2, 8, 1, 5, 3, 6], list = [], fs = [], i;
+    for (i = 0; i < ch.beams.n; i++) { var d = B.spread ? Math.max(0.5, B.d + (pat[i] / 8 - 0.5) * 0.8) : B.d; var md = A.beamModes({ rho: 2690, Vs: 3035, nu: 0.25, b: bw, L: ch.beams.span, d: d, ends: B.ends, Q: B.Q, nModes: 3 }); list.push({ d: d, modes: md }); fs.push(md[0].f); }
+    fs.sort(function (a, b) { return a - b; }); return { rho: 2690, list: list, fs: fs };
+  }
+  function rebuild(keepPos) {
+    stopJob(); stopAudio();
+    var ch = chs()[ST.id]; if (!keepPos) defaultsFor(ST.id);
+    ST.g = A.makeGrid(ch, ST.h, { coffer: ST.cof }); var bp = beamP(ch); var Pw = { c: cOf(), alpha: ST.alpha, openEnd: ST.rooms === 'open' && !!ch.openFace, beams: bp };
+    if (ST.dip > 0) { var gg = ST.g, dt0 = 0.95 / (Pw.c * Math.sqrt(1 / (gg.dx * gg.dx) + 1 / (gg.dy * gg.dy) + 1 / (gg.dz * gg.dz))), w0 = 2 * Math.PI * 107.5 * dt0, a_ = Math.sin(w0) / (2 * 8), a0 = 1 + a_, cv = 2 * ST.alpha / 8;
+      Pw.wall = { cv: cv, branches: [{ type: 'bq', b0: a_ / a0, b1: 0, b2: -a_ / a0, a1: -2 * Math.cos(w0) / a0, a2: (1 - a_) / a0, c: -ST.dip * cv }] }; }
+    ST.sim = new A.Sim(ST.g, Pw);
+    $('akl-roomw').style.display = ST.id === 'kings' ? '' : 'none'; $('akl-beamw').style.display = ch.beams ? '' : 'none';
+    $('akl-roomn').textContent = ST.rooms === 'alone' ? '' : (ST.rooms === 'open' ? 'The far end of the short passage toward the Gallery is treated as fully absorbing, which stands for the much larger Gallery volume: an upper bound on leakage, not a model of the Gallery.' : 'The passage toward the Gallery is closed at its far end.') + ' The granite leaf and wainscot grooves are not modelled.';
+    $('akl-bopt').style.display = ST.beams.on ? '' : 'none'; $('akl-bon').checked = ST.beams.on; $('akl-bdv').textContent = ST.beams.d.toFixed(2) + ' m'; $('akl-bf').textContent = bp ? 'first bending resonance of the beams: ' + bp.fs.map(function (f) { return f.toFixed(0); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(' / ') + ' Hz' + (ST.beams.ends === 'clamped' ? ' (locked ends: Euler beam, an upper bound)' : '') + (bp.fs[0] > fcOf() ? ' (above the reliable range of this grid)' : '') : '';
+    ST.you = fluidNear(ST.you); ST.src = fluidNear(ST.src);
+    ST.amp = null; ST.env = []; ST.tone = null; ST.spec = null; ST.peaks = []; ST.ir = null; ST.lastKey = '';
+    var g = ST.g, Sab = 0.161 * g.V / (ST.alpha * g.Svox);
+    $('akl-geo').innerHTML = ch.geomNote + '<div class="mono mut" style="margin-top:4px">air volume ' + g.V.toFixed(1) + ' m³ · stone surface on the grid ' + g.Svox.toFixed(0) + ' m² · Sabine T60 at this α ≈ ' + Sab.toFixed(1) + ' s</div>';
+    $('akl-cofw').style.display = ch.cofferModes ? '' : 'none';
+    $('akl-gi').textContent = g.nx + '×' + g.ny + '×' + g.nz + ' cells, ' + g.fluid.toLocaleString() + ' of them air · Δt ' + (ST.sim.dt * 1e6).toFixed(0) + ' µs · reliable to ≈ ' + fcOf().toFixed(0) + ' Hz';
+    $('akl-anote').textContent = ch.material === 'granite' ? 'Wedjat paper assumes 0.015–0.025 for Aswan granite (assumed, not measured). Published values near 100 Hz for other massive walls run from about 0.008 to 0.03; in this model the decay time scales almost exactly as 1/α, so 0.01 roughly doubles it.' : 'Surface: ' + ch.material + '. No measured low-frequency absorption value is used; the default 0.02 is the paper’s granite figure, change it freely.';
+    $('akl-zs').value = ST.sl.c; $('akl-ys').value = ST.sl.b;
+    var pr = presets(ST.id), box = $('akl-pre');
+    box.innerHTML = pr.length ? '' : '<span class="sm mut">The series makes no frequency claim for this space. Use the resonances the analysis finds.</span>';
+    pr.forEach(function (p, i) { var b = document.createElement('button'); b.textContent = p.label + ' · ' + p.f.toFixed(2) + ' Hz'; b.onclick = function () { setF(p.f); $('akl-pnote').textContent = p.note; if (p.src) { setSourcePreset(p.src); } }; box.appendChild(b); });
+    $('akl-pnote').textContent = '';
+    if (pr.length) setF(pr[0].f, true);
+    var sp = $('akl-srcp'); sp.innerHTML = ''; srcPresets().forEach(function (s) { var b = document.createElement('button'); b.textContent = 'source: ' + s.label; b.onclick = function () { setSourcePreset(s.key); }; sp.appendChild(b); });
+    build3D(); placeCamera(!keepPos); readouts(); drawAll(); hud();
+    $('akl-wav').disabled = true;
+    $('akl-is').textContent = 'Fires one short pulse from the source, records it where you stand, and turns that recording into (a) the chamber’s resonances and (b) a filter you can listen through.';
+    $('akl-t60').textContent = ''; $('akl-spi').textContent = '';
+  }
+  function srcPresets() {
+    var ch = chs()[ST.id], R = ch.range, o = [{ key: 'default', label: ch.sourceNote }, { key: 'centre', label: 'centre' }, { key: 'me', label: 'where I stand' }];
+    if (ch.cofferModes) o.splice(1, 0, { key: 'coffer', label: 'inside the coffer' });
+    if (ch.deadEnd) o.splice(1, 0, { key: 'deadEnd', label: 'far end of the Dead-end passage' });
+    return o;
+  }
+  function setSourcePreset(key) {
+    var ch = chs()[ST.id], R = ch.range;
+    if (key === 'default') { ST.src = ch.source.slice(); if (ch.fixStand) ST.src[2] = 1.0; }
+    else if (key === 'centre') ST.src = ch.beams ? [(ch.beams.a0 + ch.beams.a1) / 2, (ch.beams.b0 + ch.beams.b1) / 2, 1.2] : [R[0] / 2, R[1] / 2, ch.fixStand ? 1.0 : Math.min(R[2] / 2, 1.2)];
+    else if (key === 'me') ST.src = [ST.you[0] + 0.3, ST.you[1], ST.you[2] - 0.1];
+    else if (key === 'coffer') { var k = SURVEY.kc, cf = k.coffer, cx = (cf.innerPlan[0][0] + cf.innerPlan[2][0]) / 2, cs = (cf.innerPlan[0][1] + cf.innerPlan[2][1]) / 2, L = 412.25, W = 206.13; ST.src = [(cx - ((k.x0 + k.x1) / 2 - L / 2)) * A.INM, (cs - ((k.s0 + k.s1) / 2 - W / 2)) * A.INM, (cf.base + 18) * A.INM]; if (ST.cof === 'solid') ST.src[2] = (cf.h + 6) * A.INM; if (ch.beams) { ST.src[0] += ch.beams.a0; ST.src[1] += ch.beams.b0; } }
+    else if (key === 'deadEnd') ST.src = ch.deadEnd.b.slice();
+    ST.src = fluidNear(ST.src); ST.ir = null; $('akl-wav').disabled = true;
+    if (obj3.src) obj3.src.position.copy(toScene(ST.src));
+    if (ST.job && ST.job.type === 'tone') ST.job.srcIdx = ST.sim.cellAt(ST.src[0], ST.src[1], ST.src[2]);
+    readouts(); drawAll();
+  }
+  function setF(f, quiet) { $('akl-f').value = (+f).toFixed(2); crowd(); if (!quiet) drawSpec(); }
+  function crowd() {
+    var f = +$('akl-f').value, ch = chs()[ST.id], t = '';
+    if (ch.boxDims) { var n = A.boxModes(ch.boxDims, cOf(), f + 1).filter(function (m) { return Math.abs(m.f - f) <= 1; }).length; t = 'Box-shaped approximation: ' + n + ' modes within ±1 Hz of ' + f.toFixed(2) + ' Hz' + (n > 3 ? ' (crowded)' : '') + '. '; }
+    if (f < 20) t += 'Infrasound: inaudible. ';
+    if (f > fcOf()) t += 'Above the reliable band of this grid (' + fcOf().toFixed(0) + ' Hz): choose a finer grid.';
+    $('akl-crowd').textContent = t;
+  }
+  function readouts() {
+    $('akl-av').textContent = ST.alpha.toFixed(4); $('akl-tv').textContent = ST.T.toFixed(1) + ' °C'; $('akl-cv').textContent = cOf().toFixed(1); $('akl-rv').textContent = ST.RH + ' %';
+    var ch = chs()[ST.id], R = ch.range, f = function (v) { return '(' + v.map(function (x) { return x.toFixed(2); }).join(', ') + ')'; };
+    $('akl-pos').innerHTML = '<span style="color:#34d399">● you</span> ' + f(ST.you) + ' m   <span style="color:#fbbf24">● source</span> ' + f(ST.src) + ' m<br><span class="mut">axes: ' + ch.axisNames.join(' / ') + ', from the chamber’s corner</span>';
+    $('akl-zv').textContent = (ST.sl.c * R[2]).toFixed(2) + ' m (' + ch.axisNames[2] + ')'; $('akl-yv').textContent = (ST.sl.b * R[1]).toFixed(2) + ' m (' + ch.axisNames[1] + ')';
+    $('akl-wv').textContent = Math.round(+$('akl-wet').value * 100) + ' % room'; $('akl-gv').textContent = Math.round(+$('akl-gain').value * 100) + ' %';
+  }
+
+  /* ---------------- slices + drawing ---------------- */
+  var LUTA = (function () { var L = new Uint8Array(768), s = [[0, 0, 0, 4], [.18, 40, 11, 84], [.4, 120, 28, 109], [.6, 212, 69, 59], [.8, 250, 157, 10], [1, 252, 255, 164]]; for (var i = 0; i < 256; i++) { var t = i / 255, k = 0; while (k < s.length - 2 && t > s[k + 1][0]) k++; var a = s[k], b = s[k + 1], u = (t - a[0]) / (b[0] - a[0]); for (var q = 0; q < 3; q++) L[i * 3 + q] = a[q + 1] + (b[q + 1] - a[q + 1]) * u; } return L; })();
+  var LUTD = (function () { var L = new Uint8Array(768); for (var i = 0; i < 256; i++) { var t = (i - 127.5) / 127.5, a = Math.abs(t), base = [10, 14, 26], col = t < 0 ? [56, 160, 248] : [244, 63, 94]; for (var q = 0; q < 3; q++) L[i * 3 + q] = base[q] + (col[q] - base[q]) * Math.pow(a, 0.8); } return L; })();
+  function slices() {
+    var g = ST.g, p = ST.sim.p, nx = g.nx, ny = g.ny, nz = g.nz, k = Math.min(nz - 1, Math.floor(ST.sl.c * nz)), j = Math.min(ny - 1, Math.floor(ST.sl.b * ny)), P = new Float32Array(nx * ny), S = new Float32Array(nx * nz), sp = new Uint8Array(nx * ny), ss = new Uint8Array(nx * nz), a, b;
+    for (b = 0; b < ny; b++) for (a = 0; a < nx; a++) { var id = (k * ny + b) * nx + a; P[b * nx + a] = p[id]; sp[b * nx + a] = g.solid[id]; }
+    for (b = 0; b < nz; b++) for (a = 0; a < nx; a++) { id = (b * ny + j) * nx + a; S[b * nx + a] = p[id]; ss[b * nx + a] = g.solid[id]; }
+    return { P: P, S: S, sp: sp, ss: ss };
+  }
+  function useAmp() { var m = $('akl-disp').value; return m === 'amp' || (m === 'auto' && ST.tone && ST.amp); }
+  function paintImg(ctx, w, h, data, solid, amp, pk, flip, alphaSolid) {
+    var im = ctx.createImageData(w, h), L = amp ? LUTA : LUTD;
+    for (var r = 0; r < h; r++) for (var a = 0; a < w; a++) {
+      var si = (flip ? h - 1 - r : r) * w + a, di = (r * w + a) * 4;
+      if (solid[si]) { im.data[di] = 70; im.data[di + 1] = 82; im.data[di + 2] = 104; im.data[di + 3] = alphaSolid; continue; }
+      var v = data[si], u = amp ? Math.sqrt(Math.max(v, 0)) / pk : 0.5 + 0.5 * v / pk; u = u < 0 ? 0 : u > 1 ? 1 : u; var li = Math.round(u * 255) * 3;
+      im.data[di] = L[li]; im.data[di + 1] = L[li + 1]; im.data[di + 2] = L[li + 2]; im.data[di + 3] = 255;
+    }
+    ctx.putImageData(im, 0, 0);
+  }
+  function drawAll() {
+    if (!ST.g) return; var g = ST.g, ch = chs()[ST.id], R = ch.range, sl = slices(), amp = useAmp(), P = sl.P, S = sl.S;
+    if (amp) { P = ST.amp.P; S = ST.amp.S; }
+    var m = 0, i; for (i = 0; i < P.length; i++) { var v = amp ? Math.sqrt(Math.max(P[i], 0)) : Math.abs(P[i]); if (v > m && !sl.sp[i]) m = v; } for (i = 0; i < S.length; i++) { v = amp ? Math.sqrt(Math.max(S[i], 0)) : Math.abs(S[i]); if (v > m && !sl.ss[i]) m = v; }
+    var key = (amp ? 'a' : 'i') + (ST.job ? ST.job.type : ''); if (key !== ST.lastKey) { ST.scaleP = m || 1e-30; ST.lastKey = key; }
+    ST.scaleP = Math.max(m, ST.scaleP * (ST.job ? 0.985 : 0.995)); if (!(ST.scaleP > 1e-30)) ST.scaleP = 1e-30;
+    // 3D textures
+    if (obj3.cvP) { paintImg(obj3.cvP.getContext('2d'), g.nx, g.ny, P, sl.sp, amp, ST.scaleP, false, 0); obj3.txP.needsUpdate = true; paintImg(obj3.cvS.getContext('2d'), g.nx, g.nz, S, sl.ss, amp, ST.scaleP, true, 0); obj3.txS.needsUpdate = true; }
+    // map (plan) with markers
+    var cv = $('akl-map'), W = cv.clientWidth || 400, H = Math.max(60, Math.min(360, Math.round(W * R[1] / R[0]))); cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; cv.style.height = H + 'px';
+    var off = document.createElement('canvas'); off.width = g.nx; off.height = g.ny; paintImg(off.getContext('2d'), g.nx, g.ny, P, sl.sp, amp, ST.scaleP, false, 255);
+    var c2 = cv.getContext('2d'); c2.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c2.imageSmoothingEnabled = true; c2.drawImage(off, 0, 0, W, H);
+    var X = function (a) { return a / R[0] * W; }, Y = function (b) { return b / R[1] * H; };
+    dot(c2, X(ST.src[0]), Y(ST.src[1]), '#fbbf24'); dot(c2, X(ST.you[0]), Y(ST.you[1]), '#34d399');
+    c2.fillStyle = '#94a3b8'; c2.font = '10px system-ui'; c2.fillText(ch.axisNames[0] + ' →', W - 70, H - 4); c2.save(); c2.translate(10, 12); c2.fillText(ch.axisNames[1] + ' ↓', 0, 0); c2.restore();
+    c2.strokeStyle = 'rgba(255,255,255,.25)'; c2.setLineDash([3, 3]); c2.beginPath(); c2.moveTo(0, Y(ST.sl.b * R[1])); c2.lineTo(W, Y(ST.sl.b * R[1])); c2.stroke(); c2.setLineDash([]);
+    // section canvas
+    var cs = $('akl-sxz'), H2 = Math.max(50, Math.min(260, Math.round(W * R[2] / R[0]))); cs.width = W * devicePixelRatio; cs.height = H2 * devicePixelRatio; cs.style.height = H2 + 'px';
+    var off2 = document.createElement('canvas'); off2.width = g.nx; off2.height = g.nz; paintImg(off2.getContext('2d'), g.nx, g.nz, S, sl.ss, amp, ST.scaleP, true, 255);
+    var c3 = cs.getContext('2d'); c3.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c3.drawImage(off2, 0, 0, W, H2);
+    c3.strokeStyle = 'rgba(255,255,255,.25)'; c3.setLineDash([3, 3]); c3.beginPath(); c3.moveTo(0, H2 - ST.sl.c * H2); c3.lineTo(W, H2 - ST.sl.c * H2); c3.stroke(); c3.setLineDash([]);
+    if (Math.abs(ST.src[1] / R[1] - ST.sl.b) < 1.5 * g.dy / R[1]) dot(c3, X(ST.src[0]), H2 - ST.src[2] / R[2] * H2, '#fbbf24');
+    if (Math.abs(ST.you[1] / R[1] - ST.sl.b) < 1.5 * g.dy / R[1]) dot(c3, X(ST.you[0]), H2 - ST.you[2] / R[2] * H2, '#34d399');
+    $('akl-scale').textContent = 'Section along ' + ch.axisNames[0] + ' (top canvas: plan at the chosen height). ' + (amp ? 'Colour: strength of the pressure at the drive frequency (black = node, pale yellow = strongest).' : 'Colour: pressure now (blue = below, red = above ambient).') + ' Grey = stone.';
+  }
+  function dot(c, x, y, col) { c.beginPath(); c.arc(x, y, 4.5, 0, 6.3); c.fillStyle = col; c.fill(); c.strokeStyle = '#000'; c.lineWidth = 1; c.stroke(); }
+  function syncPlanes() { if (!obj3.plan) return; var R = chs()[ST.id].range, c = ST.sl.c * R[2], b = ST.sl.b * R[1];
+    var setQ = function (mesh, cs) { var a = mesh.geometry.attributes.position, idx = [0, 1, 2, 0, 2, 3]; for (var i = 0; i < 6; i++) { var v = cs[idx[i]]; a.setXYZ(i, v.x, v.y, v.z); } a.needsUpdate = true; mesh.geometry.computeBoundingSphere(); };
+    setQ(obj3.plan, [toScene([0, 0, c]), toScene([R[0], 0, c]), toScene([R[0], R[1], c]), toScene([0, R[1], c])]);
+    setQ(obj3.sect, [toScene([0, b, R[2]]), toScene([R[0], b, R[2]]), toScene([R[0], b, 0]), toScene([0, b, 0])]); }
+
+  /* ---------------- jobs ---------------- */
+  function busy(on) { ['akl-imp', 'akl-tone', 'akl-self'].forEach(function (i) { $(i).disabled = on; }); $('akl-halt').disabled = !on; if (!on) $('akl-cut').disabled = true; }
+  function stopJob() { if (ST.job && ST.job.timer) clearTimeout(ST.job.timer); if (ST.job && ST.job.type === 'imp' && ST.job.done < ST.job.N) ST.pending = null; ST.job = null; if ($('akl-imp')) busy(false); }
+  function tick() {
+    var J = ST.job; if (!J) return; var t1 = performance.now(), sim = J.sim;
+    if (J.type === 'imp' || J.type === 'self') {
+      while (performance.now() - t1 < 45 && J.done < J.N) { var n = Math.min(20, J.N - J.done); sim.step(n, J.done < J.srcSteps ? { idx: J.srcIdx, fn: J.fn } : null, J.lisIdx, J.rec, J.done); J.done += n; }
+      $(J.type === 'self' ? 'akl-prog2' : 'akl-prog').style.width = (100 * J.done / J.N).toFixed(1) + '%';
+      if (J.type === 'imp') { $('akl-is').textContent = 'Simulating ' + (J.done * sim.dt).toFixed(2) + ' of ' + (J.N * sim.dt).toFixed(1) + ' s … ' + Math.round((performance.now() - J.t0) / 1000) + ' s'; drawAll(); }
+      if (J.done >= J.N) { finishImp(J); return; }
+    } else if (J.type === 'tone') toneTick(J, t1);
+    J.timer = setTimeout(tick, 0);
+  }
+  function startImp(self) {
+    stopJob(); stopAudio(); busy(true);
+    var sim, src, lis, T;
+    if (self) { var ch = { range: chs().kings.boxDims, toWorld: function (a, b, c) { return [a, b, c]; }, inside: function () { return true; } }, g = A.makeGrid(ch, 0.2, {}); sim = new A.Sim(g, { c: cOf(), alpha: ST.alpha }); src = [0.7, 0.5, 0.4]; lis = [9.1, 4.3, 5.2]; T = 4; }
+    else { sim = ST.sim; sim.reset(); src = ST.src; lis = ST.you; T = +$('akl-rl').value; }
+    var pulse = A.ricker(90), N = Math.round(T / sim.dt), F = new Float32Array(N), i;
+    for (i = 0; i < N; i++) F[i] = pulse.fn((i + 1) * sim.dt) * sim.dt * sim.dt;
+    ST.tone = null; ST.amp = null;
+    ST.job = { type: self ? 'self' : 'imp', sim: sim, N: N, done: 0, rec: new Float32Array(N), F: F, fn: pulse.fn, srcSteps: Math.ceil(4 * pulse.t0 / sim.dt), srcIdx: sim.cellAt(src[0], src[1], src[2]), lisIdx: sim.cellAt(lis[0], lis[1], lis[2]), t0: performance.now(), r: Math.hypot(src[0] - lis[0], src[1] - lis[1], src[2] - lis[2]) };
+    tick();
+  }
+  function finishImp(J) {
+    var fs = 1 / J.sim.dt, H = A.transfer(J.rec, J.F, fs), fmax = Math.min(fcOf(), 250), M = Math.floor(fmax / H.df), f = [], mag = [];
+    for (var i = 0; i < M; i++) { f.push(i * H.df); mag.push(Math.hypot(H.re[i], H.im[i])); }
+    var peaks = A.pickPeaks(f, mag, H.df, 5, 3), T60 = J.N * J.sim.dt > 1.5 ? A.schroederT(J.rec, fs, 5, 25) : null;
+    if (J.type === 'self') { selfReport(peaks, T60); stopJob(); return; }
+    ST.spec = { f: f, mag: mag, df: H.df }; ST.peaks = peaks; ST.H = H; ST.T60sim = T60;
+    var g = ST.g, Sab = 0.161 * g.V / (ST.alpha * g.Svox);
+    $('akl-t60').textContent = 'Decay time of the recording (Schroeder, −5…−25 dB): ' + (T60 ? T60.toFixed(1) + ' s' : 'n/a (record too short)') + ' · Sabine for this volume and surface: ' + Sab.toFixed(1) + ' s.';
+    $('akl-is').textContent = 'Done in ' + Math.round((performance.now() - J.t0) / 1000) + ' s. ' + peaks.length + ' resonances resolved below ' + fmax.toFixed(0) + ' Hz.';
+    // impulse response for listening
+    try {
+      var ctx = audioCtx(), r = J.r;
+      var irs = Math.min(12, Math.max(2, (T60 || Sab) * 1.1));
+      ST.irInfo = A.buildIR({ H: H, fc: fcOf(), fsAudio: ctx.sampleRate, seconds: irs, V: g.V, T60: T60 || Sab, T: ST.T, RH: ST.RH, r: r, c: cOf(), highBand: $('akl-hb').checked });
+      var buf = ctx.createBuffer(1, ST.irInfo.ir.length, ctx.sampleRate); buf.copyToChannel(ST.irInfo.ir, 0); ST.ir = buf;
+      $('akl-wav').disabled = false;
+      $('akl-as').textContent = 'Ready: ' + irs.toFixed(1) + ' s response at your position, source ' + r.toFixed(2) + ' m away. Simulated up to ' + fcOf().toFixed(0) + ' Hz' + ($('akl-hb').checked ? '; statistical tail above.' : '; nothing above (high band off).') + ' Use headphones.';
+    } catch (e) { $('akl-as').textContent = 'Audio is not available in this browser (' + e.message + '). The resonance plot still works.'; }
+    stopJob(); drawSpec(); drawAll();
+    if (ST.pending && ST.ir) { var pf = ST.pending; ST.pending = null; pf(); } else ST.pending = null;
+  }
+  function selfReport(peaks, T60) {
+    var L = chs().kings.boxDims, bm = A.boxModes(L, cOf(), 120), worst = 0, h = '<table><tr><th>simulated Hz</th><th>exact Hz</th><th>mode</th><th>diff.</th></tr>';
+    peaks.filter(function (p) { return p.f > 10 && p.f < 75; }).slice(0, 12).forEach(function (p) { var b = bm[0]; bm.forEach(function (m) { if (Math.abs(m.f - p.f) < Math.abs(b.f - p.f)) b = m; }); var e = 100 * (p.f - b.f) / b.f; if (Math.abs(p.f - b.f) < 0.6) worst = Math.max(worst, Math.abs(e)); h += '<tr><td>' + p.f.toFixed(2) + '</td><td>' + b.f.toFixed(2) + '</td><td>' + b.n.join(',') + '</td><td class="' + (Math.abs(e) < 0.3 ? 'ok' : 'warn') + '">' + (e >= 0 ? '+' : '') + e.toFixed(2) + ' %</td></tr>'; });
+    var V = L[0] * L[1] * L[2], S = 2 * (L[0] * L[1] + L[0] * L[2] + L[1] * L[2]), sab = 0.161 * V / (ST.alpha * S);
+    $('akl-selfo').innerHTML = h + '</table><p>Largest difference: <b>' + worst.toFixed(2) + ' %</b>. Decay time ' + (T60 ? T60.toFixed(2) : 'n/a') + ' s against Sabine ' + sab.toFixed(2) + ' s.</p>';
+  }
+  function gainFn(T, t) { var up = 1, dup = 0; if (t < T.ru) { up = 0.5 * (1 - Math.cos(Math.PI * t / T.ru)); dup = 0.5 * Math.PI / T.ru * Math.sin(Math.PI * t / T.ru); } var dn = 1, ddn = 0; if (T.stopT !== null && t > T.stopT) { var u = (t - T.stopT) / T.rd; if (u >= 1) dn = 0; else { dn = 0.5 * (1 + Math.cos(Math.PI * u)); ddn = -0.5 * Math.PI / T.rd * Math.sin(Math.PI * u); } } return [up * dn, dup * dn + up * ddn]; }
+  function startTone() {
+    stopJob(); busy(true); $('akl-cut').disabled = false; var sim = ST.sim; sim.reset();
+    var f = Math.max(2, +$('akl-f').value), w = 2 * Math.PI * f;
+    ST.tone = { f: f, w: w, lag: Math.max(1, Math.round(0.25 / (f * sim.dt))), ru: Math.max(0.5, 5 / f), rd: Math.max(0.2, 3 / f), stopT: null, per: Math.max(2, Math.round(1 / (f * sim.dt))), acc: [0, 0, 0] };
+    var T = ST.tone; ST.env = []; ST.amp = null; ST.lastKey = '';
+    ST.job = { type: 'tone', sim: sim, fn: function (t) { var gd = gainFn(T, t); return -w * Math.sin(w * t) * gd[0] + Math.cos(w * t) * gd[1]; }, srcIdx: sim.cellAt(ST.src[0], ST.src[1], ST.src[2]), lisIdx: sim.cellAt(ST.you[0], ST.you[1], ST.you[2]), t0: performance.now() };
+    tick();
+  }
+  function toneTick(J, t1) {
+    var sim = J.sim, T = ST.tone, w = T.w, cap = new Float32Array(20);
+    while (performance.now() - t1 < 40) {
+      sim.step(20, { idx: J.srcIdx, fn: J.fn }, J.lisIdx, cap, 0); var base = sim.t - 20 * sim.dt;
+      for (var i = 0; i < 20; i++) { var t = base + (i + 1) * sim.dt, v = cap[i]; T.acc[0] += v * Math.cos(w * t); T.acc[1] += v * Math.sin(w * t); T.acc[2]++; if (T.acc[2] >= T.per) { ST.env.push([t, Math.hypot(T.acc[0], T.acc[1]) / T.acc[2]]); T.acc = [0, 0, 0]; if (ST.env.length > 8000) ST.env.shift(); } }
+    }
+    var a = slices(); sim.step(T.lag, { idx: J.srcIdx, fn: J.fn }); var b = slices();
+    var th = w * T.lag * sim.dt, s2 = Math.pow(Math.sin(th), 2), ct = Math.cos(th), mk = function (x, y) { var o = new Float32Array(x.length); for (var i = 0; i < x.length; i++) o[i] = (x[i] * x[i] + y[i] * y[i] - 2 * x[i] * y[i] * ct) / s2; return o; };
+    var nP = mk(a.P, b.P), nS = mk(a.S, b.S);
+    if (!ST.amp) ST.amp = { P: nP, S: nS }; else { var al = 0.45; for (var k = 0; k < nP.length; k++) ST.amp.P[k] += al * (nP[k] - ST.amp.P[k]); for (k = 0; k < nS.length; k++) ST.amp.S[k] += al * (nS[k] - ST.amp.S[k]); }
+    drawAll(); drawEnv();
+    var tt = sim.t; $('akl-ts').textContent = T.stopT === null ? 'Tone on at ' + T.f.toFixed(2) + ' Hz · ' + tt.toFixed(1) + ' s simulated (' + (tt / ((performance.now() - J.t0) / 1000 + 1e-9)).toFixed(2) + '× real time)' : 'Source cut ' + (tt - T.stopT).toFixed(1) + ' s ago: watch the ring-down.';
+  }
+  function cut() { if (!ST.tone || ST.tone.stopT !== null) return; ST.tone.stopT = ST.sim.t; ST.tone.cutAt = ST.tone.stopT + ST.tone.rd; $('akl-cut').disabled = true; }
+
+  /* ---------------- plots ---------------- */
+  function drawSpec() {
+    var cv = $('akl-sp'); if (!cv) return; var W = cv.clientWidth || 400, H = 190; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; cv.style.height = H + 'px';
+    var c = cv.getContext('2d'); c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H);
+    var fmax = Math.min(fcOf(), 250), pad = { l: 30, r: 6, t: 16, b: 20 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, X = function (f) { return pad.l + f / fmax * pw; };
+    c.font = '10px system-ui'; c.fillStyle = '#94a3b8'; c.strokeStyle = '#1f2b44'; var st = fmax > 150 ? 25 : 20;
+    for (var f = 0; f <= fmax; f += st) { c.beginPath(); c.moveTo(X(f), pad.t); c.lineTo(X(f), pad.t + ph); c.stroke(); c.fillText(f, X(f) - 6, H - 6); }
+    var fs = +$('akl-f').value; c.strokeStyle = 'rgba(52,211,153,.9)'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(X(fs), pad.t); c.lineTo(X(fs), pad.t + ph); c.stroke(); c.setLineDash([]);
+    presets(ST.id).forEach(function (p) { if (p.f <= fmax) { c.fillStyle = '#d4af37'; c.beginPath(); c.moveTo(X(p.f), pad.t - 2); c.lineTo(X(p.f) - 4, pad.t - 9); c.lineTo(X(p.f) + 4, pad.t - 9); c.fill(); } });
+    var S = ST.spec; if (!S) { c.fillStyle = '#94a3b8'; c.fillText('Press a play button or “Compute the chamber’s response here”.', pad.l + 6, pad.t + 18); return; }
+    var mx = 0; for (var i = 0; i < S.f.length; i++) if (S.f[i] >= 3 && S.mag[i] > mx) mx = S.mag[i];
+    var dbr = 60, Y = function (v) { return pad.t + ph * (1 - Math.max(0, Math.min(1, (20 * Math.log10(v / mx + 1e-12) + dbr) / dbr))); };
+    for (var d = 0; d <= dbr; d += 20) { c.strokeStyle = '#1f2b44'; c.beginPath(); c.moveTo(pad.l, Y(mx * Math.pow(10, -d / 20))); c.lineTo(pad.l + pw, Y(mx * Math.pow(10, -d / 20))); c.stroke(); c.fillStyle = '#94a3b8'; c.fillText(d ? '-' + d : '0 dB', 2, Y(mx * Math.pow(10, -d / 20)) + 3); }
+    c.beginPath(); var first = true; for (i = 0; i < S.f.length; i++) { if (S.f[i] < 3) continue; var x = X(S.f[i]), y = Y(S.mag[i]); if (first) { c.moveTo(x, y); first = false; } else c.lineTo(x, y); } c.strokeStyle = '#f2d36b'; c.lineWidth = 1.1; c.stroke(); c.lineWidth = 1;
+    ST.peaks.slice().sort(function (a, b) { return b.a - a.a; }).slice(0, 10).forEach(function (p, k) { var yy = Y(S.mag[Math.round(p.f / S.df)]); c.beginPath(); c.arc(X(p.f), yy, 2.6, 0, 6.3); c.fillStyle = '#f43f5e'; c.fill(); if (k < 6) { c.fillStyle = '#e2e8f0'; c.fillText(p.f.toFixed(1), X(p.f) - 8, yy - 5); } });
+    $('akl-spi').textContent = 'Response at your position (relative dB). Red = resonances found; gold marks = the frequencies in section 4. Click to choose a frequency.';
+  }
+  function drawEnv() {
+    var cv = $('akl-env'); if (!cv) return; var W = cv.clientWidth || 400, H = 120; cv.width = W * devicePixelRatio; cv.height = H * devicePixelRatio; cv.style.height = H + 'px';
+    var c = cv.getContext('2d'); c.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); c.clearRect(0, 0, W, H); var E = ST.env; if (E.length < 3) return;
+    var pad = { l: 28, r: 6, t: 6, b: 16 }, pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, tmax = E[E.length - 1][0], mx = 0; E.forEach(function (e) { mx = Math.max(mx, e[1]); });
+    var X = function (t) { return pad.l + t / Math.max(tmax, 1) * pw; }, Y = function (v) { return pad.t + ph * (1 - Math.max(0, Math.min(1, (20 * Math.log10(v / mx + 1e-12) + 60) / 60))); };
+    c.font = '10px system-ui'; c.fillStyle = '#94a3b8'; for (var d = 0; d <= 60; d += 20) { var y = Y(mx * Math.pow(10, -d / 20)); c.strokeStyle = '#1f2b44'; c.beginPath(); c.moveTo(pad.l, y); c.lineTo(pad.l + pw, y); c.stroke(); c.fillText(d ? '-' + d : '0', 4, y + 3); }
+    c.beginPath(); E.forEach(function (e, i) { var x = X(e[0]), y = Y(e[1]); if (i) c.lineTo(x, y); else c.moveTo(x, y); }); c.strokeStyle = '#34d399'; c.lineWidth = 1.4; c.stroke(); c.lineWidth = 1; c.fillText(tmax.toFixed(1) + ' s', W - 34, H - 3);
+    var T = ST.tone, info = 'Level at your position while the tone plays (dB).';
+    if (T && T.stopT !== null) { c.strokeStyle = '#f43f5e'; c.beginPath(); c.moveTo(X(T.stopT), pad.t); c.lineTo(X(T.stopT), pad.t + ph); c.stroke();
+      var pts = E.filter(function (e) { return e[0] >= T.cutAt; }); if (pts.length > 6) { var a0 = pts[0][1], use = pts.filter(function (e) { return 20 * Math.log10(e[1] / a0) > -30; });
+        if (use.length > 6 && 20 * Math.log10(use[use.length - 1][1] / a0) < -6) { var sx = 0, sy = 0, sxx = 0, sxy = 0, N = use.length; use.forEach(function (e) { var yy = 20 * Math.log10(e[1] / a0); sx += e[0]; sy += yy; sxx += e[0] * e[0]; sxy += e[0] * yy; }); var sl = (N * sxy - sx * sy) / (N * sxx - sx * sx); if (sl < 0) info = 'Ring-down: ' + (-sl).toFixed(2) + ' dB/s → T60 ≈ ' + (60 / -sl).toFixed(1) + ' s at ' + T.f.toFixed(2) + ' Hz (several overlapping resonances make this an average).'; } } }
+    $('akl-envi').textContent = info;
+  }
+
+  /* ---------------- audio ---------------- */
+  var AU = { ctx: null, nodes: [], micStream: null };
+  function audioCtx() { if (!AU.ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) throw new Error('no Web Audio'); AU.ctx = new C(); } return AU.ctx; }
+  function stopAudio() { AU.nodes.forEach(function (n) { try { if (n.stop) n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} }); AU.nodes = []; if (AU.micStream) { AU.micStream.getTracks().forEach(function (t) { t.stop(); }); AU.micStream = null; } if ($('akl-pm')) $('akl-pm').textContent = '🎤 Your voice (microphone)'; }
+  function chain(srcNode) {
+    var c = audioCtx(); c.resume(); var conv = c.createConvolver(); conv.normalize = true; conv.buffer = ST.ir;
+    var wet = c.createGain(), dry = c.createGain(), out = c.createGain(), lim = c.createDynamicsCompressor(), m = +$('akl-wet').value;
+    wet.gain.value = m; dry.gain.value = (1 - m) * 0.5; out.gain.value = +$('akl-gain').value; lim.threshold.value = -6; lim.ratio.value = 20;
+    srcNode.connect(conv); conv.connect(wet); srcNode.connect(dry); wet.connect(out); dry.connect(out); out.connect(lim); lim.connect(c.destination);
+    AU.nodes.push(srcNode, conv, wet, dry, out, lim); AU.wet = wet; AU.dry = dry; AU.out = out;
+  }
+  function playTone() { stopAudio(); var c = audioCtx(), f = +$('akl-f').value, o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, c.currentTime); g.gain.linearRampToValueAtTime(0.5, c.currentTime + 0.05); g.gain.setValueAtTime(0.5, c.currentTime + 3); g.gain.linearRampToValueAtTime(0, c.currentTime + 3.05); o.connect(g); chain(g); o.start(); o.stop(c.currentTime + 3.1); AU.nodes.push(o);
+    $('akl-as').textContent = '3-second tone at ' + f.toFixed(2) + ' Hz through the chamber, then its ring-down.' + (f < 20 ? ' Below 20 Hz: inaudible.' : f < 60 ? ' Many speakers cannot play this low.' : ''); }
+  function playClap() { stopAudio(); var c = audioCtx(), n = Math.round(0.012 * c.sampleRate), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (0.003 * c.sampleRate)); var s = c.createBufferSource(); s.buffer = b; chain(s); s.start(); $('akl-as').textContent = 'A hand-clap-like burst through the chamber.'; }
+  function withIR(fn) {
+    try { audioCtx().resume(); } catch (e) {}
+    if (ST.ir) { fn(); return; }
+    if (ST.job && (ST.job.type === 'imp' || ST.job.type === 'self')) { ST.pending = fn; return; }
+    ST.pending = fn; $('akl-as').textContent = 'Computing the chamber’s response at your position first…'; startImp(false);
+  }
+  function playMic() {
+    stopAudio(); var c = audioCtx();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('akl-as').textContent = 'This browser does not allow microphone access here.'; return; }
+    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (s) { AU.micStream = s; var src = c.createMediaStreamSource(s); chain(src); $('akl-pm').textContent = '🎤 Microphone on: click to stop'; $('akl-as').textContent = 'Live: your voice through the chamber at this spot. Use headphones to avoid feedback.'; })
+      .catch(function (e) { $('akl-as').textContent = 'Microphone not available: ' + e.message + '. Some browsers block it for files opened from disk; serve the file over https or localhost.'; });
+  }
+  function playFile(file) { stopAudio(); var c = audioCtx(); file.arrayBuffer().then(function (ab) { return c.decodeAudioData(ab); }).then(function (buf) { var s = c.createBufferSource(); s.buffer = buf; chain(s); s.start(); $('akl-as').textContent = 'Playing ' + file.name + ' through the chamber.'; }).catch(function (e) { $('akl-as').textContent = 'Could not decode that file: ' + e.message; }); }
+  function wavIR() {
+    if (!ST.irInfo) return; var x = ST.irInfo.ir, fs = ST.irInfo.fs, n = x.length, buf = new ArrayBuffer(44 + 2 * n), v = new DataView(buf), w = function (o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + 2 * n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, fs, true); v.setUint32(28, fs * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, 2 * n, true);
+    for (var i = 0; i < n; i++) v.setInt16(44 + 2 * i, Math.max(-1, Math.min(1, x[i])) * 32767, true);
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })); a.download = 'AKHET_' + ST.id + '_impulse_response_' + fs + 'Hz.wav'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  /* ---------------- wiring ---------------- */
+  function wire() {
+    $('akl-close').onclick = close;
+    $('akl-ch').onchange = function () { ST.id = this.value; rebuild(false); };
+    $('akl-cof').onchange = function () { ST.cof = this.value; rebuild(true); };
+    $('akl-rooms').onchange = function () { ST.rooms = this.value; rebuild(false); };
+    $('akl-bon').onchange = function () { ST.beams.on = this.checked; rebuild(true); };
+    $('akl-bd').oninput = function () { ST.beams.d = +this.value; rebuild(true); };
+    $('akl-be').onchange = function () { ST.beams.ends = this.value; rebuild(true); };
+    $('akl-bq').onchange = function () { ST.beams.Q = +this.value; rebuild(true); };
+    $('akl-bs').onchange = function () { ST.beams.spread = this.checked; rebuild(true); };
+    $('akl-h').onchange = function () { ST.h = +this.value; rebuild(true); };
+    $('akl-a').oninput = function () { ST.alpha = +this.value; rebuild(true); };
+    $('akl-dip').oninput = function () { ST.dip = +this.value / 100; $('akl-dv').textContent = this.value + ' %'; rebuild(true); };
+    $('akl-ref').onchange = function () { if (!this.value) return; ST.alpha = +this.value; $('akl-a').value = this.value; rebuild(true); };
+    $('akl-t').oninput = function () { ST.T = +this.value; rebuild(true); };
+    document.querySelectorAll('#akl [data-t]').forEach(function (b) { b.onclick = function () { ST.T = +b.getAttribute('data-t'); $('akl-t').value = ST.T; rebuild(true); }; });
+    $('akl-rh').oninput = function () { ST.RH = +this.value; readouts(); };
+    document.querySelectorAll('input[name=akl-cm]').forEach(function (r) { r.onchange = function () { ST.click = this.value; }; });
+    $('akl-map').onclick = function (e) {
+      var r = this.getBoundingClientRect(), R = chs()[ST.id].range, a = (e.clientX - r.left) / r.width * R[0], b = (e.clientY - r.top) / r.height * R[1];
+      if (ST.click === 'you') { var h = chs()[ST.id].fixStand ? 1.6 : ST.you[2]; ST.you = fluidNear([a, b, h]); ST.ir = null; $('akl-wav').disabled = true; placeCamera(false); if (ST.job && ST.job.type === 'tone') ST.job.lisIdx = ST.sim.cellAt(ST.you[0], ST.you[1], ST.you[2]); $('akl-as').textContent = 'You moved: compute the response again to hear this spot.'; }
+      else { ST.src = fluidNear([a, b, ST.src[2]]); if (obj3.src) obj3.src.position.copy(toScene(ST.src)); ST.ir = null; $('akl-wav').disabled = true; if (ST.job && ST.job.type === 'tone') ST.job.srcIdx = ST.sim.cellAt(ST.src[0], ST.src[1], ST.src[2]); }
+      readouts(); drawAll();
+    };
+    $('akl-f').oninput = function () { crowd(); drawSpec(); };
+    $('akl-snap').onclick = function () { if (!ST.peaks.length) { $('akl-crowd').textContent = 'Compute the response first (section 5).'; return; } var f = +$('akl-f').value, b = ST.peaks[0]; ST.peaks.forEach(function (p) { if (Math.abs(p.f - f) < Math.abs(b.f - f)) b = p; }); setF(b.f); };
+    $('akl-sp').onclick = function (e) { var r = this.getBoundingClientRect(), fmax = Math.min(fcOf(), 250), f = (e.clientX - r.left - 30) / (r.width - 36) * fmax; if (f < 2) return; var b = null; ST.peaks.forEach(function (p) { if (Math.abs(p.f - f) < 1.2 && (!b || Math.abs(p.f - f) < Math.abs(b.f - f))) b = p; }); setF(b ? b.f : f); };
+    $('akl-tone').onclick = startTone; $('akl-cut').onclick = cut; $('akl-halt').onclick = function () { stopJob(); drawAll(); };
+    $('akl-p3').onchange = function () { ST.planes3d = this.checked; if (obj3.plan) obj3.plan.visible = obj3.sect.visible = ST.planes3d; hud(); };
+    $('akl-disp').onchange = function () { ST.lastKey = ''; drawAll(); };
+    $('akl-zs').oninput = function () { ST.sl.c = +this.value; ST.amp = null; syncPlanes(); readouts(); drawAll(); };
+    $('akl-ys').oninput = function () { ST.sl.b = +this.value; ST.amp = null; syncPlanes(); readouts(); drawAll(); };
+    $('akl-imp').onclick = function () { startImp(false); };
+    $('akl-self').onclick = function () { $('akl-selfo').textContent = 'Running…'; startImp(true); };
+    $('akl-pt').onclick = function () { withIR(playTone); }; $('akl-pc').onclick = function () { withIR(playClap); }; $('akl-pm').onclick = function () { if (AU.micStream) { stopAudio(); $('akl-as').textContent = 'Microphone off.'; return; } withIR(playMic); }; $('akl-pf').onclick = function () { $('akl-file').click(); }; $('akl-file').onchange = function () { var f = this.files[0]; this.value = ''; if (f) withIR(function () { playFile(f); }); };
+    $('akl-ps').onclick = function () { stopAudio(); $('akl-as').textContent = 'Stopped.'; };
+    $('akl-wet').oninput = function () { var m = +this.value; if (AU.wet) { AU.wet.gain.value = m; AU.dry.gain.value = (1 - m) * 0.5; } readouts(); };
+    $('akl-gain').oninput = function () { if (AU.out) AU.out.gain.value = +this.value; readouts(); };
+    $('akl-hb').onchange = function () { if (ST.H) { $('akl-as').textContent = 'Changed: compute the response again to apply.'; } };
+    $('akl-wav').onclick = wavIR;
+    window.addEventListener('resize', function () { if (ST.open) { fitPanel(); drawAll(); drawSpec(); drawEnv(); } });
+    var led = document.getElementById('scientific-ledger'); if (led && typeof ResizeObserver !== 'undefined') new ResizeObserver(function () { if (ST.open) fitPanel(); }).observe(led);
+    window.addEventListener('scroll', function () { if (ST.open) fitPanel(); }, true);
+  }
+
+  /* ---------------- open / close ---------------- */
+  function fitPanel() {
+    var p = $('akl'), a = document.getElementById('scientific-ledger'), h = $('akl-hud'); if (!p) return;
+    var r = a ? a.getBoundingClientRect() : null;
+    if (r && r.width >= 300 && r.height >= 300 && r.left > 0) { p.style.left = r.left + 'px'; p.style.top = r.top + 'px'; p.style.width = r.width + 'px'; p.style.height = r.height + 'px'; p.style.right = 'auto'; p.style.bottom = 'auto'; if (h) h.style.right = (window.innerWidth - r.left + 14) + 'px'; }
+    else { p.style.left = 'auto'; p.style.top = '0'; p.style.right = '0'; p.style.bottom = '0'; p.style.width = 'min(440px,100vw)'; p.style.height = 'auto'; if (h) h.style.right = '14px'; }
+  }
+  function waitFor3D(cb, tries) { if (T3()) return cb(); if ((tries || 0) > 200) { alert('The 3D view could not be started, so the listening lab cannot open.'); return; } setTimeout(function () { waitFor3D(cb, (tries || 0) + 1); }, 100); }
+  function open(id) {
+    injectCSS(); if (!$('akl')) buildPanel();
+    if (id) ST.id = id; $('akl-ch').value = ST.id;
+    if (typeof window.setViewMode === 'function') window.setViewMode('3d');
+    waitFor3D(function () {
+      var t = T3();
+      if (!ST.open) ST.saved = { pos: t.camera.position.clone(), tgt: t.controls.target.clone(), minD: t.controls.minDistance, maxP: t.controls.maxPolarAngle, near: t.camera.near };
+      ST.open = true; var p = $('akl'); p.style.display = 'block'; fitPanel(); void p.offsetWidth; p.classList.add('in'); rebuild(false);
+    });
+  }
+  function close() {
+    stopJob(); stopAudio(); clear3D(); ST.open = false; var p = $('akl'); if (p) { p.classList.remove('in'); setTimeout(function () { if (!ST.open) p.style.display = 'none'; }, 420); } hud();
+    var t = T3(); if (t && ST.saved) { t.camera.position.copy(ST.saved.pos); t.controls.target.copy(ST.saved.tgt); t.controls.minDistance = ST.saved.minD; t.controls.maxPolarAngle = ST.saved.maxP; t.camera.near = ST.saved.near; t.camera.updateProjectionMatrix(); t.controls.update(); }
+  }
+  window.AKHETListen = { open: open, close: close, state: ST };
+
+  /* ---------------- hooks into the existing panels ---------------- */
+  var origSelect = window.selectNode;
+  if (typeof origSelect === 'function') {
+    window.selectNode = function (key) {
+      var r = origSelect.apply(this, arguments), id = NODE_TO_CH[key], box = $('insp-content');
+      if (id && box && !box.querySelector('.akl-insp')) { var d = document.createElement('div'); d.className = 'akl-insp'; d.innerHTML = '<b>Acoustic lab</b>: stand inside the ' + chs()[id].name + ', drive it with a frequency, and hear a simulation of how it would answer.<br><button type="button">🔊 Stand inside &amp; listen</button>'; d.querySelector('button').onclick = function () { open(id); }; box.appendChild(d); }
+      return r;
+    };
+  }
+  var origAc = window.renderAcousticsTab;
+  if (typeof origAc === 'function') {
+    window.renderAcousticsTab = function () {
+      var r = origAc.apply(this, arguments), host = $('tab-panel-acoustics');
+      if (host && !host.querySelector('.akl-insp')) { var d = document.createElement('div'); d.className = 'akl-insp'; d.style.marginBottom = '8px';
+        d.innerHTML = '<b>Wave simulation: stand inside and listen</b><br>The figures below say where the modes fall. The lab also simulates how strongly each space answers, how long it rings with an absorption you choose, and what it would sound like where you stand. It is a plausibility model, not a measurement.<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:4px">' + Object.keys(chs()).map(function (k) { return '<button type="button" data-akl="' + k + '">' + chs()[k].name + '</button>'; }).join('') + '</div>';
+        d.querySelectorAll('[data-akl]').forEach(function (b) { b.onclick = function () { open(b.getAttribute('data-akl')); }; }); host.insertBefore(d, host.firstChild); }
+      return r;
+    };
+    try { if ($('tab-panel-acoustics') && $('tab-panel-acoustics').innerHTML) window.renderAcousticsTab(); } catch (e) {}
+  }
+})();
+
 </script>
 </body>
 </html>
