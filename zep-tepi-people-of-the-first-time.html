@@ -459,10 +459,75 @@ document.querySelectorAll('[data-cite]').forEach(function(b){b.addEventListener(
   window.addEventListener('pageshow',function(e){if(e.persisted)document.documentElement.classList.remove('leaving')});
 })();
 </script>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+  <div class="viewer-backdrop" data-close></div>
+  <div class="viewer-panel">
+    <div class="viewer-bar">
+      <div class="viewer-title" id="viewer-title"></div>
+      <div class="viewer-actions">
+        <a class="btn ghost" id="v-tab" href="#" target="_blank" rel="noopener">Open in New Tab</a>
+        <a class="btn ghost" id="v-dl" href="#" download>Download</a>
+        <button class="btn primary" id="v-close" type="button">Close</button>
+      </div>
+    </div>
+    <div class="viewer-stage" id="v-stage">
+      <div class="viewer-loading"><span class="spin" aria-hidden="true"></span><span id="v-load">Opening file&hellip;</span></div>
+      <iframe id="v-frame" title="Viewer" allow="fullscreen" allowfullscreen></iframe>
+    </div>
+  </div>
+</div>
 <div id="gt_wrapper" class="notranslate" translate="no" aria-hidden="true" style="position:fixed;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"></div>
 <script>
 window.gtranslateSettings={"default_language":"en","languages":["en","es","fr","de","it","pt","ru","iw","ar","zh-CN","ja"],"wrapper_selector":"#gt_wrapper"};
 </script>
 <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+<script>
+(function(){
+  var v=document.getElementById('viewer'),frame=document.getElementById('v-frame'),stage=document.getElementById('v-stage'),
+      ttl=document.getElementById('viewer-title'),tab=document.getElementById('v-tab'),dl=document.getElementById('v-dl'),
+      closeBtn=document.getElementById('v-close'),last=null,timer=null;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function isPdf(u){return /\.pdf(?:[?#]|$)/i.test(u)}
+  function show(a){
+    var url=a.getAttribute('href'),li=a.closest('li'),b=li&&li.querySelector('.sf-name b'),name=b?b.textContent:url,pdf=isPdf(url);
+    clearTimeout(timer);last=document.activeElement;
+    ttl.innerHTML='<small>Supplementary file</small>'+esc(name);
+    tab.href=url;dl.href=url;stage.classList.remove('loaded');
+    document.getElementById('v-load').textContent='Opening file\u2026';frame.title=name;
+    frame.onload=function(){if(frame.getAttribute('src')!=='about:blank')stage.classList.add('loaded')};
+    if(pdf){frame.removeAttribute('srcdoc');frame.src=url+'#view=FitH'}
+    else{frame.removeAttribute('src');
+      fetch(url).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(s){
+        frame.srcdoc='<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0f1722;color:#e6edf3}pre{margin:0;padding:18px 22px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:4}</style><pre>'+esc(s)+'</pre>';
+        stage.classList.add('loaded');
+      }).catch(function(){hide();window.open(url,'_blank','noopener')});
+    }
+    v.hidden=false;document.body.classList.add('viewer-open');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){v.classList.add('open');closeBtn.focus()})});
+  }
+  function hide(){
+    v.classList.remove('open');document.body.classList.remove('viewer-open');
+    timer=setTimeout(function(){v.hidden=true;frame.removeAttribute('srcdoc');frame.src='about:blank';stage.classList.remove('loaded')},420);
+    if(last&&last.focus)last.focus();
+  }
+  document.querySelectorAll('.supp-list a.btn').forEach(function(a){
+    if(a.textContent.trim()!=='View')return;
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;
+      if(!isPdf(a.getAttribute('href'))&&!window.matchMedia('(min-width:860px)').matches)return;
+      e.preventDefault();show(a);
+    });
+  });
+  v.addEventListener('click',function(e){if(e.target.hasAttribute('data-close'))hide()});
+  closeBtn.addEventListener('click',hide);
+  document.addEventListener('keydown',function(e){
+    if(v.hidden)return;
+    if(e.key==='Escape'){hide();return}
+    if(e.key==='Tab'){var f=[].slice.call(v.querySelectorAll('a[href],button')).filter(function(el){return el.getClientRects().length}),a=f[0],b=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus()}
+      else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus()}}
+  });
+})();
+</script>
 </body>
 </html>
