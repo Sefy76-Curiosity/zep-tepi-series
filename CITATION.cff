@@ -9,7 +9,7 @@ authors:
 url: https://sefy76-curiosity.github.io/zep-tepi-series/
 repository-code: https://github.com/Sefy76-Curiosity/zep-tepi-series
 license: CC-BY-NC-ND-4.0
-abstract: Ten open-access hypothesis papers on how Saharan pastoral knowledge may have reached Predynastic Egypt, from the Richat Structure to the Great Pyramid.
+abstract: Eleven open-access hypothesis papers on how Saharan pastoral knowledge may have reached Predynastic Egypt, from the Richat Structure to the Great Pyramid.
 references:
 - type: generic
   authors:
@@ -109,5 +109,15 @@ references:
   title: 'The Pyramid for Ascension Hypothesis: Flight from Earth to the Sky Through the Wedjat Sensorium — Pyramid Texts, Utterance 467'
   year: 2026
   doi: 10.5281/zenodo.24337708
+  publisher:
+    name: Zenodo
+- type: generic
+  authors:
+  - family-names: Levy
+    given-names: Sefy
+    orcid: https://orcid.org/0009-0002-0309-4420
+  title: 'The Wedjat Hypothesis: The Eye of Horus: An Interdisciplinary System Beyond the 1⁄64 Threshold'
+  year: 2026
+  doi: 10.5281/zenodo.25450096
   publisher:
     name: Zenodo

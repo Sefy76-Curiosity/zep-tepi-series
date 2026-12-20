@@ -1,6 +1,6 @@
 # The Zep Tepi Series
 
-Ten open-access hypothesis papers by Sefy Levy on how Saharan pastoral knowledge may have reached Predynastic Egypt, from the Richat Structure in Mauritania to the Great Pyramid at Giza.
+Eleven open-access hypothesis papers by Sefy Levy on how Saharan pastoral knowledge may have reached Predynastic Egypt, from the Richat Structure in Mauritania to the Great Pyramid at Giza.
 
 **Website:** https://sefy76-curiosity.github.io/zep-tepi-series/
 
@@ -20,12 +20,13 @@ Listed in release order. Each DOI is the paper's all-versions DOI on Zenodo, whi
 | 8 | **From Nun to the Stars**<br>*The Ladder to the Sky Inside the Great Pyramid — Pyramid Texts, Utterance 572* | 22 Sep 2026 | [PDF](From_Nun_to_The_Stars_-_Hypothesis.pdf) | [zenodo.22903763](https://doi.org/10.5281/zenodo.22903763) |
 | 9 | **Seshat’s Northern Anchor Hypothesis**<br>*Phecda–Megrez, Meskhetyu, and the Inherited Origin of Egyptian Sacred Orientation* | 20 Oct 2026 | [PDF](Seshat_Northern_Anchor_Hypothesis.pdf) | [zenodo.23490748](https://doi.org/10.5281/zenodo.23490748) |
 | 10 | **The Pyramid for Ascension Hypothesis**<br>*Flight from Earth to the Sky Through the Wedjat Sensorium — Pyramid Texts, Utterance 467* | 18 Nov 2026 | [PDF](The_Pyramid_for_Ascension_-_Hypothesis.pdf) | [zenodo.24337708](https://doi.org/10.5281/zenodo.24337708) |
+| 11 | **The Wedjat Hypothesis**<br>*The Eye of Horus: An Interdisciplinary System Beyond the 1⁄64 Threshold* | 20 Dec 2026 | [PDF](The_Wedjat_Hypothesis.pdf) | [zenodo.25450096](https://doi.org/10.5281/zenodo.25450096) |
 
 The Sphinx Hypothesis has an addendum: [The Sphinx Addendum: The Lioness with the Broken Stems (PDF)](The_Sphinx_Addendum_-_The_Lioness_with_the_Broken_Stems.pdf), published alongside it under the same DOI.
 
 ## Interactive schematic
 
-[AKHET-KHUFU: True-Scale Architectural & Wedjat Schematic](AKHET-KHUFU_True-Scale_Architectural_and_Wedjat_Schematic.html) is a companion to *The Pyramid for Ascension Hypothesis*. It runs entirely in the browser; open the website to use it.
+[AKHET-KHUFU: True-Scale Architectural & Wedjat Schematic](AKHET-KHUFU_True-Scale_Architectural_and_Wedjat_Schematic.html) is a companion to *The Wedjat Hypothesis*, first released with *The Pyramid for Ascension Hypothesis*. It runs entirely in the browser; open the website to use it.
 
 ## How the work is done
 

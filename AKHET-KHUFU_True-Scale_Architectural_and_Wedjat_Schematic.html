@@ -284,7 +284,7 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
                     </span>
                 </div>
                 <p class="text-[11px] text-slate-400">
-                    The Pyramid for Ascension, Zep Tepi Series (Destinations I–III) • Petrie (1883) &amp; Gantenbrink Survey Coordinates • Royal Cubit = 0.5236 m • <span id="doi-ref" class="text-amber-300">DOI: 10.5281/zenodo.24337708</span>
+                    The Wedjat Hypothesis, Zep Tepi Series (first released with The Pyramid for Ascension, Destinations I–III; DOI 10.5281/zenodo.24337708) • Petrie (1883) &amp; Gantenbrink Survey Coordinates • Royal Cubit = 0.5236 m • <span id="doi-ref" class="text-amber-300">DOI: 10.5281/zenodo.25450096</span>
                 </p>
                 <p id="drawing-publication-note">© Sefy Levy • <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener" target="_blank">CC BY-NC-ND 4.0</a> • Dashed lines: reconstructed or interpreted (grade D), not a surveyed edge — shaft routes, relieving-chamber levels, well route; each feature’s note says which. See 3D “Sources”</p>
             </div>
@@ -371,7 +371,7 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
                     <button type="button" class="pill3d" onclick="setCameraPreset('queens')">Queen's Ch.</button>
                     <button type="button" class="pill3d" onclick="setCameraPreset('gallery')">Gallery</button>
                     <button type="button" class="pill3d" onclick="setCameraPreset('subterranean')">Subterranean</button>
-                    <button type="button" class="pill3d" style="color:#6ee7b7;border-color:rgba(52,211,153,.6)" onclick="AKHETListen.open()" title="Stand inside a chamber, drive it with a frequency and hear a wave simulation">🔊 Listen inside</button>
+                    <button type="button" class="pill3d" style="color:#6ee7b7;border-color:rgba(52,211,153,.6)" onclick="AKHETListen.open()" title="Stand inside the chamber you are viewing (or have selected), drive it with a frequency and hear a wave simulation">🔊 Listen inside</button>
                     <button type="button" class="pill3d" style="color:#fda4af;border-color:rgba(244,63,94,.5)" onclick="toggleScale()">⚖ Scale check</button>
                     <button type="button" class="pill3d" style="color:#86efac;border-color:rgba(52,211,153,.5)" onclick="toggleSources()">ⓘ Sources</button>
                 </div>
@@ -2991,10 +2991,11 @@ body[data-research-fraction] #akhet-khufu-svg [data-research-match="yes"]{filter
             function rows() {
                 return [
                     ['Author', 'Sefy Levy', phon('Sefy Levy')],
-                    ['Paper', 'The Pyramid for Ascension', phon('Pyramid for Ascension')],
+                    ['Paper', 'The Wedjat Hypothesis', phon('Wedjat Hypothesis')],
                     ['Project', 'Zep Tepi Series (Destinations I–III)', phon('Zep Tepi Series')],
                     ['Date', 'Nov 18, 2026', phon('Nov') + GAP + TEN + '\u200A' + new Array(9).join(ONE) + GAP + THOU + THOU + '\u200A' + TEN + TEN + '\u200A' + new Array(7).join(ONE)],
-                    ['DOI', doiValue(), phon(doiValue())]
+                    ['DOI', doiValue(), phon(doiValue())],
+                    ['First released with', 'The Pyramid for Ascension, DOI 10.5281/zenodo.24337708', phon('Pyramid for Ascension') + GAP + phon('10.5281/zenodo.24337708')]
                 ];
             }
             function layer(eng) {
@@ -8123,8 +8124,48 @@ window.AKAC = AKAC;
     else { p.style.left = 'auto'; p.style.top = '0'; p.style.right = '0'; p.style.bottom = '0'; p.style.width = 'min(440px,100vw)'; p.style.height = 'auto'; if (h) h.style.right = '14px'; }
   }
   function waitFor3D(cb, tries) { if (T3()) return cb(); if ((tries || 0) > 200) { alert('The 3D view could not be started, so the listening lab cannot open.'); return; } setTimeout(function () { waitFor3D(cb, (tries || 0) + 1); }, 100); }
+  /* Which chamber is the user in? Used when "Listen inside" is pressed with no chamber named:
+     1) in 3D, a chamber whose box contains the camera's look-at point; 2) the chamber of the component selected in the inspector;
+     3) in 3D, the nearest chamber to the look-at point (generous margin); 4) the last chamber used. */
+  function sceneBoxOf(id) {
+    var ch = chs()[id], t = T3(); if (!ch || !t) return null;
+    var a = ch.toWorld(0, 0, 0), b = ch.toWorld(ch.range[0], ch.range[1], ch.range[2]), U = t.U;
+    return { min: [Math.min(a[0], b[0]) * U, Math.min(a[2], b[2]) * U, Math.min(a[1], b[1]) * U], max: [Math.max(a[0], b[0]) * U, Math.max(a[2], b[2]) * U, Math.max(a[1], b[1]) * U] };
+  }
+  function chamberFromSelection() {
+    var k = window.akhetSelectedFeature, id = k && NODE_TO_CH[k]; return (id && chs()[id]) ? id : null;
+  }
+  function chamberFromView() {
+    var t = T3(); if (!t) return null;
+    var tg = t.controls.target, p = [tg.x, tg.y, tg.z], strict = null, near = null, ds = 1e9, dn = 1e9;
+    Object.keys(chs()).forEach(function (id) {
+      var b = sceneBoxOf(id); if (!b) return;
+      var inS = true, inP = true, d2 = 0;
+      for (var i = 0; i < 3; i++) {
+        var size = Math.max(b.max[i] - b.min[i], 1e-6), c = (b.max[i] + b.min[i]) / 2, pad = 0.5 * size;
+        if (p[i] < b.min[i] || p[i] > b.max[i]) inS = false;
+        if (p[i] < b.min[i] - pad || p[i] > b.max[i] + pad) inP = false;
+        d2 += Math.pow((p[i] - c) / (size / 2), 2);
+      }
+      if (inS && d2 < ds) { ds = d2; strict = id; }
+      if (inP && d2 < dn) { dn = d2; near = id; }
+    });
+    return { strict: strict, near: near };
+  }
+  function resolveChamber(was3d) {
+    var v = was3d ? chamberFromView() : null, sel = chamberFromSelection();
+    if (v && v.strict) return v.strict;
+    if (sel) return sel;
+    if (v && v.near) return v.near;
+    return null;
+  }
   function open(id) {
     injectCSS(); if (!$('akl')) buildPanel();
+    if (!id && !ST.open) {
+      var b3 = $('view-btn-3d'), was3d = !!(b3 && b3.getAttribute('aria-pressed') === 'true'), r = null;
+      try { r = resolveChamber(was3d); } catch (e) { r = null; }
+      if (r) id = r;
+    }
     if (id) ST.id = id; $('akl-ch').value = ST.id;
     if (typeof window.setViewMode === 'function') window.setViewMode('3d');
     waitFor3D(function () {
